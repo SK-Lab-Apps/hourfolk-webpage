@@ -1,0 +1,25 @@
+---
+/**
+ * What music did in a 2019 experiment, by the kind of task: complex tasks
+ * generally went worse with music, and simple tasks went better with complex
+ * music. Words in a grid with a mark beside each: warm for better, cool for
+ * worse. (Gonzalez and Aiello, 2019; CONTENT_REVIEW.md.)
+ */
+const rows = [
+  { task: 'Simple, routine tasks', result: 'went better with music', better: true, note: 'when the music had a lot going on in it', y: 44 },
+  { task: 'Complex tasks', result: 'generally went worse with music', better: false, note: 'whatever the music', y: 104 },
+];
+---
+<svg class="fig-svg" viewBox="0 0 360 150" shape-rendering="crispEdges">
+  <text x="12" y="14">With music, set against silence</text>
+  {rows.map((row) => (
+    <g>
+      <title>{`${row.task} ${row.result}, ${row.note}`}</title>
+      <line class="fig-rule" x1="12" y1={row.y - 14.5} x2="348" y2={row.y - 14.5} />
+      <text class="fig-strong" x="12" y={row.y + 4}>{row.task}</text>
+      <rect class={row.better ? 'fig-warm' : 'fig-cool'} x="12" y={row.y + 13} width="10" height="10" />
+      <text x="28" y={row.y + 22}>{row.result}</text>
+      <text x="28" y={row.y + 38} style="fill: var(--color-ink-faint);">{row.note}</text>
+    </g>
+  ))}
+</svg>

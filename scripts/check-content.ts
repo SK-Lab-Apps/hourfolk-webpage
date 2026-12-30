@@ -300,6 +300,11 @@ if (!only) {
   if (timerLengths.has(SAYS_SHORTEST) && (session.minMinutes !== SAYS_SHORTEST || Math.min(...session.quickLengths) !== SAYS_SHORTEST)) fail(`timers/${SAYS_SHORTEST}`, `says ${SAYS_SHORTEST} minutes is the shortest session the app allows and the shortest offered at a tap; the app's shortest is now ${session.minMinutes}. Rewrite the page`);
   if (timerLengths.has(SAYS_LONGEST) && session.maxMinutes !== SAYS_LONGEST) fail(`timers/${SAYS_LONGEST}`, `says ${SAYS_LONGEST} minutes is the longest session the app allows; the app's longest is now ${session.maxMinutes}. Rewrite the page`);
 
+  // What two guides say in words about the app.
+  const soundIds = session.sounds.map((sound) => sound.id).join(', ');
+  if (guideSlugs.has('does-music-help-you-focus') && (soundIds !== 'rain, fireplace, night, lofi' || defaults.sound !== 'silence')) fail('guides/does-music-help-you-focus', `says the app offers rain, a fireplace, night sounds and a lo-fi tune, and starts on silence; the app's sounds are now ${soundIds} and it starts on ${defaults.sound}. Rewrite the sentence`);
+  if (guideSlugs.has('do-streaks-help-habits') && session.goal.forgivenEveryDays !== 7) fail('guides/do-streaks-help-habits', `says the app's streak forgives one missed day each week; the app now forgives one every ${session.goal.forgivenEveryDays} days. Rewrite the sentence`);
+
   // Every length the app offers at a tap has its line, and there is no line for a length it does not offer.
   for (const minutes of session.quickLengths) if (!LENGTH_SAYS[minutes]) fail('src/content/lengths.ts', `no line for ${minutes} minutes, which the app offers as a quick choice`);
   for (const minutes of Object.keys(LENGTH_SAYS).map(Number)) if (!session.quickLengths.includes(minutes)) fail('src/content/lengths.ts', `a line for ${minutes} minutes, which the app does not offer as a quick choice`);

@@ -1,0 +1,32 @@
+---
+/**
+ * Two logs of a week: one shown as an unbroken run, one shown with a break in
+ * it. In seven studies, people shown an unbroken run were more likely to do
+ * the thing again than people shown a broken one, whatever they had really
+ * done. A drawing of the idea, not of data: the figure says so on its face.
+ * (Silverman and Barasch, 2023; CONTENT_REVIEW.md.)
+ */
+const SIZE = 30;
+const GAP = 6;
+const rows = [
+  { label: 'A log that shows an unbroken run', result: 'more likely to do it again', days: [true, true, true, true, true, true, true], y: 46 },
+  { label: 'A log that shows a break', result: 'less likely to do it again', days: [true, true, true, false, true, true, true], y: 122 },
+];
+---
+<svg class="fig-svg" viewBox="0 0 360 190" shape-rendering="crispEdges">
+  <text x="12" y="14">A drawing of the idea, not of data</text>
+  {rows.map((row) => (
+    <g>
+      <title>{`${row.label}: ${row.result}`}</title>
+      <text class="fig-strong" x="12" y={row.y - 8}>{row.label}</text>
+      {row.days.map((filled, i) =>
+        filled ? (
+          <rect class="fig-warm" x={12 + i * (SIZE + GAP)} y={row.y} width={SIZE} height={SIZE} />
+        ) : (
+          <rect x={12 + i * (SIZE + GAP) + 0.5} y={row.y + 0.5} width={SIZE - 1} height={SIZE - 1} fill="none" stroke="var(--color-ink-faint)" stroke-width="1" />
+        ),
+      )}
+      <text x="12" y={row.y + SIZE + 16}>{row.result}</text>
+    </g>
+  ))}
+</svg>

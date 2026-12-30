@@ -1,0 +1,37 @@
+---
+/**
+ * How much each kind of sound got in the way of holding a string of digits in
+ * mind, in the order three experiments found in 1989: steady noise no
+ * different from silence, instrumental music worse, and singing or speech
+ * worse again. The blocks show the order only. (Salamé and Baddeley, 1989;
+ * CONTENT_REVIEW.md.)
+ */
+const STEP = 96;
+const rows = [
+  { label: 'Silence', steps: 0, says: 'Silence: the level everything else was set against' },
+  { label: 'Steady noise with no words', steps: 0, says: 'Steady noise with no words: no different from silence' },
+  { label: 'Instrumental music', steps: 1, says: 'Instrumental music: more disruption than silence or noise' },
+  { label: 'Singing, or speech', steps: 2, says: 'Music with singing, or speech: the most disruption' },
+];
+---
+<svg class="fig-svg" viewBox="0 0 360 196" shape-rendering="crispEdges">
+  <text x="12" y="14">How much each sound got in the way of remembering digits</text>
+  {rows.map((row, i) => {
+    const y = 34 + i * 36;
+    return (
+      <g>
+        <title>{row.says}</title>
+        <text class="fig-strong" x="12" y={y + 4}>{row.label}</text>
+        {row.steps === 0 ? (
+          <g>
+            <rect x="12.5" y={y + 10.5} width="9" height="11" fill="none" stroke="var(--color-ink-faint)" stroke-width="1" />
+            <text x="28" y={y + 20}>none found</text>
+          </g>
+        ) : (
+          Array.from({ length: row.steps }, (_, s) => <rect class="fig-warm" x={12 + s * STEP} y={y + 10} width={STEP - 2} height="12" />)
+        )}
+      </g>
+    );
+  })}
+  <text x="12" y="188">The order three experiments found in 1989, not the sizes</text>
+</svg>

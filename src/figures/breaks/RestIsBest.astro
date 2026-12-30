@@ -1,0 +1,31 @@
+---
+/**
+ * How well people kept watch after an interruption, in the order two
+ * experiments reported in 2015: best after a complete rest, worst after
+ * carrying straight on, and somewhere between after doing a different task.
+ * The blocks show the order only. (Helton and Russell, 2015; CONTENT_REVIEW.md.)
+ */
+const STEP = 96;
+const rows = [
+  { label: 'A complete rest', steps: 3, rank: 'best' },
+  { label: 'A different task', steps: 2, rank: 'in between, varying by task' },
+  { label: 'Carrying straight on', steps: 1, rank: 'worst' },
+];
+---
+<svg class="fig-svg" viewBox="0 0 360 178" shape-rendering="crispEdges">
+  <text x="12" y="14">How well people kept watch afterward</text>
+  {rows.map((row, i) => {
+    const y = 34 + i * 44;
+    return (
+      <g>
+        <title>{`${row.label}: ${row.rank}`}</title>
+        <text class="fig-strong" x="12" y={y + 4}>{row.label}</text>
+        <text x="348" y={y + 4} text-anchor="end">{row.rank}</text>
+        {Array.from({ length: row.steps }, (_, s) => (
+          <rect class="fig-warm" x={12 + s * STEP} y={y + 10} width={STEP - 2} height="14" />
+        ))}
+      </g>
+    );
+  })}
+  <text x="12" y="172">The order two experiments reported in 2015, not the sizes</text>
+</svg>

@@ -1,0 +1,34 @@
+---
+/**
+ * The picture flow research began with: challenge up the side, skill along
+ * the foot, and a stepped band between "too hard" and "too easy" where the two
+ * are in balance. A drawing of the idea, not of data: the figure says so on
+ * its face. (The balance of challenge and skill as a condition of flow:
+ * Abuhamdeh, 2020; Fong and others, 2015; CONTENT_REVIEW.md.)
+ */
+const X0 = 48;
+const Y0 = 190; // the foot of the plot
+const STEP_W = 48;
+const STEP_H = 22;
+const OVERLAP = 14; // how far each step reaches down beside the one before it
+const steps = [0, 1, 2, 3, 4, 5];
+const top = (i: number) => Y0 - (i + 1) * STEP_H - OVERLAP;
+---
+<svg class="fig-svg" viewBox="0 0 360 230" shape-rendering="crispEdges">
+  <text x="12" y="14">A drawing of the idea, not of data</text>
+  <text x="12" y="34">Challenge</text>
+  <line class="fig-rule" x1={X0 - 0.5} y1="40" x2={X0 - 0.5} y2={Y0} />
+  <line class="fig-rule" x1={X0} y1={Y0 + 0.5} x2="340" y2={Y0 + 0.5} />
+  {steps.map((i) => (
+    <rect class="fig-warm" x={X0 + i * STEP_W + 1} y={top(i)} width={STEP_W - 2} height={STEP_H + OVERLAP} />
+  ))}
+  <text class="fig-strong" x="62" y="62">Too hard for now</text>
+  <text x="62" y="77">the task outruns you</text>
+  <text class="fig-strong" x="338" y="150" text-anchor="end">Too easy</text>
+  <text x="338" y="165" text-anchor="end">nothing to hold you</text>
+  {/* Inside one step of the band, so that every letter has the band behind it. */}
+  <text class="fig-strong" x={X0 + 2 * STEP_W + STEP_W / 2} y={top(2) + 22} text-anchor="middle" style="fill: var(--color-on-amber);">Flow</text>
+  <text x="340" y="206" text-anchor="end">Skill</text>
+  <rect class="fig-warm" x="12" y="214" width="10" height="10" />
+  <text x="27" y="223.5">Challenge and skill in balance</text>
+</svg>

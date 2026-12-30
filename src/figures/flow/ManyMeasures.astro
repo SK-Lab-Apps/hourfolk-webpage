@@ -1,0 +1,30 @@
+---
+/**
+ * Forty-two recent studies of flow, and the 24 different ways they measured
+ * it: one square for each study, filled where the study's way of measuring
+ * flow was one that no study before it in the set had used. (Abuhamdeh, 2020;
+ * CONTENT_REVIEW.md.)
+ */
+const STUDIES = 42;
+const WAYS = 24;
+const PER_ROW = 14;
+const SIZE = 20;
+const GAP = 4;
+const squares = Array.from({ length: STUDIES }, (_, i) => i < WAYS);
+---
+<svg class="fig-svg" viewBox="0 0 360 158" shape-rendering="crispEdges">
+  <text x="12" y="14">42 studies of flow, and how each one measured it</text>
+  {squares.map((fresh, i) => {
+    const x = 12 + (i % PER_ROW) * (SIZE + GAP);
+    const y = 28 + Math.floor(i / PER_ROW) * (SIZE + GAP);
+    return fresh ? (
+      <rect class="fig-warm" x={x} y={y} width={SIZE} height={SIZE} />
+    ) : (
+      <rect x={x + 0.5} y={y + 0.5} width={SIZE - 1} height={SIZE - 1} fill="none" stroke="var(--color-ink-faint)" stroke-width="1" />
+    );
+  })}
+  <rect class="fig-warm" x="12" y="112" width="10" height="10" />
+  <text x="27" y="121.5">A way of measuring flow that was different: 24</text>
+  <rect x="12.5" y="134.5" width="9" height="9" fill="none" stroke="var(--color-ink-faint)" stroke-width="1" />
+  <text x="27" y="143.5">A way another study had also used: 18</text>
+</svg>

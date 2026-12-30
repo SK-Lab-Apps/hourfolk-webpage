@@ -1,0 +1,38 @@
+---
+/**
+ * Three kinds of break in the middle of a four-hour class, and how students
+ * felt twenty minutes after each, set against no break at all: an ordinary
+ * break raised energy; a break with exercise raised it most and lowered
+ * tiredness; a break with a relaxation exercise raised energy and lowered
+ * tiredness most. Words in a grid, with a filled mark where a change was
+ * found. (Blasche and others, 2018; CONTENT_REVIEW.md.)
+ */
+const COLS = [
+  { x: 150, head: 'Energy' },
+  { x: 250, head: 'Tiredness' },
+];
+const rows = [
+  { label: 'An ordinary break', y: 62, cells: [{ found: true, says: 'more' }, { found: false, says: 'no change' }] },
+  { label: 'With exercise', y: 96, cells: [{ found: true, says: 'most' }, { found: true, says: 'less' }] },
+  { label: 'With relaxation', y: 130, cells: [{ found: true, says: 'more' }, { found: true, says: 'least' }] },
+];
+---
+<svg class="fig-svg" viewBox="0 0 360 156" shape-rendering="crispEdges">
+  <text x="12" y="14">Twenty minutes later, set against having no break</text>
+  {COLS.map((col) => (
+    <text class="fig-strong" x={col.x} y="38">{col.head}</text>
+  ))}
+  {rows.map((row) => (
+    <g>
+      <title>{`${row.label}: energy ${row.cells[0]!.says}, tiredness ${row.cells[1]!.says}`}</title>
+      <line class="fig-rule" x1="12" y1={row.y - 16.5} x2="348" y2={row.y - 16.5} />
+      <text class="fig-strong" x="12" y={row.y + 4}>{row.label}</text>
+      {row.cells.map((cell, i) => (
+        <g>
+          {cell.found ? <rect class="fig-warm" x={COLS[i]!.x} y={row.y - 5} width="10" height="10" /> : <rect x={COLS[i]!.x + 0.5} y={row.y - 4.5} width="9" height="9" fill="none" stroke="var(--color-ink-faint)" stroke-width="1" />}
+          <text x={COLS[i]!.x + 16} y={row.y + 4}>{cell.says}</text>
+        </g>
+      ))}
+    </g>
+  ))}
+</svg>

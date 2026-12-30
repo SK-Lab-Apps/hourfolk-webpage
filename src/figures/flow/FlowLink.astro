@@ -1,0 +1,24 @@
+---
+/**
+ * How closely flow and performance went together across 22 studies of sport
+ * and gaming: a correlation of 0.31, on a line from 0 (no link) to 1 (a
+ * perfect link). (Harris and others, 2021; CONTENT_REVIEW.md.)
+ */
+const X0 = 12;
+const WIDTH = 336;
+const R = 0.31;
+---
+<svg class="fig-svg" viewBox="0 0 360 112" shape-rendering="crispEdges">
+  <text x="12" y="14">How closely flow and performance went together</text>
+  <g>
+    <title>A correlation of 0.31 between flow and performance, across 22 studies of sport and gaming</title>
+    <rect class="fig-quiet" x={X0} y="38" width={WIDTH} height="16" />
+    <rect class="fig-warm" x={X0} y="38" width={WIDTH * R} height="16" />
+    <text class="fig-num" x={X0 + WIDTH * R + 6} y="51.5">0.31</text>
+  </g>
+  <line class="fig-rule" x1={X0} y1="62.5" x2={X0 + WIDTH} y2="62.5" />
+  <text x={X0} y="78">0</text>
+  <text x={X0} y="93" style="fill: var(--color-ink-faint);">no link</text>
+  <text x={X0 + WIDTH} y="78" text-anchor="end">1</text>
+  <text x={X0 + WIDTH} y="93" text-anchor="end" style="fill: var(--color-ink-faint);">a perfect link</text>
+</svg>

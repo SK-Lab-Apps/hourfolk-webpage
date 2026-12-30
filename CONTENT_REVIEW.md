@@ -67,6 +67,29 @@ wide, the page says so; no claim promises a result; nothing diagnoses, treats or
 | Sirois 2013 | Sirois F, Pychyl T. Procrastination and the Priority of Short-Term Mood Regulation: Consequences for Future Self. *Social and Personality Psychology Compass* 7(2): 115–127. https://doi.org/10.1111/spc3.12011 | Abstract, OpenAlex. A review that argues a position, and the page says "one influential account" |
 | Gollwitzer 1997 | Gollwitzer PM, Brandstätter V. Implementation intentions and effective goal pursuit. *Journal of Personality and Social Psychology* 73(1): 186–199. https://doi.org/10.1037/0022-3514.73.1.186 | Abstract, OpenAlex |
 | Gollwitzer 2006 | Gollwitzer PM, Sheeran P. Implementation Intentions and Goal Achievement: A Meta-analysis of Effects and Processes. *Advances in Experimental Social Psychology* 38: 69–119. https://doi.org/10.1016/S0065-2601(06)38002-1 | Abstract, Semantic Scholar |
+| Kämpfe 2011 | Kämpfe J, Sedlmeier P, Renkewitz F. The impact of background music on adult listeners: A meta-analysis. *Psychology of Music* 39(4): 424–448. https://doi.org/10.1177/0305735610376261 | Abstract, OpenAlex |
+| Vasilev 2018 | Vasilev MR, Kirkby JA, Angele B. Auditory Distraction During Reading: A Bayesian Meta-Analysis of a Continuing Controversy. *Perspectives on Psychological Science* 13(5): 567–597. https://doi.org/10.1177/1745691617747398 | Abstract, Europe PMC (PMID 29958067) |
+| Salamé 1989 | Salamé P, Baddeley A. Effects of Background Music on Phonological Short-Term Memory. *The Quarterly Journal of Experimental Psychology Section A* 41(1): 107–122. https://doi.org/10.1080/14640748908402355 | Abstract, OpenAlex |
+| Perham 2011 | Perham N, Vizard J. Can preference for background music mediate the irrelevant sound effect? *Applied Cognitive Psychology* 25(4): 625–631. https://doi.org/10.1002/acp.1731 | Abstract, OpenAlex |
+| Gonzalez 2019 | Gonzalez MF, Aiello JR. More than meets the ear: Investigating how music affects cognitive task performance. *Journal of Experimental Psychology: Applied* 25(3): 431–444. https://doi.org/10.1037/xap0000202 | Abstract, Europe PMC (PMID 30688499) |
+| Mehta 2012 | Mehta R, Zhu R, Cheema A. Is Noise Always Bad? Exploring the Effects of Ambient Noise on Creative Cognition. *Journal of Consumer Research* 39(4): 784–799. https://doi.org/10.1086/665048 | Abstract, OpenAlex |
+| Van Hedger 2019 | Van Hedger SC, Nusbaum HC, Clohisy L, Jaeggi SM, Buschkuehl M, Berman MG. Of cricket chirps and car horns: The effect of nature sounds on cognitive performance. *Psychonomic Bulletin & Review* 26(2): 522–530. https://doi.org/10.3758/s13423-018-1539-1 | Abstract, Europe PMC (PMID 30367351) |
+| Helton 2015 | Helton WS, Russell PN. Rest is best: the role of rest and task interruptions on vigilance. *Cognition* 134: 165–173. https://doi.org/10.1016/j.cognition.2014.10.001 | Abstract, Europe PMC (PMID 25460389) |
+| Kang 2019 | Kang S, Kurtzberg TR. Reach for your cell phone at your own risk: The cognitive costs of media choice for breaks. *Journal of Behavioral Addictions* 8(3): 395–403. https://doi.org/10.1556/2006.8.2019.21 | Abstract, Europe PMC (PMID 31418586) |
+| Blasche 2018 | Blasche G, Szabo B, Wagner-Menghin M, Ekmekcioglu C, Gollner E. Comparison of rest-break interventions during a mentally demanding task. *Stress and Health* 34(5): 629–638. https://doi.org/10.1002/smi.2830 | Abstract, Europe PMC (PMID 30113771) |
+| Berman 2008 | Berman MG, Jonides J, Kaplan S. The cognitive benefits of interacting with nature. *Psychological Science* 19(12): 1207–1212. https://doi.org/10.1111/j.1467-9280.2008.02225.x | Abstract, Europe PMC (PMID 19121124) |
+| Ohly 2016 | Ohly H, White MP, Wheeler BW, Bethel A, Ukoumunne OC, Nikolaou V, Garside R. Attention Restoration Theory: A systematic review of the attention restoration potential of exposure to natural environments. *Journal of Toxicology and Environmental Health, Part B* 19(7): 305–343. https://doi.org/10.1080/10937404.2016.1196155 | Abstract, Europe PMC (PMID 27668460) |
+| Kim 2017 | Kim S, Park Y, Niu Q. Micro-break activities at work to recover from daily work demands. *Journal of Organizational Behavior* 38(1): 28–44. https://doi.org/10.1002/job.2109 | Abstract, OpenAlex |
+| Abuhamdeh 2020 | Abuhamdeh S. Investigating the "Flow" Experience: Key Conceptual and Operational Issues. *Frontiers in Psychology* 11: 158. https://doi.org/10.3389/fpsyg.2020.00158 | Abstract, Europe PMC (PMID 32116954), and the paper's own text at frontiersin.org (open access) |
+| Fong 2015 | Fong CJ, Zaleski DJ, Leach JK. The challenge–skill balance and antecedents of flow: A meta-analytic investigation. *The Journal of Positive Psychology* 10(5): 425–446. https://doi.org/10.1080/17439760.2014.967799 | Abstract, OpenAlex |
+| Csikszentmihalyi 1989 | Csikszentmihalyi M, LeFevre J. Optimal experience in work and leisure. *Journal of Personality and Social Psychology* 56(5): 815–822. https://doi.org/10.1037/0022-3514.56.5.815 | Abstract, Europe PMC (PMID 2724069) |
+| Harris 2021 | Harris D, Allen K, Vine SJ, Wilson M. A systematic review and meta-analysis of the relationship between flow states and performance. *International Review of Sport and Exercise Psychology* 16(1): 693–721. https://doi.org/10.1080/1750984X.2021.1929402 | Abstract, OpenAlex |
+| Silverman 2023 | Silverman J, Barasch A. On or Off Track: How (Broken) Streaks Affect Consumer Decisions. *Journal of Consumer Research* 49(6): 1095–1117. https://doi.org/10.1093/jcr/ucac029 | Abstract, OpenAlex |
+| Lally 2010 | Lally P, van Jaarsveld CHM, Potts HWW, Wardle J. How are habits formed: Modelling habit formation in the real world. *European Journal of Social Psychology* 40(6): 998–1009. https://doi.org/10.1002/ejsp.674 | Abstract, OpenAlex |
+| Singh 2024 | Singh B, Murphy A, Maher C, Smith AE. Time to Form a Habit: A Systematic Review and Meta-Analysis of Health Behaviour Habit Formation and Its Determinants. *Healthcare* 12(23): 2488. https://doi.org/10.3390/healthcare12232488 | Abstract, Europe PMC (PMID 39685110) |
+| Buyalskaya 2023 | Buyalskaya A, Ho H, Milkman KL, Li X, Duckworth AL, Camerer C. What can machine learning teach us about habit formation? Evidence from exercise and hygiene. *PNAS* 120(17): e2216115120. https://doi.org/10.1073/pnas.2216115120 | Abstract, Europe PMC (PMID 37068252), and the published correction (PMID 37590420; PNAS 120(34): e2312763120), read through NCBI's BioC service |
+| Sharif 2017 | Sharif MA, Shu SB. The Benefits of Emergency Reserves: Greater Preference and Persistence for Goals that Have Slack with a Cost. *Journal of Marketing Research* 54(3): 495–509. https://doi.org/10.1509/jmr.15.0231 | Abstract, OpenAlex |
+| Wood 2016 | Wood W, Rünger D. Psychology of Habit. *Annual Review of Psychology* 67: 289–314. https://doi.org/10.1146/annurev-psych-122414-033417 | Abstract, Europe PMC (PMID 26361052) |
 
 ---
 
@@ -200,6 +223,92 @@ another qualified professional is the right person to ask. It names no condition
 times as often is drawn as two bars, one three times the other, with the study named in the caption.
 
 H2 phrasing checked on 2026-12-31 against a web search for: "why is it so hard to start a task even when I want to do it how to start studying when you don't feel like it".
+
+## /learn/does-music-help-you-focus
+
+Checked 2026-12-31.
+
+| Claim on the page | Source | Status |
+|---|---|---|
+| A 2011 pooling of studies of background music found no overall effect, hiding opposite ones: it disturbed reading, did small harm to memory, improved mood and helped in sport | Kämpfe 2011, abstract ("A global analysis shows a null effect… most probably due to averaging out specific effects"; "disturbs the reading process, has some small detrimental effects on memory, but has a positive impact on emotional reactions and improves achievements in sports") | ✅ |
+| The tempo of music tends to set the tempo of what is done to it | Kämpfe 2011, abstract ("the tempo of the music influences the tempo of activities") | ✅ |
+| 2018: 65 studies of reading pooled; noise, speech and music each did small but reliable harm; understandable speech and music with lyrics did the most | Vasilev 2018, abstract | ✅ |
+| 1989: music with singing disrupted memory for digits more than instrumental music; steady noise was no different from silence; the explanation is a store built for speech | Salamé 1989, abstract ("vocal music being more disruptive than instrumental music"; "the noise condition did not differ from silence"; "a phonological short-term store that excludes non-speechlike sounds") | ✅ The figure shows the order only, and says so. Speech and singing are drawn together: the experiments compared each with instrumental music, not with each other |
+| The 1989 paper builds on earlier findings that unattended speech disrupts memory for words even in a foreign language | Salamé 1989, abstract (its opening sentence) | ✅ Given as earlier findings, not as that paper's own |
+| "Covering it with a steady sound that has no words in it is a reasonable thing to try" | Our reasoning from Salamé 1989 and Vasilev 2018 | ⚠️ The page says it is our reasoning and was not tested |
+| People recalled lists worse with liked and with disliked music alike than in quiet | Perham 2011, abstract ("performance to be poorer for both music conditions… compared to quiet"; "preference does not affect serial recall performance") | ✅ One experiment, and the page says so |
+| 2019: music generally made hard tasks go worse; easy tasks went better with complex music; the person mattered | Gonzalez 2019, abstract ("(a) music generally impaired complex task performance, (b) complex music facilitated simple task performance, and (c) preference for external stimulation moderated these effects") | ✅ |
+| 2012, five experiments: creative tasks did better at 70 decibels than at 50; 85 hurt; the researchers' explanation | Mehta 2012, abstract | ✅ The abstract does not say whether the high level did worse than the low one, so the figure draws those two the same height and says so |
+| 2019: people tested on directed attention before and after listening to natural or city sounds; the natural-sound group improved; the city-sound group did not change; "initial evidence" | Van Hedger 2019, abstract | ✅ Said to be about listening before work, not during it |
+| "We found no study of rain, in particular, playing while people worked"; "no pooled evidence about any one kind" of music such as lo-fi | Our own search on 2026-12-31 | ⚠️ Worded as what we found |
+| Hourfolk offers rain, a fireplace, night sounds and a lo-fi tune, and starts on silence | The app, through the sync (`session.sounds`, `session.defaults.sound`) | ✅ `check-content` fails if either changes. The page makes no claim that any of them improves work |
+
+H2 phrasing checked on 2026-12-31 against a web search for: "does listening to music help you focus while studying or is silence better lyrics vs instrumental".
+
+## /learn/breaks-that-rest-your-attention
+
+Checked 2026-12-31.
+
+| Claim on the page | Source | Status |
+|---|---|---|
+| 2015, two experiments: after an interruption, people who had a complete rest kept watch best, those who carried on worst, those given a different task in between, depending on the task; the researchers' reading about shared resources | Helton 2015, abstract ("Vigilance performance post-interruption was best for rest, worst for continuous, and varied for the other interruption tasks"; "domain specific interference when the primary task and activities during a break make use of the same resources") | ✅ The figure shows the order only |
+| "For most desk work, that means getting away from words and screens" | Our application of the row above | ⚠️ Advice |
+| 2022: 22 groups pooled; breaks of ten minutes or less: more energy, less tiredness; performance effect too small to be sure of and only after less demanding tasks; longer breaks helped more; hard work may need more than ten minutes | Albulescu 2022, abstract (as above) | ✅ |
+| Danish school tests: each hour later, slightly lower; after a 20-to-30-minute break, higher by nearly twice as much | Sievertsen 2016, abstract (as above) | ✅ |
+| 2019: 414 people, anagrams, a break in the middle choosing items for a shopping list on a phone, a computer or paper, or no break; phone users then took longer and solved fewer than those who used the other two | Kang 2019, abstract | ✅ The page reports the comparison the abstract reports (phone against the other kinds of break) and says nothing about the no-break group |
+| Office workers over ten working days: breaks spent relaxing or chatting softened the effect of a demanding day on end-of-day feelings; breaks filled with more thinking made it worse | Kim 2017, abstract ("relaxation and social activities reduced the effects of work demands on end-of-workday negative affect"; "cognitive activities aggravated") | ✅ |
+| "One plain possibility is that a phone is never only one thing" | Our suggestion | ⚠️ The page says neither study explains it |
+| 2018: 66 students, four-hour classes; twenty minutes after an ordinary break, more energy than with no break; with exercise, more still and less tired; with relaxation, more energy and least tired | Blasche 2018, abstract | ✅ The page adds that the study measured how people felt, not what they did |
+| 2008, two experiments: better on tests of directed attention after a walk in nature, or pictures of nature, than after the city equivalents | Berman 2008, abstract | ✅ |
+| 2016 review: 31 studies; 3 of 13 pooled analyses showed a benefit for attention, 10 did not show much of one; small studies, inconsistent measures; uncertain which aspects of attention are affected | Ohly 2016, abstract ("significant positive effects… for three measures"; "The remaining 10 meta-analyses did not show marked beneficial effects") | ✅ 3 + 10 = 13 |
+| "Nothing in this research says you must" take a break when the work is going well | A statement of what the studies above did not test | ⚠️ Worded as an absence |
+
+H2 phrasing checked on 2026-12-31 against a web search for: "what is the best thing to do on a study break how long should a break be is scrolling your phone a real break".
+
+## /learn/what-is-flow
+
+Checked 2026-12-31.
+
+| Claim on the page | Source | Status |
+|---|---|---|
+| Csikszentmihalyi introduced flow in 1975; its defining feature is intense attention on the task; a merging of action and awareness and a loss of self-consciousness are commonly reported | Abuhamdeh 2020, text ("Csikszentmihalyi (1975) introduced the concept of 'flow'"; "the defining feature of flow is intense attentional focus on the task at hand"; "commonly mentioned features of flow in Csikszentmihalyi's early interviews") | ✅ |
+| The experience is rewarding in itself | Fong 2015, abstract ("an intrinsically motivating state of consciousness") | ✅ |
+| Whether a changed sense of time is a reliable part of flow is still listed as an open question | Abuhamdeh 2020, text ("is the distortion of time a consistent component of optimal experience?") | ✅ |
+| Flow as its originator meant it is exceptional; everyday absorption is far more common, and one researcher argues the two should not share a name | Abuhamdeh 2020, abstract and text ("more mundane instances of goal-directed engagement are better conceived… as variations in task involvement rather than variations in flow") | ✅ |
+| Three proposed conditions: a clear goal, quick feedback, a balance of challenge and skill | Abuhamdeh 2020, text ("clear goals, immediate feedback, and a balance of challenge and skill") | ✅ |
+| 2015: 28 studies pooled; the challenge–skill match related to flow to a moderate degree; clear goals and a sense of control held up beside it; weaker in work and education | Fong 2015, abstract | ✅ |
+| 1989: 78 working adults asked at random moments through a week; most flow moments came at work, not leisure; people felt more motivated at leisure; nearly every measure of how good a moment felt depended more on flow than on work or leisure, except relaxation and motivation | Csikszentmihalyi 1989, abstract | ✅ "One plain reading" of the mismatch is marked as ours |
+| "Deep work is something you arrange… Flow is something that may happen inside it" | Our distinction, from the two definitions (Newport, book page; Abuhamdeh 2020) | ⚠️ A distinction of terms, not a finding |
+| 2021: 22 studies of sport and gaming; flow and performance linked to a medium degree (0.31); direction of the link unknown | Harris 2021, abstract ("r = 0.31"; "unable to determine the causal direction") | ✅ The figure gives 0.31 on a line from 0 to 1 |
+| "You will read that it takes fifteen or twenty minutes, and we could not trace that figure to a study" | Our own search on 2026-12-31 | ⚠️ Worded as what we found |
+| A notification that was not answered disrupted a demanding task; so an interruption is likely to restart the count | Stothart 2015, abstract (as above); the second half is our reasoning | ⚠️ The page says it is reasoning from what flow is |
+| Students on fixed 25-minute rounds and on self-chosen breaks reported the same flow | Smits 2025, abstract ("no differences were found in productivity levels, task completion, and flow") | ✅ |
+| 42 studies over five years measured flow in 24 different ways; the field does not agree on what flow is | Abuhamdeh 2020, abstract | ✅ The figure's 18 is 42 − 24 |
+
+The figure of challenge against skill says on its face that it is a drawing of the idea, not of data.
+The areas beside the band are labeled "too hard for now" and "too easy"; the usual labels name a
+feeling that this site does not write about.
+
+H2 phrasing checked on 2026-12-31 against a web search for: "what is a flow state how to get into flow state how long does it take to get into flow".
+
+## /learn/do-streaks-help-habits
+
+Checked 2026-12-31.
+
+| Claim on the page | Source | Status |
+|---|---|---|
+| 2023, seven studies: a log showing an unbroken run made people more likely to do the thing again than a log showing a break, whatever they had really done; keeping the streak becomes a goal of its own | Silverman 2023, abstract ("independent of actual past behavior and depends solely on how that behavior is represented within the log"; "consumers consider maintaining a logged streak to be a meaningful goal in and of itself") | ✅ |
+| The drop after a broken run was larger when people blamed themselves and smaller when they could repair the streak | Silverman 2023, abstract ("amplified when consumers attribute a break in the streak to themselves rather than to external factors, and attenuated when consumers can 'repair' a broken streak") | ✅ |
+| Habits form when people repeat the same action in the same context while going after something they want | Wood 2016, abstract ("habits form as people pursue goals by repeating the same responses in a given context") | ✅ |
+| 2010: 96 volunteers, something daily in the same setting, twelve weeks; for those whose progress fitted a curve, 18 to 254 days to get close to their own ceiling | Lally 2010, abstract ("ranged from 18 to 254 days") | ✅ The often-quoted average of 66 days is not in the abstract, so the page does not attribute it to this study |
+| Missing one chance to do the thing did not materially affect how the habit formed | Lally 2010, abstract ("Missing one opportunity to perform the behaviour did not materially affect the habit formation process") | ✅ The figure says on its face that it draws the finding, not the data |
+| 2024 review: 20 studies of health habits; median 59 to 66 days, mean 106 to 154, individuals 4 to 335; most studies at high risk of bias; morning practices and self-chosen habits tended to be stronger | Singh 2024, abstract (11 of 20 studies rated high risk of bias) | ✅ |
+| Gym visits and hospital handwashing, millions of records: the gym habit typically took two to three months and the handwashing habit weeks; no magic number of days | Buyalskaya 2023, abstract, and its published correction ("68 to 78 d, or about 2 to 3 mo"; the paper as first printed said 4 to 7 months) | ✅ The corrected figure is the one used |
+| "21 days is the one most often passed around" | Common knowledge about what is said, not a finding | ⚠️ The page gives it as a number people repeat and tells the reader to let it go |
+| Goals with an emergency reserve were preferred and, in a task over time, kept at for longer; people try not to spend the reserve | Sharif 2017, abstract (Studies 1, 4, 5 and 6) | ✅ |
+| The streak in Hourfolk forgives one missed day each week | The app, through the sync (`session.goal.forgivenEveryDays`) | ✅ `check-content` fails if the app changes it |
+
+H2 phrasing checked on 2026-12-31 against a web search for: "do streaks help build habits what happens when you break a streak how long does it take to form a habit 21 days 66 days".
 
 ## /timer/25
 

@@ -1,0 +1,43 @@
+---
+/**
+ * A habit growing day by day toward its level, with one day missed in the
+ * middle: the curve picks up where it was. A drawing of what a 2010 study
+ * found (that missing one chance to do the thing did not materially affect
+ * how the habit formed), not of its data: the figure says so on its face.
+ * (Lally and others, 2010; CONTENT_REVIEW.md.)
+ */
+const DAYS = 21;
+const MISSED = 9; // the tenth day
+const X0 = 12;
+const COL = 16;
+const FLOOR = 132;
+const FULL = 92;
+/** A rise that slows as it nears its level, as the study's fitted curves do. */
+const level = (done: number) => 1 - Math.exp(-done / 6);
+let done = 0;
+const bars = Array.from({ length: DAYS }, (_, day) => {
+  if (day === MISSED) return { day, height: 0 };
+  done += 1;
+  return { day, height: FULL * level(done) };
+});
+---
+<svg class="fig-svg" viewBox="0 0 360 176" shape-rendering="crispEdges">
+  <text x="12" y="14">A drawing of the finding, not of the data</text>
+  <text x="12" y="32">How automatic the habit feels</text>
+  {bars.map((bar) =>
+    bar.height === 0 ? (
+      <g>
+        <title>A day missed</title>
+        <rect x={X0 + bar.day * COL + 0.5} y={FLOOR - 13.5} width={COL - 3} height="13" fill="none" stroke="var(--color-ink-faint)" stroke-width="1" />
+      </g>
+    ) : (
+      <rect class="fig-warm" x={X0 + bar.day * COL} y={FLOOR - bar.height} width={COL - 2} height={bar.height} />
+    ),
+  )}
+  <line class="fig-rule" x1={X0} y1={FLOOR + 0.5} x2="348" y2={FLOOR + 0.5} />
+  <text x={X0} y={FLOOR + 16}>Day 1</text>
+  <text x={X0 + MISSED * COL + (COL - 2) / 2} y={FLOOR + 16} text-anchor="middle">a day missed</text>
+  <text x="348" y={FLOOR + 16} text-anchor="end">Day {DAYS}</text>
+  <rect class="fig-warm" x="12" y="160" width="10" height="10" />
+  <text x="27" y="169.5">A day the thing was done</text>
+</svg>

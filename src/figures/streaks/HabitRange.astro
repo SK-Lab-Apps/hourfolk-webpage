@@ -1,0 +1,39 @@
+---
+/**
+ * How long a habit took to form, on a line of one year: the range a 2010
+ * study found among its volunteers (18 to 254 days), and the range a 2024
+ * review found across studies (4 to 335 days), with the typical figure the
+ * review reports (a median of 59 to 66 days) marked on it. (Lally and others,
+ * 2010; Singh and others, 2024; CONTENT_REVIEW.md.)
+ */
+const X0 = 12;
+const PER_DAY = 336 / 365;
+const x = (day: number) => X0 + day * PER_DAY;
+const rows = [
+  { label: 'A 2010 study of volunteers', from: 18, to: 254, median: null as [number, number] | null, y: 46 },
+  { label: 'A 2024 review of 20 studies', from: 4, to: 335, median: [59, 66] as [number, number] | null, y: 100 },
+];
+---
+<svg class="fig-svg" viewBox="0 0 360 190" shape-rendering="crispEdges">
+  <text x="12" y="14">Days until a new habit was about as automatic as it would get</text>
+  {rows.map((row) => (
+    <g>
+      <title>{`${row.label}: from ${row.from} to ${row.to} days${row.median ? `, with a median of ${row.median[0]} to ${row.median[1]} days` : ''}`}</title>
+      <text class="fig-strong" x={X0} y={row.y - 8}>{row.label}</text>
+      <text x="348" y={row.y - 8} text-anchor="end">{row.from} to {row.to} days</text>
+      <rect class="fig-warm" x={x(row.from)} y={row.y} width={(row.to - row.from) * PER_DAY} height="14" />
+      {row.median && <rect class="fig-cool" x={x(row.median[0]) - 1} y={row.y - 3} width={Math.max(6, (row.median[1] - row.median[0]) * PER_DAY + 2)} height="20" />}
+    </g>
+  ))}
+  <line class="fig-rule" x1={X0} y1="134.5" x2="348" y2="134.5" />
+  {[0, 90, 180, 270, 365].map((day) => (
+    <g>
+      <line class="fig-rule" x1={x(day) - (day === 365 ? 0.5 : -0.5)} y1="134.5" x2={x(day) - (day === 365 ? 0.5 : -0.5)} y2="139" />
+      <text x={x(day)} y="153" text-anchor={day === 0 ? 'start' : day === 365 ? 'end' : 'middle'}>{day === 365 ? '365 days' : day}</text>
+    </g>
+  ))}
+  <rect class="fig-warm" x="12" y="170" width="10" height="10" />
+  <text x="27" y="179.5">The range found</text>
+  <rect class="fig-cool" x="134" y="170" width="8" height="10" />
+  <text x="147" y="179.5">The typical figure: 59 to 66 days</text>
+</svg>
