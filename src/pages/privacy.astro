@@ -6,8 +6,11 @@
  * (src/services/analytics.ts, src/content/analytics.ts) and from what the
  * analytics service was seen to store. The two must never disagree: when the
  * app begins to send something new, or stops, that file and this page change
- * together (CLAUDE.md). The app commit this was last checked against is in
- * src/data/app/meta.json.
+ * together (CLAUDE.md). `bun run sync` takes a fingerprint of that file and
+ * of the app's list of what it can send (src/data/app/privacy.json), and
+ * PRIVACY_READ_AGAINST in src/config.ts is the pair this page was last read
+ * against: when the app's move, `bun run check-content` fails until the page
+ * has been read again.
  *
  * The app's Settings and App Store Connect point at this address, so it
  * answers 200 with no redirect, for ever. No banner, no pop-up: App Review
@@ -74,9 +77,9 @@ const P = ANALYTICS_PROVIDER;
 
       <h3>What is sent</h3>
       <ul>
-        <li><strong>What was done in the app.</strong> That the app was opened and put away; which screen is showing and for how long; each step of the welcome; sessions started, seen through or ended early, with the minutes planned and finished, the Glow earned and the hour of the day; the "Stay a little longer?" card and what was chosen; what was bought with Glow (the item, its kind and its price in Glow); the lantern raised; a villager invited; things arranged; clothes changed; a villager's hard hour; stories shown and what was chosen; wishes, hearts and keepsakes; what the folk are building; the question about notifications; and which setting was changed to what (a choice or a number).</li>
-        <li><strong>The answers you tap in the welcome.</strong> The villagers ask what you will focus on, what pulls you away, how long you can focus in one go, how many minutes make a good day, when in the day you focus, which sound you like, what season it is outside, and how many days in a row you promise. Each answer is one of a few fixed choices or a number, and that choice is sent. Of "What shall we call you?" the app sends only whether a name was given, never the name.</li>
-        <li><strong>A few things true of your village now</strong>, kept on an anonymous profile: your streak, the number of villagers, the lantern's level, minutes and days focused, hearts, keepsakes, what has been built, the daily goal, Glow in hand, the village's mood, and four of the welcome's answers as they now stand.</li>
+        <li><strong>What was done in the app.</strong> That the app was opened, and how many hours it had been since the last time; that it was put away, and how long it had been open; which screen is showing and for how long; each step of the welcome, and how many times you asked to meet other founders; whether the short tour of the home screen was finished or skipped; sessions started, seen through or ended early, with the minutes planned and finished, whether it was the short first session of the welcome, the sound chosen, whether the screen dims, the Glow earned, the village's mood, the hour of the day and, for one that ended early, how it ended (by your hand, by leaving the app, or by the app being closed); the daily goal reached; the "Stay a little longer?" card and what was chosen; what was bought with Glow (the item, its kind and its price in Glow); the lantern raised; a villager invited; things arranged; clothes changed; a villager's hard hour; stories shown and what was chosen; wishes, hearts and keepsakes; what the folk are building; the daily note switched on; and which setting was changed to what (a choice, a number or a switch, never something typed).</li>
+        <li><strong>The answers you tap in the welcome.</strong> The villagers ask what you will focus on, what pulls you away, how long you can focus in one go, how many minutes make a good day, when in the day you focus, which sound you like, what season it is outside, and how many days in a row you promise. Each answer is one of a few fixed choices or a number, and that choice is sent. Of "What shall we call you?" the app sends only whether a name was given, never the name. The same holds if you change any of these later in Settings.</li>
+        <li><strong>A few things true of your village now</strong>, kept on an anonymous profile: your streak, the number of villagers, the lantern's level, minutes and days focused, hearts, keepsakes, what has been built, the daily goal, Glow in hand, the village's mood, and these answers from the welcome as they now stand: what you focus on, what pulls you away, when in the day you focus, the length the lantern opens on, and the days in a row you promised.</li>
         <li><strong>About the app and the phone:</strong> the app's version and build number, the system's name and version, whether the device is a phone or a tablet, and which kind of build is talking.</li>
         <li><strong>Two random ids</strong> made by the analytics library: one for this install of the app, kept on the phone, and one for each visit.</li>
       </ul>

@@ -17,7 +17,8 @@ import { breadcrumbList, graph, organization, webApplication, type Seo } from '@
 import { lengthInWords } from '@/lib/text';
 
 Astro.locals.campaign = 'timer';
-const opensOn = session.goal.defaultMinutes;
+// It opens on the length the app's own lantern opens on.
+const opensOn = session.defaults.sessionMinutes;
 const range = `${lengthInWords(session.minMinutes)} to ${lengthInWords(session.maxMinutes)}`;
 const description = `A calm focus timer for study and work that runs in your browser. Any length from ${session.minMinutes} minutes to ${session.maxMinutes / 60} hours, nothing to sign up for, and nothing kept about you.`;
 const seo: Seo = {

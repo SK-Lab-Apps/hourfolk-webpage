@@ -23,6 +23,13 @@
     "festivalEveryDays": 7,
     "daysKept": 400
   },
+  "defaults": {
+    "sessionMinutes": 25,
+    "dimDuringSession": true,
+    "sound": "silence",
+    "dailyNote": false,
+    "shareUsage": true
+  },
   "sounds": [
     {
       "id": "rain",

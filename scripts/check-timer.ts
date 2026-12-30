@@ -126,7 +126,7 @@ try {
   any.on('pageerror', (error) => problems.push(`/focus-timer: a script failed: ${String((error as Error).message ?? error)}`));
   await any.setViewport({ width: 1280, height: 900 });
   await any.goto(`${origin}/focus-timer`, { waitUntil: 'networkidle0' });
-  const other = session.quickLengths.find((length) => length !== session.goal.defaultMinutes && length < 60)!;
+  const other = session.quickLengths.find((length) => length !== session.defaults.sessionMinutes && length < 60)!;
   await any.click(`input[name="length"][value="${other}"]`);
   expect((await text(any, '[data-time]')) === `${other}:00`, `/focus-timer: choosing ${other} minutes shows "${await text(any, '[data-time]')}"`);
   expect(new URL(any.url()).searchParams.get('m') === String(other), '/focus-timer: the chosen length is not kept in the address');

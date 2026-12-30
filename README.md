@@ -71,8 +71,9 @@ timer/25`): the shell rewrites an argument that starts with a slash into a Windo
 - **`scripts/sync-from-app.ts`** reads the app (`HOURFOLK_APP_DIR`, or `../hourfolk`) and writes
   `src/data/app/*.json`: session lengths, what a session of every length pays (worked out by the app's
   own functions), the mood bonus, counts of traits, keepsakes, shop items, stories and lantern levels,
-  the store listing's name and captions, and the app's git commit. It also copies the three things of the
-  app's that are the owner's to use: the icon, the heading font with its licence, and the chime. Pages
+  the store listing's name and captions, how the app is set until someone changes it, a fingerprint of
+  what it sends, and the app's git commit. It also copies the three things of the app's that are the
+  owner's to use: the icon, the heading font with its license, and the chime. Pages
   read the data through `src/lib/app-data.ts`. **No count is typed by hand.** What it writes is committed,
   so the build works on Vercel, where the app is not there.
 - **The timer** is `src/components/Timer.astro` and `src/scripts/timer.ts`. It counts from the moment it
@@ -88,9 +89,10 @@ timer/25`): the shell rewrites an argument that starts with a slash into a Windo
   figures in `src/figures/`, the keepsakes from the app's own code through the sync. The art packs the
   app's village is drawn with may not be passed on, and `check-art` fails the build if a picture here
   cannot be accounted for or matches a file in them.
-- **Legal.** `/privacy` is `src/pages/privacy.astro`, written from the app's `store/privacy.md`; `/terms`
-  is data in `src/content/legal.ts`. When the app begins to send something new, or stops, that file and
-  `/privacy` change together.
+- **Legal.** `/privacy` is `src/pages/privacy.astro`, written from the app's `store/privacy.md` and from
+  the list of everything it can send (the app's `src/content/analytics.ts`); `/terms` is data in
+  `src/content/legal.ts`. When the app begins to send something new, or stops, `/privacy` changes with
+  it, and a check sees to that: see "After the app changes".
 - **Checks** run in `bun run check` (the source), `bun run build` (the built site) and
   `bun run check-chrome` (in a real browser, under the headers production sends). The Chrome checks run on
   this machine, not on Vercel.
@@ -118,7 +120,18 @@ timer/25`): the shell rewrites an argument that starts with a slash into a Windo
 bun run sync && bun run gen:icons && bun run check && bun run build
 ```
 
-Read the diff in `src/data/app/`, and read `/privacy` against the app's `store/privacy.md`.
+Read the diff in `src/data/app/`.
+
+**If `check-content` then fails on `/privacy`**, the app's privacy notes or its list of what it sends has
+changed since the page was last read against them. Read `src/pages/privacy.astro` against the app's
+`src/content/analytics.ts` (the code) and its `store/privacy.md` (the notes), change what is no longer
+true, move `LEGAL_UPDATED` if the words changed, and only then copy the new pair from
+`src/data/app/privacy.json` into `PRIVACY_READ_AGAINST` in `src/config.ts`. The check cannot read the
+page for you: it only knows that nobody has yet.
+
+It also fails if the app stops being set the way the site says it is (usage sharing on until switched
+off, the daily note off until switched on, the screen dimming during a session). The message names the
+pages to rewrite.
 
 ## The guides
 

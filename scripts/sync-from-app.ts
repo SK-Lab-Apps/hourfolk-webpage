@@ -17,6 +17,7 @@
  * Nothing under the app's assets/packs/ is ever read here. That art is
  * licensed for the app and may not be passed on (scripts/check-art.ts).
  */
+import { createHash } from 'node:crypto';
 import { copyFile, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { join, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -81,15 +82,19 @@ const wishShort = (await load('src', 'content', 'wishes.ts')).wishShort as Recor
 const focus = (await load('src', 'content', 'focus.ts')) as { FOCUS_KINDS: string[]; focusWords: Record<string, { chip: string }>; PULL_KINDS: string[]; pullWords: Record<string, { chip: string }> };
 const seasons = (await load('src', 'content', 'seasons.ts')).SEASONS as string[];
 const ambientNames = (await load('src', 'ui', 'words.ts')).AMBIENT_NAME as Record<string, string>;
+// How a new village is set before its owner changes anything, and the sounds a session can have.
+type Settings = { dimDuringSession: boolean; ambient: string; note: { enabled: boolean }; analytics: boolean; sessionMinutes: number; dailyGoalMinutes: number };
+const saved = (await load('src', 'services', 'storage', 'snapshot.ts')) as { defaultSettings: Settings; AMBIENTS: string[] };
 const events = (JSON.parse(await readFile(inApp('src', 'content', 'events.json'), 'utf8')) as { events: { id: string; title: string }[] }).events;
 const wardrobe = (JSON.parse(await readFile(inApp('src', 'content', 'generated', 'wardrobe.json'), 'utf8')) as { items: WardrobeItem[] }).items.filter((item) => item.kind === 'wardrobe');
 const appJson = (JSON.parse(await readFile(inApp('app.json'), 'utf8')) as { expo: { name: string; version: string; ios?: { bundleIdentifier?: string; supportsTablet?: boolean } } }).expo;
-// The sounds to focus by are the loops the app ships, by their file names; their names are the app's own.
-const ambient = (await readdir(inApp('assets', 'audio', 'ambient')))
-  .filter((file) => file.endsWith('.wav'))
-  .map((file) => file.replace(/\.wav$/, ''))
-  .sort((a, b) => Object.keys(ambientNames).indexOf(a) - Object.keys(ambientNames).indexOf(b))
-  .map((id) => ({ id, name: ambientNames[id] ?? id }));
+// The sounds to focus by: the app's own list, without "silence", under the app's own names. Each must be a
+// loop the app really ships.
+const shipped = new Set((await readdir(inApp('assets', 'audio', 'ambient'))).map((file) => file.replace(/\.wav$/, '')));
+const ambient = saved.AMBIENTS.filter((id) => id !== 'silence').map((id) => {
+  if (!shipped.has(id)) throw new Error(`[sync] the app lists the sound "${id}" and ships no assets/audio/ambient/${id}.wav`);
+  return { id, name: ambientNames[id] ?? id };
+});
 
 // The App Store listing the owner drafted: its name, its subtitle and the six screens it shows, each with
 // the caption it is given there. The site shows the same six, under the same words.
@@ -105,6 +110,24 @@ const screens = [...listing.matchAll(/^\|\s*(\d)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)
   screen: row[3]!.replace(/\*\*/g, '').trim(),
 }));
 if (screens.length !== 6) throw new Error(`[sync] expected the six screenshots of the app's store/metadata.md, found ${screens.length}`);
+
+// What the app tells its analytics service, as two fingerprints: one of the app's own privacy notes
+// (store/privacy.md, which /privacy is written from) and one of the list of what it can send
+// (src/content/analytics.ts). /privacy records the pair it was last read against; when either moves,
+// scripts/check-content.ts fails until the page has been read against the app again.
+const sha = (text: string) => createHash('sha256').update(text.replace(/\r\n/g, '\n')).digest('hex').slice(0, 16);
+const analytics = (await load('src', 'content', 'analytics.ts')) as { events: Record<string, { properties: Record<string, unknown> }>; playerProperties: Record<string, unknown>; screens: Record<string, unknown> };
+const sent = {
+  events: Object.fromEntries(Object.keys(analytics.events).sort().map((name) => [name, Object.keys(analytics.events[name]!.properties).sort()])),
+  aboutThePlayer: Object.keys(analytics.playerProperties).sort(),
+  screens: Object.keys(analytics.screens).sort(),
+};
+const privacy = {
+  notes: sha(await readFile(inApp('store', 'privacy.md'), 'utf8')),
+  sent: sha(JSON.stringify(sent)),
+  events: Object.keys(sent.events).length,
+  aboutThePlayer: sent.aboutThePlayer.length,
+};
 
 const git = (...args: string[]): string => {
   // --no-optional-locks: looking at the app's repository must not write to it, not even its index.
@@ -156,6 +179,18 @@ const session = {
   endEarlyHoldSeconds: S.endEarlyHoldSeconds,
   lanternFullAtMinute: S.lanternFullAtMinute,
   goal: balance.goal,
+  /**
+   * How a new village is set until its owner says otherwise. The site says several of these in words
+   * ("the screen dims by itself", "on unless you switch it off"); scripts/check-content.ts fails if the
+   * app's defaults stop agreeing with them.
+   */
+  defaults: {
+    sessionMinutes: saved.defaultSettings.sessionMinutes,
+    dimDuringSession: saved.defaultSettings.dimDuringSession,
+    sound: saved.defaultSettings.ambient,
+    dailyNote: saved.defaultSettings.note.enabled,
+    shareUsage: saved.defaultSettings.analytics,
+  },
   sounds: ambient,
   focusOn: focus.FOCUS_KINDS.map((id) => ({ id, name: focus.focusWords[id]!.chip })),
   pulledBy: focus.PULL_KINDS.map((id) => ({ id, name: focus.pullWords[id]!.chip })),
@@ -249,6 +284,7 @@ await write('village.json', village);
 await write('shop.json', shop);
 await write('keepsakes.json', keepsakes.map(({ id, name, source, rows, inks }) => ({ id, name, source, rows, inks })));
 await write('counts.json', counts);
+await write('privacy.json', privacy);
 await write('store.json', { name: listed('Name'), subtitle: listed('Subtitle'), promotionalText: listed('Promotional text'), screens, iphoneOnly: appJson.ios?.supportsTablet === false });
 
 // ── 3. the three things of the app's that are the owner's to use ────────────────

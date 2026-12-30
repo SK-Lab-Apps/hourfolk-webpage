@@ -26,10 +26,11 @@ import { existsSync } from 'node:fs';
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parse as parseYaml } from 'yaml';
-import { SITE_NAME, STORE_NAME } from '../src/config';
+import { PRIVACY_READ_AGAINST, SITE_NAME, STORE_NAME } from '../src/config';
 import { LENGTH_SAYS } from '../src/content/lengths';
 import { PAGES, PLANNED_GUIDES } from '../src/content/plan';
 import { SCREENS } from '../src/content/screens';
+import privacy from '../src/data/app/privacy.json';
 import session from '../src/data/app/session.json';
 import store from '../src/data/app/store.json';
 import { MEDICAL_ALLOWED_FILES, describeHit, findBanned, listBanned } from './lib/banned';
@@ -269,6 +270,18 @@ if (!only) {
     const text = (await readFile(file, 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*(import\b.*|\/\/.*)$/gm, '');
     checkWords(text, where, MEDICAL_ALLOWED_FILES.has(where));
   }
+
+  // What the site says in words about how the app is set until someone changes it. If the app's defaults
+  // move, these pages are wrong, and one of them is the privacy policy.
+  const defaults = session.defaults;
+  if (defaults.shareUsage !== true) fail('the app', 'no longer shares anonymous usage unless switched off. /privacy (sections 1 and 4), the home page and the questions in src/content/faq.ts all say it does: rewrite them with the app\'s store/privacy.md');
+  if (defaults.dailyNote !== false) fail('the app', 'now has the daily note on from the start. /support says it is off until it is turned on (src/content/faq.ts)');
+  if (defaults.dimDuringSession !== true) fail('the app', 'no longer dims the screen during a session unless asked. The home page and /support say the screen dims by itself');
+  // The privacy policy was written from two files of the app's. When either has changed since the page
+  // was last read against it, nobody has yet looked at whether the page is still true.
+  if (privacy.notes !== PRIVACY_READ_AGAINST.notes) fail('/privacy', 'the app\'s store/privacy.md has changed since this page was read against it. Read src/pages/privacy.astro against it, change what is no longer true (and LEGAL_UPDATED if the words change), then copy "notes" from src/data/app/privacy.json into PRIVACY_READ_AGAINST in src/config.ts');
+  if (privacy.sent !== PRIVACY_READ_AGAINST.sent) fail('/privacy', 'the list of what the app can send (its src/content/analytics.ts) has changed since this page was read against it. Read section 1 of src/pages/privacy.astro against it, change what is no longer true (and LEGAL_UPDATED if the words change), then copy "sent" from src/data/app/privacy.json into PRIVACY_READ_AGAINST in src/config.ts');
+  if (!session.quickLengths.includes(defaults.sessionMinutes)) warn('the app', `the lantern opens on ${defaults.sessionMinutes} minutes, which is not one of the lengths offered at a tap: /focus-timer opens on it all the same`);
 
   // Every length the app offers at a tap has its line, and there is no line for a length it does not offer.
   for (const minutes of session.quickLengths) if (!LENGTH_SAYS[minutes]) fail('src/content/lengths.ts', `no line for ${minutes} minutes, which the app offers as a quick choice`);

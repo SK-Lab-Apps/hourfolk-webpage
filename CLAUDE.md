@@ -173,8 +173,15 @@ layout. `bun run check-launch` lists what is still open before launch.
   line in `src/content/lengths.ts` if the app offers it at a tap.
 - **A new page written as code:** give it a date in `src/content/plan.ts`, and a link in
   `src/content/nav.ts` once it exists.
-- **After the app changes:** `bun run sync`, read the diff in `src/data/app/`, and read `/privacy` against
-  the app's `store/privacy.md`. The two must never disagree.
+- **After the app changes:** `bun run sync`, then read the diff in `src/data/app/`. The sync also takes a
+  fingerprint of the app's `store/privacy.md` and of its list of everything it can send
+  (`src/content/analytics.ts`). When either has moved, `check-content` fails until `/privacy` has been
+  read against both (the list is the code; the notes are the owner's words about it, and have been wrong
+  in a detail before), what is no longer true has been changed, and the new pair has been copied into
+  `PRIVACY_READ_AGAINST` in `src/config.ts`. The page and the app must never disagree. The site also
+  says in words how the app is set until someone changes it (usage sharing on, the daily note off, the
+  screen dimming, the length the lantern opens on); those come through the sync too, and `check-content`
+  fails when one of them stops being true.
 
 ## Layout rules learned the hard way
 

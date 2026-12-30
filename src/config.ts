@@ -43,6 +43,17 @@ export const GOVERNING_LAW: string | null = null;
 export const LEGAL_UPDATED = '2026-12-30';
 
 /**
+ * What /privacy was last read against: the fingerprints, from
+ * src/data/app/privacy.json, of the app's own privacy notes (store/privacy.md)
+ * and of its list of everything it can send (src/content/analytics.ts). When
+ * the app changes either, `bun run sync` writes new ones and
+ * `bun run check-content` fails. Then: read /privacy against both, change
+ * what is no longer true, move LEGAL_UPDATED if the words changed, and only
+ * then copy the new pair here.
+ */
+export const PRIVACY_READ_AGAINST = { notes: 'a4f22763d69d042d', sent: '7e9570c573f51102' } as const;
+
+/**
  * TODO(you): the app's number in App Store Connect (App Information > Apple
  * ID), as a string of digits. While it is null every store button reads
  * COMING_SOON and is not a link, there is no Smart App Banner and no QR code.
