@@ -1,0 +1,27 @@
+---
+/**
+ * How the effect of a gamified course system changed over 14 weeks, as one
+ * long study described it: strong at first, falling from about the fourth
+ * week, and partly recovering between the sixth and tenth. A drawing of that
+ * pattern, not of the data: the figure says so on its face. (Rodrigues and
+ * others, 2022; CONTENT_REVIEW.md.)
+ */
+const X0 = 12;
+const COL = 24;
+const FLOOR = 124;
+const FULL = 78;
+// A level for each of the 14 weeks: high, a dip, a partial recovery.
+const levels = [1, 1, 0.98, 0.94, 0.78, 0.62, 0.52, 0.5, 0.56, 0.64, 0.7, 0.74, 0.76, 0.77];
+---
+<svg class="fig-svg" viewBox="0 0 360 170" shape-rendering="crispEdges">
+  <text x="12" y="14">A drawing of the pattern, not of the data</text>
+  <text x="12" y="32">How much the game elements added</text>
+  {levels.map((level, week) => (
+    <rect class="fig-warm" x={X0 + week * COL} y={FLOOR - FULL * level} width={COL - 2} height={FULL * level} />
+  ))}
+  <line class="fig-rule" x1={X0} y1={FLOOR + 0.5} x2="348" y2={FLOOR + 0.5} />
+  {[1, 4, 7, 10, 14].map((week) => (
+    <text x={X0 + (week - 1) * COL + (COL - 2) / 2} y={FLOOR + 16} text-anchor="middle">{week}</text>
+  ))}
+  <text x="348" y={FLOOR + 34} text-anchor="end">weeks since the start</text>
+</svg>

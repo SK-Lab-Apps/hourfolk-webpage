@@ -1,0 +1,28 @@
+---
+/**
+ * How often people lost their place in a task with steps, after no
+ * interruption, after one of about 2.8 seconds, and after one of about 4.4
+ * seconds: the rate doubled and tripled. Bars of one, two and three units.
+ * (Altmann, Trafton and Hambrick, 2014; CONTENT_REVIEW.md.)
+ */
+const UNIT = 92;
+const bars = [
+  { label: 'No interruption', times: 1, shown: 'the usual rate' },
+  { label: 'Interrupted for about 2.8 seconds', times: 2, shown: '2×' },
+  { label: 'Interrupted for about 4.4 seconds', times: 3, shown: '3×' },
+];
+---
+<svg class="fig-svg" viewBox="0 0 360 168" shape-rendering="crispEdges">
+  <text x="12" y="14">How often people lost their place in the task</text>
+  {bars.map((bar, i) => {
+    const y = 34 + i * 44;
+    return (
+      <g>
+        <title>{`${bar.label}: ${bar.times === 1 ? 'the usual rate of errors' : `${bar.times} times the usual rate of errors`}`}</title>
+        <text class="fig-strong" x="12" y={y + 4}>{bar.label}</text>
+        <rect class="fig-warm" x="12" y={y + 10} width={bar.times * UNIT} height="14" />
+        {bar.times === 1 ? <text x={12 + bar.times * UNIT + 6} y={y + 21.5}>{bar.shown}</text> : <text class="fig-num" x={12 + bar.times * UNIT + 6} y={y + 23}>{bar.shown}</text>}
+      </g>
+    );
+  })}
+</svg>

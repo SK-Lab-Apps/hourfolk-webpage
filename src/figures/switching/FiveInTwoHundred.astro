@@ -1,0 +1,23 @@
+---
+/**
+ * The 200 people tested in a driving simulator in 2010, one square each: the
+ * five (2.5 percent) who did two demanding things at once with no loss, and
+ * the 195 who did worse. (Watson and Strayer, 2010; CONTENT_REVIEW.md.)
+ */
+const PEOPLE = 200;
+const UNAFFECTED = PEOPLE * 0.025; // 2.5 percent of 200: five people
+const PER_ROW = 25;
+const SIZE = 11;
+const GAP = 2.4;
+const squares = Array.from({ length: PEOPLE }, (_, i) => i < UNAFFECTED);
+---
+<svg class="fig-svg" viewBox="0 0 360 172" shape-rendering="crispEdges">
+  <text x="12" y="14">200 people doing two demanding things at once</text>
+  {squares.map((unaffected, i) => (
+    <rect class={unaffected ? 'fig-warm' : 'fig-quiet'} x={12 + (i % PER_ROW) * (SIZE + GAP)} y={26 + Math.floor(i / PER_ROW) * (SIZE + GAP)} width={SIZE} height={SIZE} />
+  ))}
+  <rect class="fig-warm" x="12" y="140" width="10" height="10" />
+  <text x="27" y="149.5">No loss on either task: 5 people</text>
+  <rect class="fig-quiet" x="12" y="158" width="10" height="10" />
+  <text x="27" y="167.5">Everyone else: 195 people, most of them clearly worse</text>
+</svg>

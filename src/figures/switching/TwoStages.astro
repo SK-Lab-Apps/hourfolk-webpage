@@ -1,0 +1,43 @@
+---
+/**
+ * What a switch between two tasks is made of, in the model four experiments
+ * supported in 2001: between the end of one task and the start of the next
+ * come two steps, changing the goal and loading the new task's rules. The
+ * second takes longer when the rules are complex. A diagram of the model, not
+ * of data: the figure says so on its face. (Rubinstein, Meyer and Evans, 2001;
+ * CONTENT_REVIEW.md.)
+ */
+const rows = [
+  { label: 'Staying on one task', y: 46, spans: [{ x: 12, w: 336, kind: 'task', says: 'Task A' }] },
+  {
+    label: 'Switching to another',
+    y: 104,
+    spans: [
+      { x: 12, w: 120, kind: 'task', says: 'Task A' },
+      { x: 134, w: 34, kind: 'switch', says: '' },
+      { x: 170, w: 58, kind: 'switch', says: '' },
+      { x: 230, w: 118, kind: 'task', says: 'Task B' },
+    ],
+  },
+];
+---
+<svg class="fig-svg" viewBox="0 0 360 196" shape-rendering="crispEdges">
+  <text x="12" y="14">A diagram of the model, not of data</text>
+  {rows.map((row) => (
+    <g>
+      <text class="fig-strong" x="12" y={row.y - 8}>{row.label}</text>
+      {row.spans.map((span) => (
+        <g>
+          <rect class={span.kind === 'task' ? 'fig-warm' : 'fig-cool'} x={span.x} y={row.y} width={span.w} height="18" />
+          {span.says && <text class="fig-strong" x={span.x + 8} y={row.y + 13} style="fill: var(--color-on-amber);">{span.says}</text>}
+        </g>
+      ))}
+    </g>
+  ))}
+  <text x="134" y="140">1</text>
+  <text x="170" y="140">2</text>
+  <rect class="fig-cool" x="12" y="154" width="10" height="10" />
+  <text x="27" y="163.5">1 Change the goal</text>
+  <rect class="fig-cool" x="12" y="174" width="10" height="10" />
+  <text x="27" y="183.5">2 Load the new rules: longer when they are complex</text>
+</svg>

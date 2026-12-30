@@ -90,6 +90,22 @@ wide, the page says so; no claim promises a result; nothing diagnoses, treats or
 | Buyalskaya 2023 | Buyalskaya A, Ho H, Milkman KL, Li X, Duckworth AL, Camerer C. What can machine learning teach us about habit formation? Evidence from exercise and hygiene. *PNAS* 120(17): e2216115120. https://doi.org/10.1073/pnas.2216115120 | Abstract, Europe PMC (PMID 37068252), and the published correction (PMID 37590420; PNAS 120(34): e2312763120), read through NCBI's BioC service |
 | Sharif 2017 | Sharif MA, Shu SB. The Benefits of Emergency Reserves: Greater Preference and Persistence for Goals that Have Slack with a Cost. *Journal of Marketing Research* 54(3): 495–509. https://doi.org/10.1509/jmr.15.0231 | Abstract, OpenAlex |
 | Wood 2016 | Wood W, Rünger D. Psychology of Habit. *Annual Review of Psychology* 67: 289–314. https://doi.org/10.1146/annurev-psych-122414-033417 | Abstract, Europe PMC (PMID 26361052) |
+| Monsell 2003 | Monsell S. Task switching. *Trends in Cognitive Sciences* 7(3): 134–140. https://doi.org/10.1016/S1364-6613(03)00028-7 | Abstract, Europe PMC (PMID 12639695) |
+| Rubinstein 2001 | Rubinstein JS, Meyer DE, Evans JE. Executive control of cognitive processes in task switching. *Journal of Experimental Psychology: Human Perception and Performance* 27(4): 763–797. https://doi.org/10.1037/0096-1523.27.4.763 | Abstract, Europe PMC (PMID 11518143) |
+| Altmann 2014 | Altmann EM, Trafton JG, Hambrick DZ. Momentary interruptions can derail the train of thought. *Journal of Experimental Psychology: General* 143(1): 215–226. https://doi.org/10.1037/a0030986 | Abstract, Europe PMC (PMID 23294345) |
+| Watson 2010 | Watson JM, Strayer DL. Supertaskers: Profiles in extraordinary multitasking ability. *Psychonomic Bulletin & Review* 17(4): 479–485. https://doi.org/10.3758/PBR.17.4.479 | Abstract, Europe PMC (PMID 20702865) |
+| Sanbonmatsu 2013 | Sanbonmatsu DM, Strayer DL, Medeiros-Ward N, Watson JM. Who multi-tasks and why? Multi-tasking ability, perceived multi-tasking ability, impulsivity, and sensation seeking. *PLOS ONE* 8(1): e54402. https://doi.org/10.1371/journal.pone.0054402 | Abstract, Europe PMC (PMID 23372720) |
+| Ophir 2009 | Ophir E, Nass C, Wagner AD. Cognitive control in media multitaskers. *PNAS* 106(37): 15583–15587. https://doi.org/10.1073/pnas.0903620106 | Abstract, Europe PMC (PMID 19706386) |
+| Wiradhany 2017 | Wiradhany W, Nieuwenstein MR. Cognitive control in media multitaskers: Two replication studies and a meta-analysis. *Attention, Perception, & Psychophysics* 79(8): 2620–2641. https://doi.org/10.3758/s13414-017-1408-4 | Abstract, Europe PMC (PMID 28840547). A correction (PMID 29238911) concerns the number of people in one group of the first study, and changes nothing the page says |
+| Lavie 1979 | Lavie P. Ultradian rhythms in alertness - a pupillometric study. *Biological Psychology* 9(1): 49–62. https://doi.org/10.1016/0301-0511(79)90022-X | Abstract, Europe PMC (PMID 534670) |
+| Okawa 1984 | Okawa M, Matousek M, Petersén I. Spontaneous vigilance fluctuations in the daytime. *Psychophysiology* 21(2): 207–211. https://doi.org/10.1111/j.1469-8986.1984.tb00206.x | Abstract, OpenAlex (PMID 6539480) |
+| Hayashi 1994 | Hayashi M, Sato K, Hori T. Ultradian rhythms in task performance, self-evaluation, and EEG activity. *Perceptual and Motor Skills* 79(2): 791–800. https://doi.org/10.2466/pms.1994.79.2.791 | Abstract, Europe PMC (PMID 7870505) |
+| Rodrigues 2022 | Rodrigues L, Pereira FD, Toda AM, Palomino PT, Pessoa MSP, Carvalho LSG, Fernandes D, Oliveira E, Cristea AI, Isotani S. Gamification suffers from the novelty effect but benefits from the familiarization effect: Findings from a longitudinal study. *International Journal of Educational Technology in Higher Education* 19: 13. https://doi.org/10.1186/s41239-021-00314-6 | Abstract, OpenAlex |
+| Hamari 2014 | Hamari J, Koivisto J, Sarsa H. Does Gamification Work? A Literature Review of Empirical Studies on Gamification. *Proceedings of the 47th Hawaii International Conference on System Sciences*: 3025–3034. https://doi.org/10.1109/HICSS.2014.377 | Abstract, OpenAlex |
+| Sailer 2020 | Sailer M, Homner L. The Gamification of Learning: a Meta-analysis. *Educational Psychology Review* 32(1): 77–112. https://doi.org/10.1007/s10648-019-09498-w | Abstract, OpenAlex |
+| Deci 1999 | Deci EL, Koestner R, Ryan RM. A meta-analytic review of experiments examining the effects of extrinsic rewards on intrinsic motivation. *Psychological Bulletin* 125(6): 627–668. https://doi.org/10.1037/0033-2909.125.6.627 | Abstract, Europe PMC (PMID 10589297) |
+| Cerasoli 2014 | Cerasoli CP, Nicklin JM, Ford MT. Intrinsic motivation and extrinsic incentives jointly predict performance: a 40-year meta-analysis. *Psychological Bulletin* 140(4): 980–1008. https://doi.org/10.1037/a0035661 | Abstract, Europe PMC (PMID 24491020) |
+| Etkin 2016 | Etkin J. The Hidden Cost of Personal Quantification. *Journal of Consumer Research* 42(6): 967–984. https://doi.org/10.1093/jcr/ucv095 | Abstract, OpenAlex |
 
 ---
 
@@ -309,6 +325,70 @@ Checked 2026-12-31.
 | The streak in Hourfolk forgives one missed day each week | The app, through the sync (`session.goal.forgivenEveryDays`) | ✅ `check-content` fails if the app changes it |
 
 H2 phrasing checked on 2026-12-31 against a web search for: "do streaks help build habits what happens when you break a streak how long does it take to form a habit 21 days 66 days".
+
+## /learn/why-task-switching-costs-so-much
+
+Checked 2026-12-31.
+
+| Claim on the page | Source | Status |
+|---|---|---|
+| 2010: 200 people drove in a simulator while doing a demanding memory task by ear; the vast majority did worse than at each task alone; 5 of them (2.5%) lost nothing on either | Watson 2010, abstract ("the vast majority of participants showed significant performance decrements in dual-task conditions… 2.5% of the sample showed absolutely no performance decrements") | ✅ 2.5% of 200 is 5. The figure's legend says "most of them clearly worse" of the other 195, since the abstract says "the vast majority" and not "all" |
+| "The exception is a task that needs none": walking and talking | Ordinary examples; no study is claimed for them | ⚠️ Given as examples, not findings |
+| A model supported by four experiments in 2001: change the goal, then load the new task's rules; every switch cost time; more with complex rules, less with a cue | Rubinstein 2001, abstract ("switching-time costs that increased with rule complexity but decreased with task cuing"; "goal-shifting and rule-activation stages") | ✅ The figure says it is a diagram of the model |
+| Right after a switch people respond substantially more slowly and usually with more errors; preparation reduces the cost and does not remove it | Monsell 2003, abstract | ✅ |
+| "Each cost is small when it is measured in the laboratory" | Monsell 2003 describes the tasks as simple; no size is given on the page | ✅ No number is stated, because the abstract gives none |
+| 2014: in a task of ordered steps, interruptions averaging 2.8 seconds doubled the rate of losing one's place and 4.4 seconds tripled it; errors of other kinds did not rise | Altmann 2014, abstract | ✅ The figure draws bars of one, two and three units |
+| 2009: attention residue; finishing was not enough; finishing under time pressure cleared it best | Leroy 2009, abstract (as above) | ✅ |
+| "You will often see 23 minutes. We could not find that number in the published summaries of the studies it is credited to" | The abstracts of Mark 2005 and Mark 2008, read 2026-12-31, which do not contain it | ⚠️ Worded as what we found; the full papers were not read |
+| 24 office workers: 57 percent of areas of work interrupted; most resumed the same day, after more than two other activities | Mark 2005, abstract (as above) | ✅ |
+| Interrupted people finished sooner by working faster, with more stress, frustration and effort | Mark 2008, abstract (as above) | ✅ |
+| Those who multitask most are not the most able to; they rate their ability far above their results; some multitask because they find it hard to shut out distractions | Sanbonmatsu 2013, abstract | ✅ |
+| 2009: people who used several media at once were more easily distracted on laboratory tests and worse at switching | Ophir 2009, abstract | ✅ |
+| 2017: two repeats and a pooling; 5 of 14 tests came out the same way, 2 held under a stricter analysis; the pooled link was weak and disappeared after correcting for small studies; the link is in doubt | Wiradhany 2017, abstract | ✅ |
+| "No solid evidence that it wears your attention down for good" | Our summary of the two rows above | ⚠️ Worded as an absence of solid evidence |
+
+H2 phrasing checked on 2026-12-31 against a web search for: "why is multitasking bad how long does it take to refocus after switching tasks is multitasking a myth". A figure of 40 percent of productive time lost to switching is widely quoted from the American Psychological Association; that page would not load for us, so the figure is not on the site.
+
+## /learn/is-90-minutes-a-natural-rhythm
+
+Checked 2026-12-31.
+
+| Claim on the page | Source | Status |
+|---|---|---|
+| A night's sleep repeats its cycle four to six times, each averaging about 90 minutes | StatPearls, sleep stages, abstract (as above) | ✅ The figure draws five cycles and says a night has four to six |
+| Kleitman proposed that arousal goes on rising and falling about every hour and a half through the day: the basic rest-activity cycle | Neubauer 1995, abstract ("Kleitman's notion of a basic rest-activity cycle (BRAC), which states an approximate 1.5-h rhythm of arousal") | ✅ Kleitman's own 1982 paper has no abstract in the services we use, so it is not listed as a source |
+| 1979: eight young adults, pupils measured every 15 minutes for ten hours; cycles of 75 to 125 minutes in the steadiness of the pupil; sleepiness ratings did not follow consistently | Lavie 1979, abstract ("75 to 125 min rhythms"; "no consistent correspondence between Stanford Sleepiness Scores and pupillary activity") | ✅ "Steadiness of the pupil" is our plain wording for the range of pupillary motility |
+| 1984: nine people, repeated brain-wave recordings through an ordinary day; a period of 60 to 110 minutes; individual patterns unstable when retested weeks later | Okawa 1984, abstract | ✅ |
+| 1994: ten students tested every 15 minutes for nine hours; performance and mood moved together at twelve cycles a day, one every two hours | Hayashi 1994, abstract ("12 cycles per day") | ✅ 24 hours ÷ 12 is 2 hours. The abstract calls this the basic rest-activity cycle; the page gives the number |
+| 1995: sixty people, a short thinking task every ten minutes for nine hours; strict statistics; no 90-minute rhythm in performance, alertness or mood; slower swings instead; looser reanalysis brought the rhythm out; earlier reports may reflect lenient methods | Neubauer 1995, abstract (as above) | ✅ |
+| "What has not been shown is… that your ability to do mental work peaks and dips on a 90-minute schedule" | Our summary of the four studies | ⚠️ Worded as not shown, not as disproved |
+| The claim about expert performers and 90-minute sessions: the 1993 study's summary says nothing about session length; the full paper was not checked | Ericsson 1993, abstract (as above) | ⚠️ Neither confirmed nor contradicted, and the page says so |
+| A monotonous 50-minute task: worse over time unless briefly interrupted | Illinois 2011 (as above) | ✅ |
+| A break of 20 to 30 minutes did more good than an hour of the day did harm | Sievertsen 2016, abstract (as above) | ✅ |
+| "We did not find a large modern test of whether work done in 90-minute blocks comes out better" | Our own search on 2026-12-31 | ⚠️ Worded as what we found |
+
+H2 phrasing checked on 2026-12-31 against a web search for: "is the 90 minute focus cycle real ultradian rhythm 90 minute work blocks science".
+
+## /learn/does-making-focus-a-game-work
+
+Checked 2026-12-31.
+
+| Claim on the page | Source | Status |
+|---|---|---|
+| Gamification: using the parts of a game somewhere that is not a game | Rodrigues 2022, abstract ("using game elements outside games") | ✅ |
+| An early review: gamification produces positive effects, which depend greatly on the setting and the users | Hamari 2014, abstract | ✅ |
+| 2020 pooling of gamified learning: small positive effects on learning (0.49), motivation (0.36) and behavior (0.25); in the most rigorous studies the first held and the other two were less stable; fiction, and competition combined with collaboration, helped behavior | Sailer 2020, abstract | ✅ The figure gives the three numbers |
+| "We did not find a pooled analysis of timers or focus apps, ours included" | Our own search on 2026-12-31 | ⚠️ Worded as what we found |
+| 756 students, 14 weeks of programming courses, a gamified and a plain version; the advantage shrank from about week four for two to six weeks, then partly recovered between weeks six and ten; novelty and familiarity | Rodrigues 2022, abstract | ✅ The figure says it draws the pattern, not the data |
+| 1999 pooling of 128 experiments: rewards for taking part, for finishing and for doing well each reduced carrying on by choice (−0.40, −0.36, −0.28); praise raised it (+0.33) | Deci 1999, abstract | ✅ The figure gives the four numbers |
+| "The experiments were about things people already liked doing" | Deci 1999: the measure is intrinsic motivation for the activity | ✅ The caution that it says less about tasks nobody enjoys is ours, and is worded as a caution |
+| 40 years of research: wanting to do a thing for its own sake predicted how well people did it; incentives predicted how much; the two are not necessarily opposed | Cerasoli 2014, abstract | ✅ |
+| Six experiments, 2016: measuring an activity made people do more of it and enjoy it less; it felt more like work; some then gave it up sooner | Etkin 2016, abstract | ✅ |
+| How Hourfolk is built: Glow only from focused minutes; nothing to buy; a happy village makes a session worth more; nobody leaves, nothing got with Glow breaks, nothing scolds | The app (its listing in `store/metadata.md`, its rules in the sync) | ✅ Stated as fact about the app; the page says nobody has tested whether it makes anyone focus more |
+
+The page opens by saying that the site belongs to an app of this kind and has an interest in the answer.
+
+H2 phrasing checked on 2026-12-31 against a web search for: "does gamification actually work for productivity and studying do gamified apps help you focus long term".
 
 ## /timer/25
 

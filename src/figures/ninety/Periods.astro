@@ -1,0 +1,37 @@
+---
+/**
+ * How long the rhythm was, in the three studies that found one: 75 to 125
+ * minutes, 60 to 110 minutes, and about 120 minutes, on a line with 90 marked.
+ * (Lavie, 1979; Okawa and others, 1984; Hayashi and others, 1994;
+ * CONTENT_REVIEW.md.)
+ */
+const X0 = 12;
+const PER_MINUTE = 336 / 150;
+const x = (minute: number) => X0 + minute * PER_MINUTE;
+const rows = [
+  { label: '1979', from: 75, to: 125, shown: '75 to 125 minutes' },
+  { label: '1984', from: 60, to: 110, shown: '60 to 110 minutes' },
+  { label: '1994', from: 118, to: 122, shown: 'about 120 minutes' },
+];
+---
+<svg class="fig-svg" viewBox="0 0 360 178" shape-rendering="crispEdges">
+  <text x="12" y="14">How long one cycle was, in the studies that found one</text>
+  {/* The mark at 90 minutes, behind the bars. */}
+  <line class="fig-rule" x1={x(90) + 0.5} y1="24" x2={x(90) + 0.5} y2="136" />
+  {rows.map((row, i) => {
+    const y = 40 + i * 34;
+    return (
+      <g>
+        <title>{`${row.label}: ${row.shown}`}</title>
+        <text class="fig-strong" x={X0} y={y - 6}>{row.label}</text>
+        <text x="348" y={y - 6} text-anchor="end">{row.shown}</text>
+        <rect class="fig-warm" x={x(row.from)} y={y} width={(row.to - row.from) * PER_MINUTE} height="12" />
+      </g>
+    );
+  })}
+  <line class="fig-rule" x1={X0} y1="136.5" x2="348" y2="136.5" />
+  {[0, 30, 60, 90, 120, 150].map((minute) => (
+    <text class={minute === 90 ? 'fig-strong' : undefined} x={x(minute)} y="152" text-anchor={minute === 0 ? 'start' : minute === 150 ? 'end' : 'middle'}>{minute === 150 ? '150 min' : minute}</text>
+  ))}
+  <text x="12" y="172">The line marks 90 minutes</text>
+</svg>

@@ -1,0 +1,30 @@
+---
+/**
+ * A night's sleep as cycles of about 90 minutes: five of them drawn to scale
+ * on a line of seven and a half hours. A night has four to six. An example of
+ * the average, not a record of anyone's night: the figure says so on its
+ * face. (StatPearls, "Physiology, Sleep Stages"; CONTENT_REVIEW.md.)
+ */
+const X0 = 12;
+const HOURS = 7.5;
+const PER_MINUTE = 336 / (HOURS * 60);
+const CYCLE = 90;
+const cycles = [0, 1, 2, 3, 4];
+---
+<svg class="fig-svg" viewBox="0 0 360 122" shape-rendering="crispEdges">
+  <text x="12" y="14">An example of the average, not anyone's night</text>
+  <text class="fig-strong" x={X0} y="38">A night's sleep</text>
+  <text x="348" y="38" text-anchor="end">five cycles of about 90 minutes</text>
+  {cycles.map((i) => (
+    <g>
+      <title>{`Sleep cycle ${i + 1}: about 90 minutes`}</title>
+      <rect class="fig-cool" x={X0 + i * CYCLE * PER_MINUTE} y="46" width={CYCLE * PER_MINUTE - 2} height="16" />
+    </g>
+  ))}
+  <line class="fig-rule" x1={X0} y1="72.5" x2="348" y2="72.5" />
+  {[0, 1.5, 3, 4.5, 6, 7.5].map((hour) => (
+    <text x={X0 + hour * 60 * PER_MINUTE} y="88" text-anchor={hour === 0 ? 'start' : hour === HOURS ? 'end' : 'middle'}>{hour === HOURS ? '7.5 hours' : hour}</text>
+  ))}
+  <rect class="fig-cool" x="12" y="104" width="10" height="10" />
+  <text x="27" y="113.5">One cycle through the stages of sleep</text>
+</svg>

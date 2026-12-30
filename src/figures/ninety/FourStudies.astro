@@ -1,0 +1,37 @@
+---
+/**
+ * Four studies that looked for a rhythm of about 90 minutes in waking hours,
+ * with the number of people in each as a bar: three small ones that found
+ * one, and a larger one that did not. (Lavie, 1979; Okawa and others, 1984;
+ * Hayashi and others, 1994; Neubauer and Freudenthaler, 1995;
+ * CONTENT_REVIEW.md.)
+ */
+const X0 = 96;
+const PER_PERSON = 3.6; // 60 people is 216 units
+const studies = [
+  { year: '1979', people: 8, found: true, says: 'found one, in the eye\u2019s pupil' },
+  { year: '1984', people: 9, found: true, says: 'found one, in brain waves' },
+  { year: '1994', people: 10, found: true, says: 'found one, about two hours long' },
+  { year: '1995', people: 60, found: false, says: 'found none' },
+];
+---
+<svg class="fig-svg" viewBox="0 0 360 210" shape-rendering="crispEdges">
+  <text x="12" y="14">People in each study, and whether it found a rhythm</text>
+  {studies.map((study, i) => {
+    const y = 34 + i * 38;
+    const width = study.people * PER_PERSON;
+    return (
+      <g>
+        <title>{`${study.year}: ${study.people} people; ${study.says}`}</title>
+        <text class="fig-strong" x="12" y={y + 12}>{study.year}</text>
+        <text x="46" y={y + 12}>{study.people} people</text>
+        <rect class={study.found ? 'fig-warm' : 'fig-cool'} x={X0 + 24} y={y} width={width} height="16" />
+        <text x={X0 + 24} y={y + 30}>{study.says}</text>
+      </g>
+    );
+  })}
+  <rect class="fig-warm" x="12" y="194" width="10" height="10" />
+  <text x="27" y="203.5">Found a rhythm</text>
+  <rect class="fig-cool" x="134" y="194" width="10" height="10" />
+  <text x="149" y="203.5">Found none</text>
+</svg>
