@@ -5,14 +5,16 @@
  * with JavaScript off. The store button is left out there: every page has one
  * in its body, and "Coming soon to the App Store" does not fit beside the name.
  */
-import { ROUTES, SITE_NAME, storeLink } from '@/config';
+import { ROUTES, SITE_NAME, storeLink, type Campaign } from '@/config';
 import { NAV, type NavKey } from '@/content/nav';
 import Logo from '@/components/Logo.astro';
 import StoreButton from '@/components/StoreButton.astro';
 
 interface Props { current?: NavKey }
 const { current } = Astro.props;
-const href = storeLink('nav');
+// A page that says where it is (a guide, a timer page) has its header's store link counted with it.
+const ct = (Astro.locals.campaign ?? 'nav') as Campaign;
+const href = storeLink(ct);
 ---
 <header class="site-nav">
   <div class="wrap bar">
@@ -30,7 +32,7 @@ const href = storeLink('nav');
       </ul>
     </nav>
     <div class="end">
-      <span class="store">{href ? <a href={href} rel="noopener" class="btn btn-amber btn-small">Get the app</a> : <StoreButton ct="nav" />}</span>
+      <span class="store">{href ? <a href={href} rel="noopener" class="btn btn-amber btn-small">Get the app</a> : <StoreButton ct={ct} />}</span>
       <details class="menu">
         <summary class="btn btn-small" aria-label="Menu">
           <svg width="18" height="14" viewBox="0 0 9 7" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 0h9v1h-9zM0 3h9v1h-9zM0 6h9v1h-9z" /></svg>

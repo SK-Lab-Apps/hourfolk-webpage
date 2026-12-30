@@ -1,11 +1,10 @@
 ---
 /** A guide, as a card: its topic, its title, the line under it and how long it takes to read. */
 import { TOPICS } from '@/content.config';
-import { guideHref, proseOf, type Guide } from '@/lib/content';
-import { readingMinutes, wordCount } from '@/lib/text';
+import { guideHref, guideMinutes, type Guide } from '@/lib/content';
 interface Props { guide: Guide; class?: string }
 const { guide, class: cls = '' } = Astro.props;
-const minutes = readingMinutes(wordCount(proseOf(guide.body)));
+const minutes = guideMinutes(guide);
 ---
 <a href={guideHref(guide)} class:list={['gcard plaque', cls]}>
   <span class="label label-amber">{TOPICS[guide.data.topic]} · {minutes} min read</span>

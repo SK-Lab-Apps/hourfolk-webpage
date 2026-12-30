@@ -7,6 +7,7 @@
  */
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { ROUTES, guidePath, timerPath } from '@/config';
+import { readingMinutes, wordCount } from '@/lib/text';
 
 export type Guide = CollectionEntry<'guides'>;
 export type TimerPage = CollectionEntry<'timers'>;
@@ -35,6 +36,13 @@ export async function timerHref(minutes: number): Promise<string> {
 }
 
 export const guideHref = (guide: Guide): string => guidePath(guide.id);
+
+/**
+ * How many words a guide is, as a reader meets it: the short answer and the body. The guide's own page, its
+ * card and its structured data all ask here, so that a card never says six minutes of a guide that says seven.
+ */
+export const guideWords = (guide: Guide): number => wordCount(proseOf(guide.body)) + wordCount(guide.data.answer);
+export const guideMinutes = (guide: Guide): number => readingMinutes(guideWords(guide));
 
 /** The words of an MDX body, without its imports, its components and its markup: what a reader reads. */
 export function proseOf(body: string | undefined): string {

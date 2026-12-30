@@ -1,10 +1,12 @@
 ---
 /** The footer: what the app is in a line, the way to the store, the pages, and the credit for the art. */
-import { ART_CREDIT, PUBLISHER, ROUTES, SITE_NAME, TAGLINE } from '@/config';
+import { ART_CREDIT, PUBLISHER, ROUTES, SITE_NAME, TAGLINE, type Campaign } from '@/config';
 import { FOOTER } from '@/content/nav';
 import Logo from '@/components/Logo.astro';
 import StoreButton from '@/components/StoreButton.astro';
 const year = new Date().getUTCFullYear();
+// As in the header: the store link is counted with the page it is on, where the page says what it is.
+const ct = (Astro.locals.campaign ?? 'footer') as Campaign;
 ---
 <footer class="site-footer">
   <div class="wrap top">
@@ -14,7 +16,7 @@ const year = new Date().getUTCFullYear();
         <span class="name">{SITE_NAME}</span>
       </a>
       <p class="says">{TAGLINE}. Every minute you stay focused becomes Glow for a small pixel village.</p>
-      <StoreButton ct="footer" price />
+      <StoreButton ct={ct} price />
     </div>
     {FOOTER.map((column) => (
       <nav aria-label={column.heading}>

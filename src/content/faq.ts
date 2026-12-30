@@ -28,7 +28,7 @@ export const homeFaq: FaqItem[] = [
   },
   {
     question: 'Is it really free?',
-    answer: `Yes. ${PRICE_LINE} Glow comes only from focused minutes and cannot be bought, and the app has no purchases, no subscription and no ads.`,
+    answer: `Yes. ${PRICE_LINE} Glow comes only from focused minutes and cannot be bought, and the app has no purchases and no subscription.`,
   },
   {
     question: 'What happens if I pick up my phone during a session?',

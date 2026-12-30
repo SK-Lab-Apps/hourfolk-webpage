@@ -52,14 +52,18 @@ const steps: { sign: SignName; title: string; says: string }[] = [
   { sign: 'glow', title: 'The Glow arrives', says: `See it through and every minute is paid, with ${percent(glow.rule.completionBonus)} more for finishing and up to ${percent(glow.rule.moodBonusMax)} more when the village is happy.` },
 ];
 
-const things = shop.items.filter((item) => ['item.bed.straw', 'item.fun.swing', 'item.fun.campfire', 'item.decor.flowers'].includes(item.id)).map((item) => item.name.toLowerCase());
+// The cheapest thing Glow buys and the dearest, by the app's own prices: "from porridge to a canopy bed".
+const priced = [...shop.foods, ...shop.items].sort((a, b) => a.price - b.price);
+const cheapest = priced[0]!.name.toLowerCase();
+const dearest = priced[priced.length - 1]!.name.toLowerCase();
+const a = (word: string) => (/^[aeiou]/.test(word) ? 'an' : 'a');
 const life: { sign: SignName; title: string; says: string }[] = [
-  { sign: 'house', title: 'The folk', says: `${counts.founders} founders to begin with, and room for ${counts.villagersMax}. Each has needs, a mood, traits of their own (there are ${counts.traits}) and opinions about the others. They chat, fall out, comfort each other, nap and fish at the pond.` },
+  { sign: 'house', title: 'The folk', says: `You begin with ${counts.founders} founders, and there is room for ${counts.villagersMax}. Each has needs, a mood, traits of their own (there are ${counts.traits}) and opinions about the others. They chat, fall out, comfort each other, nap and fish at the pond.` },
   { sign: 'heart', title: 'Hearts and wishes', says: `Friendship grows with every focused minute, up to ${counts.hearts} hearts for each villager. Each day one of the folk has a wish that only focus can grant.` },
-  { sign: 'glow', title: 'Something to spend it on', says: `Glow buys what the folk need and what you like the look of: ${list(things)}, new clothes. Or raise the lantern through its ${counts.lanternLevels} levels, and its light reaches further into the valley.` },
+  { sign: 'glow', title: 'Something to spend it on', says: `Glow buys what the folk need and what you like the look of: ${counts.shopItems} things for the village, from ${cheapest} to ${a(dearest)} ${dearest}, and ${counts.wardrobePieces} things to wear. Or raise the lantern through its ${counts.lanternLevels} levels, and its light reaches further into the valley.` },
   { sign: 'lantern', title: 'Things they build', says: `The folk build with your focused minutes, not your Glow: ${list(built)}, one after another.` },
-  { sign: 'moon', title: 'A valley that changes', says: `The ${counts.seasons} seasons turn, rain and snow fall, and the lamps come on at dusk. Small stories turn up between sessions: ${counts.stories} of them.` },
-  { sign: 'phone', title: 'Made to be calm', says: `${counts.sounds} sounds to focus by (${sounds}), or silence. Widgets for the Home Screen and the Lock Screen. A daily goal and a streak, with one missed day forgiven each week.` },
+  { sign: 'moon', title: 'A valley that changes', says: `Seasons turn, rain and snow fall, and the lamps come on at dusk. Small stories turn up between sessions: ${counts.stories} of them.` },
+  { sign: 'phone', title: 'Made to be calm', says: `There are ${counts.sounds} sounds to focus by (${sounds}), or silence. Widgets for the Home Screen and the Lock Screen. A daily goal and a streak, with one missed day forgiven each week.` },
 ];
 
 const shelf = ['feather.blue', 'flower.poppy', 'acorn.brown', 'shell.pink', 'bird.blue', 'marble.amber', 'jar.fireflies', 'star.yellow', 'key.brass', 'streak.7'].map(getKeepsake);

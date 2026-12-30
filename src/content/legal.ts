@@ -42,11 +42,11 @@ export const terms: { title: string; updated: string; intro: string; sections: L
       ],
     },
     {
-      id: 'licence',
-      heading: 'Your licence to use the app',
+      id: 'license',
+      heading: 'Your license to use the app',
       blocks: [
-        { p: `The app is licensed to you, not sold, under Apple's [Licensed Application End User License Agreement](${APPLE_STANDARD_EULA_URL}) (the "Standard EULA"). These Terms cover what the Standard EULA does not, such as the site. If the two disagree about the licence to the app itself, the Standard EULA decides.` },
-        { p: `Within that licence, you may use the app on iPhones you own or control, for your own personal, non-commercial use.` },
+        { p: `The app is licensed to you, not sold, under Apple's [Licensed Application End User License Agreement](${APPLE_STANDARD_EULA_URL}) (the "Standard EULA"). These Terms cover what the Standard EULA does not, such as the site. If the two disagree about the license to the app itself, the Standard EULA decides.` },
+        { p: `Within that license, you may use the app on iPhones you own or control, for your own personal, non-commercial use.` },
       ],
     },
     {
@@ -76,8 +76,8 @@ export const terms: { title: string; updated: string; intro: string; sections: L
       id: 'ownership',
       heading: 'What belongs to whom',
       blocks: [
-        { p: `The app, its words, its villagers' stories, the drawings made for this site and the guides were written and made for ${SITE_NAME}, and we own them or use them under licence. You may read them and quote short passages with credit; you may not copy, republish or sell them, or build a product on them, without our written permission.` },
-        { p: `${ART_CREDIT} That art is licensed to us for use in the app, and the licence does not let anyone copy it out of the app or out of the pictures of the app on this site. The headings are set in Pixelify Sans, under the SIL Open Font License; the licence is [beside the font files](/fonts/OFL.txt). The app's sounds are recordings in the public domain or under CC0.` },
+        { p: `The app, its words, its villagers' stories, the drawings made for this site and the guides were written and made for ${SITE_NAME}, and we own them or use them under license. You may read them and quote short passages with credit; you may not copy, republish or sell them, or build a product on them, without our written permission.` },
+        { p: `${ART_CREDIT} That art is licensed to us for use in the app, and the license does not let anyone copy it out of the app or out of the pictures of the app on this site. The headings are set in Pixelify Sans, under the SIL Open Font License; the license is [beside the font files](/fonts/OFL.txt). The app's sounds are recordings in the public domain or under CC0.` },
         { p: `Apple, iPhone and App Store are trademarks of Apple Inc. ${SITE_NAME} is not affiliated with or endorsed by Apple or by anyone else named on this site.` },
       ],
     },

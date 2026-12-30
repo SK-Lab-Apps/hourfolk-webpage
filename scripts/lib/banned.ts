@@ -10,12 +10,13 @@
  *   promise   no promises about results, no hype
  *   medical   no medical ground: nothing that diagnoses, treats or advises on a condition
  *   claim     no ratings, reviews, user counts or "best"; no Android; no other focus apps by name
+ *   spelling  US English: the British spelling of a word is not used in what a reader reads
  *
  * A phrase is matched as whole words, in any case, with any space or hyphen
  * between its words. Add to a list freely; take from one only with a reason
  * written beside it.
  */
-export type BannedKind = 'guilt' | 'promise' | 'medical' | 'claim';
+export type BannedKind = 'guilt' | 'promise' | 'medical' | 'claim' | 'spelling';
 
 export const BANNED: Readonly<Record<BannedKind, readonly string[]>> = {
   guilt: [
@@ -47,6 +48,13 @@ export const BANNED: Readonly<Record<BannedKind, readonly string[]>> = {
     // Other focus apps are never named or compared with.
     'focus keeper', 'pomofocus', 'tomato timer', 'marinara timer', 'pomodone', 'focusmate', 'habitica', 'rescuetime', 'cold turkey',
     'study bunny', 'flipd', 'focus plant', 'focus flight', 'screenzen', 'toggl', 'forest app', 'forest: stay focused',
+  ],
+  // The site is written in US English. (The app's own names for its things are the app's, and are not checked.)
+  spelling: [
+    'licence', 'licences', 'colour', 'colours', 'coloured', 'favour', 'favours', 'favourite', 'behaviour', 'neighbour', 'honour',
+    'centre', 'centred', 'organise', 'organised', 'realise', 'realised', 'recognise', 'recognised', 'apologise', 'summarise', 'analyse', 'analysed',
+    'programme', 'travelled', 'cancelled', 'labelled', 'modelling', 'judgement', 'grey', 'cosy', 'whilst', 'practise', 'practised',
+    'defence', 'catalogue', 'fulfil', 'learnt', 'maths',
   ],
 };
 
@@ -98,7 +106,7 @@ export function findBanned(text: string, skip: readonly BannedKind[] = [], opts:
 }
 
 export const describeHit = (hit: Hit): string =>
-  hit.kind === 'trademark' ? `the trademarked name "${hit.phrase}" (allowed only in the title of a cited paper) near: …${hit.near}…` : `banned ${hit.kind} phrase "${hit.phrase}" near: …${hit.near}…`;
+  hit.kind === 'spelling' ? `"${hit.phrase}" is the British spelling; the site is in US English. Near: …${hit.near}…` : hit.kind === 'trademark' ? `the trademarked name "${hit.phrase}" (allowed only in the title of a cited paper) near: …${hit.near}…` : `banned ${hit.kind} phrase "${hit.phrase}" near: …${hit.near}…`;
 
 /** The whole list, for showing to a person. */
 export function listBanned(): string {

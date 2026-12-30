@@ -15,9 +15,9 @@ import Sources from '@/components/Sources.astro';
 import MdxTable from '@/components/MdxTable.astro';
 import { TOPICS } from '@/content.config';
 import { DOMAIN, ROUTES, guidePath, type Campaign } from '@/config';
-import { allGuides, proseOf, timerHref, writtenGuides } from '@/lib/content';
+import { allGuides, guideMinutes, guideWords, timerHref, writtenGuides } from '@/lib/content';
 import { article, breadcrumbList, graph, organization, type Seo } from '@/lib/seo';
-import { formatDate, lengthInWords, readingMinutes, wordCount } from '@/lib/text';
+import { formatDate, lengthInWords } from '@/lib/text';
 
 export async function getStaticPaths() {
   return (await allGuides()).map((guide) => ({ params: { slug: guide.id }, props: { guide } }));
@@ -29,8 +29,8 @@ const d = guide.data;
 const ct: Campaign = `guide-${guide.id}`;
 Astro.locals.campaign = ct;
 
-const words = wordCount(proseOf(guide.body)) + wordCount(d.answer);
-const minutes = readingMinutes(words);
+const words = guideWords(guide);
+const minutes = guideMinutes(guide);
 const path = guidePath(guide.id);
 const ogImage = `${DOMAIN}/og/learn/${guide.id}.png`;
 const crumbs = [
