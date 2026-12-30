@@ -38,14 +38,14 @@ const rows = [
 ---
 <svg class="fig-svg" viewBox="0 0 360 200" shape-rendering="crispEdges">
   <rect class="fig-warm" x="12" y="6" width="10" height="10" />
-  <text x="27" y="15">Study</text>
-  <rect class="fig-cool" x="72" y="6" width="10" height="10" />
-  <text x="87" y="15">Break</text>
+  <text x="27" y="15.5">Study</text>
+  <rect class="fig-cool" x="76" y="6" width="10" height="10" />
+  <text x="91" y="15.5">Break</text>
   {rows.map((row) => (
     <g>
       <title>{row.says}</title>
-      <text class="fig-strong" x={X0} y={row.y - 7}>{row.label}</text>
-      <text x={348} y={row.y - 7} text-anchor="end">{row.note}</text>
+      <text class="fig-strong" x={X0} y={row.y - 8}>{row.label}</text>
+      <text x={348} y={row.y - 8} text-anchor="end">{row.note}</text>
       {row.spans.map((span) => (
         <rect class={span.kind === 'study' ? 'fig-warm' : 'fig-cool'} x={x(span.from)} y={row.y} width={Math.max(1, (span.to - span.from) * PER_MINUTE - GAP)} height="14" />
       ))}
@@ -55,7 +55,7 @@ const rows = [
   {[0, 30, 60, 90, 120].map((minute) => (
     <g>
       <line class="fig-rule" x1={x(minute) - (minute === 120 ? 0.5 : -0.5)} y1="174.5" x2={x(minute) - (minute === 120 ? 0.5 : -0.5)} y2="179" />
-      <text x={x(minute)} y="192" text-anchor={minute === 0 ? 'start' : minute === 120 ? 'end' : 'middle'}>{minute === 120 ? '120 min' : minute}</text>
+      <text x={x(minute)} y="193" text-anchor={minute === 0 ? 'start' : minute === 120 ? 'end' : 'middle'}>{minute === 120 ? '120 min' : minute}</text>
     </g>
   ))}
 </svg>

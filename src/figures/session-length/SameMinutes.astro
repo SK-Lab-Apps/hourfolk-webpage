@@ -8,36 +8,36 @@
 const DAYS = ['Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5'];
 const X0 = 12;
 const DAY = 67.2; // 336 units across five days
-const PER_MINUTE = 0.56;
+const PER_MINUTE = 0.36; // so that 100 minutes and its label fit inside one day
 const rows = [
-  { label: 'All in one evening', y: 44, blocks: [{ day: 3, minutes: 100 }], says: 'One session of 100 minutes on the evening before the test' },
-  { label: 'A little on each of four days', y: 96, blocks: [0, 1, 2, 3].map((day) => ({ day, minutes: 25 })), says: 'Four sessions of 25 minutes, one on each of the four days before the test' },
+  { label: 'All in one evening', y: 46, blocks: [{ day: 3, minutes: 100 }], says: 'One session of 100 minutes on the evening before the test' },
+  { label: 'A little on each of four days', y: 98, blocks: [0, 1, 2, 3].map((day) => ({ day, minutes: 25 })), says: 'Four sessions of 25 minutes, one on each of the four days before the test' },
 ];
 ---
-<svg class="fig-svg" viewBox="0 0 360 162" shape-rendering="crispEdges">
+<svg class="fig-svg" viewBox="0 0 360 178" shape-rendering="crispEdges">
   <text x="348" y="14" text-anchor="end">an example, not a measurement</text>
   {rows.map((row) => (
     <g>
       <title>{row.says}</title>
-      <text class="fig-strong" x={X0} y={row.y - 8}>{row.label}</text>
+      <text class="fig-strong" x={X0} y={row.y - 9}>{row.label}</text>
       {row.blocks.map((block) => (
         <g>
           <rect class="fig-warm" x={X0 + block.day * DAY + 2} y={row.y} width={block.minutes * PER_MINUTE} height="14" />
-          <text x={X0 + block.day * DAY + 2 + block.minutes * PER_MINUTE + 5} y={row.y + 11}>{block.minutes}</text>
+          <text x={X0 + block.day * DAY + 2 + block.minutes * PER_MINUTE + 4} y={row.y + 11.5}>{block.minutes}</text>
         </g>
       ))}
-      <rect class="fig-cool" x={X0 + 4 * DAY + 2} y={row.y} width="14" height="14" />
+      <rect class="fig-cool" x={X0 + 4 * DAY + 2} y={row.y} width="8" height="14" />
     </g>
   ))}
-  <line class="fig-rule" x1={X0} y1="126.5" x2="348" y2="126.5" />
+  <line class="fig-rule" x1={X0} y1="128.5" x2="348" y2="128.5" />
   {DAYS.map((day, i) => (
     <g>
-      <line class="fig-rule" x1={X0 + i * DAY + 0.5} y1="126.5" x2={X0 + i * DAY + 0.5} y2="131" />
-      <text x={X0 + i * DAY + 2} y="144">{day}</text>
+      <line class="fig-rule" x1={X0 + i * DAY + 0.5} y1="128.5" x2={X0 + i * DAY + 0.5} y2="133" />
+      <text x={X0 + i * DAY + 2} y="147">{day}</text>
     </g>
   ))}
-  <rect class="fig-warm" x="12" y="150" width="8" height="8" />
-  <text x="25" y="158">Minutes of study</text>
-  <rect class="fig-cool" x="122" y="150" width="8" height="8" />
-  <text x="135" y="158">The test</text>
+  <rect class="fig-warm" x="12" y="160" width="10" height="10" />
+  <text x="27" y="169.5">Minutes of study</text>
+  <rect class="fig-cool" x="138" y="160" width="8" height="10" />
+  <text x="151" y="169.5">The test</text>
 </svg>

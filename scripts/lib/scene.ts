@@ -13,8 +13,9 @@ import { discPath, pixelPaths, pixelSize } from '../../src/lib/pixels';
 export function lantern(cx: number, cy: number, unit: number, light = 1): string {
   const art = pixelSize(LANTERN);
   const glassY = GLASS_AT.y + FLAME.length / 2;
+  // As on the pages (src/components/Lantern.astro): three rings that lift the night toward blue, and one of amber.
   const rings = [20, 16, 12, 8]
-    .map((radius, i) => `<path fill="#f3c56b" fill-opacity="${(i === 3 ? 0.04 + light * 0.1 : 0.025 + light * 0.06).toFixed(3)}" d="${discPath(art.w / 2, glassY, radius)}"/>`)
+    .map((radius, i) => `<path fill="${i === 3 ? '#f3c56b' : '#4f5f99'}" fill-opacity="${(i === 3 ? 0.05 + light * 0.13 : 0.07 + light * 0.09).toFixed(3)}" d="${discPath(art.w / 2, glassY, radius)}"/>`)
     .join('');
   const body = pixelPaths(LANTERN, LANTERN_INKS)
     .map((path) => `<path fill="${path.fill}" d="${path.d}"/>`)

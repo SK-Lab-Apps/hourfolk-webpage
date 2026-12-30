@@ -323,9 +323,9 @@
    * Figures drawn for the site (src/figures/): blocky, in the night's colours. Marks are thin and flat
    * with a gap of the surface between them, never an outline; rules are solid hairlines; words wear ink.
    */
-  .fig-svg text { font-family: var(--font-sans); font-size: 11px; fill: var(--color-ink-soft); }
+  .fig-svg text { font-family: var(--font-sans); font-size: 12px; fill: var(--color-ink-soft); }
   .fig-svg .fig-strong { fill: var(--color-ink); font-weight: 650; }
-  .fig-svg .fig-num { font-family: var(--font-display); font-weight: 700; font-size: 15px; fill: var(--color-ink); font-variant-ligatures: none; }
+  .fig-svg .fig-num { font-family: var(--font-sans); font-weight: 750; font-size: 16px; fill: var(--color-ink); }
   .fig-svg .fig-rule { stroke: var(--color-line); stroke-width: 1; fill: none; }
   .fig-svg .fig-warm { fill: var(--color-chart-warm); }
   .fig-svg .fig-cool { fill: var(--color-chart-cool); }

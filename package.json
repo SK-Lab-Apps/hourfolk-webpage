@@ -23,7 +23,8 @@
     "lighthouse": "bun scripts/lighthouse.ts",
     "check-overflow": "bun scripts/check-overflow.ts",
     "check-a11y": "bun scripts/check-a11y.ts",
-    "check-chrome": "bun run check-overflow && bun run check-a11y && bun run lighthouse"
+    "check-timer": "bun scripts/check-timer.ts",
+    "check-chrome": "bun run check-overflow && bun run check-a11y && bun run check-timer && bun run lighthouse"
   },
   "dependencies": {
     "@astrojs/mdx": "8.2.1",

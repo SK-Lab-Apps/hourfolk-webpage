@@ -59,10 +59,14 @@ const leaning = pixelPaths(FLAME_LEANING, FLAME_INKS, dx + GLASS_AT.x, dy + GLAS
 
 <style>
   .lantern { max-width: none; flex: none; overflow: visible; }
-  /* The glow: four blocky rings in amber, each a little of the light; where they overlap it is brightest. */
-  .ring { fill: var(--color-amber); fill-opacity: 0; }
-  .is-lit .ring { fill-opacity: calc(0.025 + var(--light) * 0.06); }
-  .is-lit .ring-3 { fill-opacity: calc(0.04 + var(--light) * 0.1); }
+  /*
+   * The glow: four blocky rings, each a little of the light, so that where they overlap it is brightest.
+   * The outer three lift the night toward blue, as the rings round the lantern on the app's icon do;
+   * the innermost is the lantern's own amber.
+   */
+  .ring { fill: var(--color-slate-light); fill-opacity: 0; }
+  .is-lit .ring { fill-opacity: calc(0.07 + var(--light) * 0.09); }
+  .is-lit .ring-3 { fill: var(--color-amber); fill-opacity: calc(0.05 + var(--light) * 0.13); }
   /* The glass: dark until lit, then from a banked amber to its brightest. */
   .glass { fill: var(--color-panel-raised); }
   .is-lit .glass { fill: color-mix(in srgb, var(--color-amber-light) calc(var(--light) * 100%), var(--color-kindled)); }
