@@ -466,8 +466,52 @@ Checked 2026-12-31.
 | A large review rated spreading study over several sessions as one of the two most useful things a learner can do; four half-hours on four days are likely to hold better than one long evening | Dunlosky 2013, abstract (as above) | ✅ "Likely", because the review is about distributed practice in general, not about these exact lengths |
 | In a study of school tests, a break of 20 to 30 minutes did more good than an hour of the day did harm | Sievertsen 2016, abstract (+1.7 against −0.9, in hundredths of a standard deviation) | ✅ |
 
+## /glossary
+
+Checked 2026-12-31.
+
+The glossary's 55 entries are definitions, and each names the guide that explains the term. Where an
+entry also says what research found, it says no more than that guide does, and the guide's rows above
+are where the source is logged. The entries that carry a finding, and the row they rest on:
+
+| Entry | Rests on |
+|---|---|
+| The 25-minute method; timed break; self-regulated break; flowtime; goal habituation | `/learn/the-25-minute-method` (Biwer 2023, Smits 2025, Ariga & Lleras 2011) |
+| Micro-break; mental fatigue; directed attention; attention restoration theory | `/learn/breaks-that-rest-your-attention` (Albulescu 2022, Sievertsen 2016, Berman 2008, Ohly 2016) |
+| Distributed practice; massed practice; practice testing; vigilance decrement; attention span; meta-analysis | `/learn/how-long-should-a-study-session-be` (Dunlosky 2013, Cepeda 2006, Ariga & Lleras 2011, Bradbury 2016) |
+| Sleep cycle; ultradian rhythm; basic rest-activity cycle | `/learn/is-90-minutes-a-natural-rhythm` (StatPearls, Neubauer 1995) |
+| Task switching; switch cost; attention residue; multitasking; media multitasking; supertasker | `/learn/why-task-switching-costs-so-much` (Monsell 2003, Rubinstein 2001, Leroy 2009, Wiradhany 2017, Watson 2010) |
+| Deep work; shallow work; deliberate practice | `/learn/what-is-deep-work` (Newport, book page; Ericsson 1993; Macnamara 2014) |
+| Flow; challenge and skill balance; experience sampling; correlation | `/learn/what-is-flow` (Abuhamdeh 2020, Fong 2015, Csikszentmihalyi 1989, Harris 2021) |
+| Brain drain; situational strategy; working memory; replication; pre-registration | `/learn/how-to-study-with-your-phone-in-the-room` (Ward 2017, Ruiz Pardo 2022, Duckworth 2016, Parry 2023) |
+| Irrelevant sound effect; ambient noise | `/learn/does-music-help-you-focus` (Salamé 1989, Perham 2011, Mehta 2012) |
+| Procrastination; task aversiveness; self-efficacy; implementation intention; temporal motivation theory | `/learn/why-is-starting-so-hard` (Steel 2007, Sirois 2013, Gollwitzer 1997 and 2006) |
+| Habit; automaticity; streak; emergency reserve | `/learn/do-streaks-help-habits` (Wood 2016, Lally 2010, Silverman 2023, Sharif 2017) |
+| Gamification; intrinsic motivation; extrinsic reward; undermining effect; novelty effect; effect size | `/learn/does-making-focus-a-game-work` (Rodrigues 2022, Deci 1999, Cerasoli 2014, Sailer 2020) |
+
+⚠️ "Working memory", "sustained attention", "self-efficacy", "effect size", "correlation", "replication"
+and "pre-registration" are defined in ordinary textbook terms; no single source is cited for a
+definition. The 25-minute technique's trademarked name is not an entry.
+
+## /how-it-works
+
+Checked 2026-12-31. The page makes no claim about how minds work. Everything it says is about the app:
+
+| Claim on the page | Where it comes from | Status |
+|---|---|---|
+| Every number: session lengths, the count, the grace, what each minute pays, the bonuses, the table of what a session pays, invitation costs, mood bands, lantern levels and costs, streak milestones, prices, counts | The sync (`src/data/app/*.json`), read through `src/lib/app-data.ts`; none is typed on the page | ✅ |
+| A session ended early pays the whole minutes finished and neither bonus | The app's `src/sim/session.ts` (a session not completed has both bonuses at 0) and `src/sim/glow.ts` ("Part-minutes pay nothing"), read 2026-12-31 | ✅ The home page's and `/support`'s wording was corrected to match on the same day |
+| The mood bonus is nothing at a village mood of 40 or below and rises steadily to its most at 80 | The app's `src/sim/session.ts` ("0 at an average mood of 40, rising in a straight line to the maximum at 80") | ✅ |
+| Hearts fill as you focus, faster for folk in good spirits; a granted wish and something new to wear count; each heart brings a keepsake or a piece of the villager's story | The app's `src/sim/hearts.ts` (its opening comment) | ✅ |
+| A wish not granted costs nothing and is not mentioned again | The app's `src/sim/wish.ts` and `src/content/wishes.ts` | ✅ |
+| What the folk build is paid for in focused minutes, every minute counting whether the session was finished or not; each finished one leaves a keepsake | The app's `src/content/projects.ts` | ✅ |
+| A streak that ends takes nothing back | The app's `src/content/milestones.ts` | ✅ |
+| Nobody leaves; nothing bought breaks; things can be moved or put away; widgets and a Live Activity; no account; works offline | The app's `store/metadata.md` (the listing's description) | ✅ |
+| The traits' one-line descriptions | The app's own words, through the sync (`village.traits`) | ✅ |
+
 ## Pages with nothing to log
 
 `/`, `/focus-timer`, `/learn`, `/support`, `/privacy`, `/terms` and `/404` make no claim about how minds
 work. What they say about the app comes from the sync; what `/privacy` says comes from the app's
-`store/privacy.md` as it stood at the commit in `src/data/app/meta.json`.
+`store/privacy.md` and its list of events, as they stood at the fingerprints in `src/config.ts`
+(`PRIVACY_READ_AGAINST`).

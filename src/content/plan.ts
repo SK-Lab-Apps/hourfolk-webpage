@@ -33,10 +33,12 @@ export type PlannedGuide = (typeof PLANNED_GUIDES)[number];
  * the page. A page with `noindex` stays out of the sitemap.
  */
 export const PAGES: Readonly<Record<string, { modified: string; noindex?: boolean }>> = {
-  '/': { modified: '2026-12-30' },
+  '/': { modified: '2026-12-31' },
+  '/how-it-works': { modified: '2026-12-31' },
   '/focus-timer': { modified: '2026-12-30' },
-  '/learn': { modified: '2026-12-30' },
-  '/support': { modified: '2026-12-30' },
+  '/learn': { modified: '2026-12-31' },
+  '/glossary': { modified: '2026-12-31' },
+  '/support': { modified: '2026-12-31' },
   '/privacy': { modified: '2026-12-30' },
   '/terms': { modified: '2026-12-30' },
   '/404': { modified: '2026-12-30', noindex: true },

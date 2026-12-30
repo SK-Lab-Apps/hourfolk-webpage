@@ -1,0 +1,119 @@
+---
+/**
+ * /glossary — words about focus and attention, each defined in a sentence or
+ * two and tied to the guide that explains it (src/content/glossary.ts). Shown
+ * by group, with every term listed alphabetically at the top for finding one.
+ * Marked up as a DefinedTermSet.
+ *
+ * A term is set in the plain face: several of the pixel face's capitals read
+ * as other letters at this size, and a term is the one thing on this page a
+ * reader must not misread.
+ */
+import Base from '@/layouts/Base.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AppCard from '@/components/AppCard.astro';
+import { ROUTES, guidePath } from '@/config';
+import { GLOSSARY, GLOSSARY_GROUPS, type GlossaryGroup } from '@/content/glossary';
+import { allGuides } from '@/lib/content';
+import { breadcrumbList, definedTermSet, graph, organization, type Seo } from '@/lib/seo';
+
+Astro.locals.campaign = 'glossary';
+const guides = new Map((await allGuides()).map((guide) => [guide.id, guide.data.title]));
+const groups = (Object.keys(GLOSSARY_GROUPS) as GlossaryGroup[]).map((group) => ({
+  group,
+  name: GLOSSARY_GROUPS[group],
+  terms: GLOSSARY.filter((term) => term.group === group),
+}));
+const alphabetical = [...GLOSSARY].sort((a, b) => a.term.replace(/^The /, '').localeCompare(b.term.replace(/^The /, '')));
+
+const crumbs = [
+  { name: 'Home', path: ROUTES.home },
+  { name: 'Glossary', path: ROUTES.glossary },
+];
+const seo: Seo = {
+  title: 'Glossary of Focus and Attention Terms',
+  description: `${GLOSSARY.length} words about focus and attention in plain English, from attention residue to vigilance decrement, each linked to the guide that explains it.`,
+  path: ROUTES.glossary,
+};
+const jsonld = [
+  graph([
+    organization(),
+    definedTermSet({ name: 'A glossary of focus and attention', path: ROUTES.glossary, terms: GLOSSARY.map((term) => ({ id: term.id, term: term.term, definition: term.says })) }),
+    breadcrumbList(crumbs),
+  ]),
+];
+---
+<Base seo={seo} jsonld={jsonld} current="glossary">
+  <div class="deep stars top">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <header>
+        <p class="label label-amber">{GLOSSARY.length} terms</p>
+        <h1>A glossary of focus and attention</h1>
+        <p class="dek">The words that turn up when people write about focusing, each in a sentence or two of plain English. Every term names the guide that explains it, and that guide is where the research behind it is listed.</p>
+      </header>
+    </div>
+  </div>
+
+  <div class="wrap body">
+    <nav class="find plaque" aria-labelledby="find">
+      <h2 id="find" class="label">Find a term</h2>
+      <ul>
+        {alphabetical.map((term) => (
+          <li><a href={`#${term.id}`}>{term.term}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    {groups.map((each) => (
+      <section aria-labelledby={`group-${each.group}`}>
+        <h2 id={`group-${each.group}`}>{each.name}</h2>
+        <dl class="terms">
+          {each.terms.map((term) => (
+            <div class="term plaque" id={term.id}>
+              <dt>{term.term}</dt>
+              <dd>
+                <p>{term.says}</p>
+                <p class="more">Explained in <a href={guidePath(term.guide)}>{guides.get(term.guide) ?? term.guide}</a></p>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))}
+
+    <div class="card"><AppCard ct="glossary" /></div>
+  </div>
+</Base>
+
+<style>
+  .top { padding-block: 1.5rem 2.5rem; border-bottom: var(--px) solid var(--color-edge); }
+  header { display: grid; gap: 0.75rem; margin-top: 1.75rem; }
+  header p { margin: 0; }
+  h1 { margin: 0; font-size: clamp(2.125rem, 1.5rem + 3vw, 3.25rem); max-width: 16em; }
+  .dek { max-width: 40rem; color: var(--color-ink-soft); font-size: 1.125rem; line-height: 1.6; }
+  .body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.75rem; padding-block: 2.5rem 1rem; }
+  section > h2 { margin: 0 0 1rem; font-size: 1.75rem; }
+
+  .find { margin-inline: var(--px); padding: 1.125rem 1.375rem 1.25rem; }
+  .find h2 { margin: 0 0 0.75rem; }
+  /* Two columns on a phone, so that the list of terms is not five screens tall; more where there is room. */
+  .find ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 1.25rem; }
+  .find li { break-inside: avoid; }
+  .find a { display: inline-block; padding-block: 0.3125rem; font-size: 0.9375rem; line-height: 1.35; text-decoration: none; }
+  @media (min-width: 40rem) {
+    .find ul { columns: 14rem auto; column-gap: 2rem; }
+    .find a { font-size: 1rem; }
+  }
+  .find a:hover { text-decoration: underline; }
+
+  .terms { margin: 0; padding: var(--px); display: grid; gap: 0.875rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
+  .term { padding: 1.125rem 1.25rem 1.125rem; display: grid; gap: 0.5rem; align-content: start; scroll-margin-top: 1.5rem; }
+  .term:target { --rim: var(--color-amber-lip); }
+  dt { font-weight: 700; font-size: 1.125rem; line-height: 1.3; color: var(--color-ink); }
+  dd { margin: 0; display: grid; gap: 0.5rem; }
+  dd p { margin: 0; color: var(--color-ink-soft); font-size: 1rem; line-height: 1.6; }
+  .more { font-size: 0.9375rem; }
+  .card { max-width: 46rem; }
+  .card :global(.appcard) { margin-block: 0; }
+</style>

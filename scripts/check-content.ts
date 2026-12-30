@@ -27,6 +27,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parse as parseYaml } from 'yaml';
 import { PRIVACY_READ_AGAINST, SITE_NAME, STORE_NAME } from '../src/config';
+import { GLOSSARY } from '../src/content/glossary';
 import { LENGTH_SAYS } from '../src/content/lengths';
 import { PAGES, PLANNED_GUIDES } from '../src/content/plan';
 import { SCREENS } from '../src/content/screens';
@@ -299,6 +300,23 @@ if (!only) {
   const SAYS_LONGEST = 120;
   if (timerLengths.has(SAYS_SHORTEST) && (session.minMinutes !== SAYS_SHORTEST || Math.min(...session.quickLengths) !== SAYS_SHORTEST)) fail(`timers/${SAYS_SHORTEST}`, `says ${SAYS_SHORTEST} minutes is the shortest session the app allows and the shortest offered at a tap; the app's shortest is now ${session.minMinutes}. Rewrite the page`);
   if (timerLengths.has(SAYS_LONGEST) && session.maxMinutes !== SAYS_LONGEST) fail(`timers/${SAYS_LONGEST}`, `says ${SAYS_LONGEST} minutes is the longest session the app allows; the app's longest is now ${session.maxMinutes}. Rewrite the page`);
+
+  // The glossary: forty to sixty terms, each its own, each a sentence or two, each tied to a guide that is written.
+  if (GLOSSARY.length < 40 || GLOSSARY.length > 60) fail('src/content/glossary.ts', `has ${GLOSSARY.length} terms (40 to 60)`);
+  const termIds = new Set<string>();
+  const termNames = new Set<string>();
+  for (const term of GLOSSARY) {
+    const where = `src/content/glossary.ts: "${term.term}"`;
+    if (!/^[a-z0-9-]+$/.test(term.id)) fail(where, `its id "${term.id}" must be lower-case letters, digits and hyphens`);
+    if (termIds.has(term.id)) fail(where, `the id "${term.id}" is used twice`);
+    if (termNames.has(term.term.toLowerCase())) fail(where, 'the term is listed twice');
+    termIds.add(term.id);
+    termNames.add(term.term.toLowerCase());
+    const length = words(term.says);
+    if (length < 6 || length > 45) fail(where, `its definition is ${length} words (6 to 45: a sentence or two)`);
+    if (!/[.!?"]$/.test(term.says.trim())) fail(where, 'its definition does not end as a sentence');
+    if (!guideSlugs.has(term.guide)) fail(where, `names the guide "${term.guide}", which is not written`);
+  }
 
   // What two guides say in words about the app.
   const soundIds = session.sounds.map((sound) => sound.id).join(', ');

@@ -1,0 +1,361 @@
+---
+/**
+ * /how-it-works — the app explained properly, for someone deciding whether to
+ * install it: a session, Glow and how it is paid, the folk and their moods,
+ * the lantern's levels, wishes, hearts, keepsakes, what the folk build, the
+ * streak, the shop.
+ *
+ * Every number on this page comes from the sync (src/data/app/, through
+ * src/lib/app-data.ts): none is typed here. Every claim is one the app's code
+ * or its store listing makes. The village is shown only as whole screenshots
+ * of the app; the keepsakes are the owner's, drawn in code.
+ */
+import Base from '@/layouts/Base.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import Figure from '@/components/Figure.astro';
+import PhoneFrame from '@/components/PhoneFrame.astro';
+import PixelArt from '@/components/PixelArt.astro';
+import StoreButton from '@/components/StoreButton.astro';
+import { APP_STORE_ID, PRICE_LINE, ROUTES, SITE_NAME } from '@/config';
+import { counts, getKeepsake, glow, paysFor, session, shop, store, village } from '@/lib/app-data';
+import { shot } from '@/lib/screens';
+import { breadcrumbList, graph, organization, type Seo } from '@/lib/seo';
+import { formatNumber, lengthInWords, percent } from '@/lib/text';
+
+Astro.locals.campaign = 'how-it-works';
+const crumbs = [
+  { name: 'Home', path: ROUTES.home },
+  { name: 'How it works', path: ROUTES.howItWorks },
+];
+const seo: Seo = {
+  title: `How ${SITE_NAME} Works: Sessions, Glow and the Folk`,
+  description: `How the ${SITE_NAME} app works: focus sessions, what a session pays in Glow, the folk and their moods, the lantern's levels, wishes, hearts and keepsakes.`,
+  path: ROUTES.howItWorks,
+};
+const jsonld = [graph([organization(), breadcrumbList(crumbs)])];
+
+const list = (words: string[]) => (words.length > 1 ? `${words.slice(0, -1).join(', ')} and ${words[words.length - 1]}` : (words[0] ?? ''));
+const lower = (word: string) => word.charAt(0).toLowerCase() + word.slice(1);
+const n = formatNumber;
+const R = glow.rule;
+const least = lengthInWords(session.minMinutes);
+const most = lengthInWords(session.maxMinutes);
+
+// The rate a minute pays, by the rule the sync carries: the same sum the app does.
+const rate = (minute: number) => Math.min(R.cap, R.firstMinute + (minute - 1) * R.stepPerMinute);
+const SHOWN = R.capFromMinute + 14;
+const minutes = Array.from({ length: SHOWN }, (_, i) => i + 1);
+const COL = 336 / SHOWN;
+
+const pays = session.quickLengths.map(paysFor);
+const fun = shop.items.filter((item) => item.category === 'fun').map((item) => lower(item.name));
+const invites = village.inviteCosts;
+const wishes = village.wishes.map((wish) => wish.says.replace('{n}', 'so many'));
+const lightsEarned = village.lights.filter((light) => light.streak > 0);
+const firstLight = village.lights.find((light) => light.streak === 0)!;
+const lightOf = (id: string | null) => village.lights.find((light) => light.id === id)?.name.toLowerCase() ?? null;
+// A shelf of keepsakes, chosen by hand for variety (and other than the ten on the home page where it can be):
+// gifts first, then two ribbons, then what the three buildings leave. The build stops if the app drops one.
+const shelf = [
+  'feather.red', 'stone.mossy', 'flower.daisy', 'acorn.green', 'button.blue', 'shell.white', 'bow.red', 'leaf.gold',
+  'mushroom.red', 'bird.wood', 'bell.brass', 'candle.beeswax', 'drawing.lantern', 'clover.fourleaf', 'honey.pot',
+  'streak.3', 'streak.30', 'project.fountain', 'project.windmill', 'project.greenhouse',
+].map(getKeepsake);
+const KINDS: Record<string, string> = { bed: 'A bed', fun: 'Something to do', decor: 'For the look of the place' };
+const contents = [
+  ['session', 'A session, start to finish'],
+  ['glow', 'Glow, and how it is paid'],
+  ['folk', 'The folk and their moods'],
+  ['lantern', 'The Great Lantern'],
+  ['wishes', 'Wishes and hearts'],
+  ['keepsakes', 'Keepsakes'],
+  ['building', 'What the folk build'],
+  ['streak', 'The daily goal and the streak'],
+  ['shop', 'What Glow buys'],
+  ['rest', 'The rest of the valley'],
+  ['free', 'What it costs, and what it knows'],
+] as const;
+---
+<Base seo={seo} jsonld={jsonld} current="how">
+  <div class="deep stars top">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <header>
+        <p class="label label-amber">The app, explained</p>
+        <h1>How {SITE_NAME} works</h1>
+        <p class="dek">{SITE_NAME} is an iPhone app: a focus timer with a village inside it. This page goes through all of it, with the app's own numbers, so you can tell whether it is for you before you install anything.</p>
+        <StoreButton ct="how-it-works" price />
+      </header>
+    </div>
+  </div>
+
+  <div class="wrap body">
+    <nav class="toc plaque" aria-labelledby="toc">
+      <h2 id="toc" class="label">On this page</h2>
+      <ol>
+        {contents.map(([id, label]) => (
+          <li><a href={`#${id}`}>{label}</a></li>
+        ))}
+      </ol>
+    </nav>
+
+    <section id="session" class="with-phone" aria-labelledby="session-h">
+      <div class="words">
+        <h2 id="session-h">A session, start to finish</h2>
+        <ol class="steps">
+          <li><strong>Choose a length.</strong> Any whole number of minutes from {least} to {most}. The lengths of {list(session.quickLengths.map(String))} minutes are one tap away, and the lantern opens on {session.defaults.sessionMinutes} until you tell it otherwise.</li>
+          <li><strong>Light the lantern.</strong> A count of {session.countdownSeconds}, and the session begins.</li>
+          <li><strong>Put the phone down.</strong> The screen goes calm: the village at dusk, the time left, and nothing else. It dims by itself and stays on. The lantern burns brighter as the minutes pass, and is at its brightest from minute {session.lanternFullAtMinute}.</li>
+          <li><strong>If you leave the app,</strong> the lantern flickers. Come back within {session.graceSeconds} seconds and nothing is lost. Stay away longer and the session ends there.</li>
+          <li><strong>To stop on purpose,</strong> hold the one button on the screen for {session.endEarlyHoldSeconds} seconds. A card asks first whether you would like to stay a little longer. There is no pause.</li>
+          <li><strong>When the time is up, it is payday.</strong> The Glow the session earned is counted out, with anything else it brought: a wish come true, a heart, a keepsake, a story.</li>
+        </ol>
+        <p>A session that ends early is not wasted. The whole minutes you finished are still paid. What you miss are the bonuses that come with seeing it through.</p>
+      </div>
+      <div class="phone"><PhoneFrame src={shot(2).src} alt={shot(2).alt} size="small" /></div>
+    </section>
+
+    <section id="glow" aria-labelledby="glow-h">
+      <h2 id="glow-h">Glow, and how it is paid</h2>
+      <div class="prose">
+        <p>Glow is the app's only currency. It comes from focused minutes and from nowhere else: there is nothing to buy it with.</p>
+        <p>The first minute of a session pays {R.firstMinute} Glow. Each minute after it pays {R.stepPerMinute} more than the one before, up to {R.cap} a minute, which is reached at minute {R.capFromMinute}. So a long session pays more for each of its minutes than a short one does. Only whole minutes count.</p>
+      </div>
+      <Figure alt={`A row of ${SHOWN} bars, one for each minute of a session. The first is the shortest, at ${R.firstMinute} Glow. Each bar is a little taller than the one before until minute ${R.capFromMinute}, and from there every bar is the same height, at ${R.cap} Glow.`} caption={`What each minute of a session pays: ${R.firstMinute} Glow for the first, rising by ${R.stepPerMinute} a minute to ${R.cap} from minute ${R.capFromMinute} on.`}>
+        <svg class="fig-svg" viewBox="0 0 360 150" shape-rendering="crispEdges">
+          <text x="12" y="14">Glow paid for each minute of a session</text>
+          {minutes.map((minute) => (
+            <rect class="fig-warm" x={12 + (minute - 1) * COL} y={112 - (rate(minute) / R.cap) * 80} width={COL - 1.5} height={(rate(minute) / R.cap) * 80} />
+          ))}
+          <line class="fig-rule" x1="12" y1="112.5" x2="348" y2="112.5" />
+          <text x="12" y="128">minute 1</text>
+          <text x={12 + (R.capFromMinute - 0.5) * COL} y="128" text-anchor="middle">{R.capFromMinute}</text>
+          <text x="348" y="128" text-anchor="end">{SHOWN}</text>
+          <text class="fig-strong" x="12" y="146">{R.firstMinute} Glow</text>
+          <text class="fig-strong" x="348" y="146" text-anchor="end">{R.cap} Glow a minute</text>
+        </svg>
+      </Figure>
+      <div class="prose">
+        <p>See the session through and {percent(R.completionBonus)} is added. A village in good spirits adds more. The village's mood is a number from 0 to 100: at {R.moodBonusStartsAtMood} or below it adds nothing, and from there the bonus rises steadily to {percent(R.moodBonusMax)} at a mood of {R.moodBonusFullAtMood}. That is the loop the app is built on. Focus, look after the folk, and the next session is worth more.</p>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="What a session of each length pays: scrolls sideways on a small screen">
+        <table>
+          <thead>
+            <tr><th scope="col">A session of</th><th scope="col">For the minutes</th><th scope="col">Seen through</th><th scope="col">With the village at its happiest</th></tr>
+          </thead>
+          <tbody>
+            {pays.map((row) => (
+              <tr><th scope="row">{lengthInWords(row.minutes)}</th><td>{n(row.base)}</td><td>{n(row.least)}</td><td>{n(row.most)}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="note">You begin with {n(village.start.glow)} Glow, {village.start.porridge} bowls of porridge and {village.start.founders} founders.</p>
+    </section>
+
+    <section id="folk" class="with-phone" aria-labelledby="folk-h">
+      <div class="words">
+        <h2 id="folk-h">The folk and their moods</h2>
+        <p>You begin with {village.villagers.founders} founders. Others turn up at the edge of the fog as wanderers, and you can ask them in for Glow: {list(invites.map(n))} for the {invites.length} who follow, {village.villagers.max} folk in all.</p>
+        <p>Each of them has {counts.needs} needs: a full belly, rest and cheer. Food sees to the first and a bed to the second. The third comes from company and from things to do together, such as {list(fun.map((name) => `a ${name}`))}.</p>
+        <p>Needs run down as the hours pass, and a villager whose needs are low is in a low mood. Mood is a number from 0 to 100: bright from {village.mood.bands.bright}, steady from {village.mood.bands.steady}, dim from {village.mood.bands.dim}. One who falls far enough has a hard hour, and how that looks depends on who they are. Nobody leaves over it, ever.</p>
+        <p>The folk have opinions of each other as well. They chat, make friends and rivals, fall out, and comfort one another. Who gets on with whom has a lot to do with their traits, of which there are {counts.traits}.</p>
+      </div>
+      <div class="phone"><PhoneFrame src={shot(4).src} alt={shot(4).alt} size="small" /></div>
+    </section>
+
+    <section aria-labelledby="traits-h">
+      <h3 id="traits-h">The {counts.traits} traits, in the app's own words</h3>
+      <dl class="traits">
+        {village.traits.map((trait) => (
+          <div class="plaque">
+            <dt>{trait.name}</dt>
+            <dd>{trait.says}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section id="lantern" aria-labelledby="lantern-h">
+      <h2 id="lantern-h">The Great Lantern</h2>
+      <div class="prose">
+        <p>The lantern stands at the heart of the village, and the fog begins where its light ends. Raising it costs Glow and pushes the fog back, and each time there is something new in the light. It has {counts.lanternLevels} levels.</p>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="The lantern's levels: scrolls sideways on a small screen">
+        <table>
+          <thead><tr><th scope="col">Level</th><th scope="col">Glow to raise it</th><th scope="col">What its light reaches</th></tr></thead>
+          <tbody>
+            {village.lantern.map((level) => (
+              <tr><th scope="row">{level.level}</th><td>{level.cost === 0 ? 'Where you begin' : n(level.cost)}</td><td>{level.uncovers}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Its light starts {firstLight.name.toLowerCase()}. A streak earns it other colors to choose from: {list(lightsEarned.map((light) => `${light.name.toLowerCase()} at ${light.streak} days`))}. A color once earned is kept.</p>
+    </section>
+
+    <section id="wishes" aria-labelledby="wishes-h">
+      <h2 id="wishes-h">Wishes and hearts</h2>
+      <div class="prose">
+        <p>Each day one of the folk has a wish, and it is always something only focus can give: {list(wishes)}. Grant it and their mood lifts and your friendship grows. Leave it, and nothing is lost. A wish that did not come true is not mentioned again.</p>
+        <p>Friendship with each villager is counted in hearts, {counts.hearts} of them. They fill as you focus, and they fill faster for folk who are in good spirits, so the way to a villager's heart is to look after them. A wish granted counts toward it, and so does something new to wear. Each heart brings something at payday: a keepsake, or another piece of that villager's story.</p>
+      </div>
+    </section>
+
+    <section id="keepsakes" aria-labelledby="keepsakes-h">
+      <h2 id="keepsakes-h">Keepsakes</h2>
+      <div class="prose">
+        <p>Keepsakes are small things for the shelf, and there are {counts.keepsakes} to find: {counts.keepsakeGifts} that friends hand over, {counts.streakMilestones} for streaks kept, and {counts.projects} for things the village has built. None of them can be bought.</p>
+      </div>
+      <ul class="shelf" aria-label="Some of the keepsakes">
+        {shelf.map((keepsake) => (
+          <li><PixelArt rows={keepsake.rows} inks={keepsake.inks} scale={4} label={keepsake.name} /></li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="building" aria-labelledby="building-h">
+      <h2 id="building-h">What the folk build</h2>
+      <div class="prose">
+        <p>The folk build, too, and what they build with is your focused minutes and not your Glow. Every minute of every session counts toward it, whether the session was seen through or not.</p>
+      </div>
+      <ol class="builds">
+        {village.projects.map((project) => (
+          <li class="plaque"><strong>{project.name}</strong><span>{lengthInWords(project.minutes)} of focus</span></li>
+        ))}
+      </ol>
+      <p class="note">They are built one after another, and each finished one leaves a keepsake on the shelf.</p>
+    </section>
+
+    <section id="streak" aria-labelledby="streak-h">
+      <h2 id="streak-h">The daily goal and the streak</h2>
+      <div class="prose">
+        <p>You choose a daily goal in minutes: anything from {session.goal.leastMinutes} to {n(session.goal.mostMinutes)}, and {session.goal.defaultMinutes} if you leave it alone. A day that reaches the goal adds to your streak. One missed day in every {session.goal.forgivenEveryDays} is forgiven, so a streak survives a bad day.</p>
+        <p>Some days in a row are marked. Each brings a ribbon for the shelf, and from the seventh, a new color for the lantern's light. A streak that ends takes nothing back: what you earned stays yours.</p>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="The streak's marked days: scrolls sideways on a small screen">
+        <table>
+          <thead><tr><th scope="col">Days in a row</th><th scope="col">The folk call it</th><th scope="col">It brings</th></tr></thead>
+          <tbody>
+            {village.milestones.map((milestone) => (
+              <tr><th scope="row">{milestone.days}</th><td>{milestone.name}</td><td>A ribbon{lightOf(milestone.light) ? `, and ${lightOf(milestone.light)} light for the lantern` : ''}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="shop" aria-labelledby="shop-h">
+      <h2 id="shop-h">What Glow buys</h2>
+      <div class="prose">
+        <p>There are {counts.shopItems} things for the village and {shop.wardrobe.pieces} things to wear, at {shop.wardrobe.priceLeast} to {shop.wardrobe.priceMost} Glow a piece. Nothing you have bought ever breaks, and anything on the map can be moved or put away.</p>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="The shop's prices: scrolls sideways on a small screen">
+        <table>
+          <thead><tr><th scope="col">Thing</th><th scope="col">What it is</th><th scope="col">Glow</th></tr></thead>
+          <tbody>
+            {shop.foods.map((food) => (
+              <tr><th scope="row">{food.name}</th><td>Food</td><td>{n(food.price)}</td></tr>
+            ))}
+            {shop.items.map((item) => (
+              <tr><th scope="row">{item.name}</th><td>{KINDS[item.category] ?? item.category}</td><td>{n(item.price)}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="rest" aria-labelledby="rest-h">
+      <h2 id="rest-h">The rest of the valley</h2>
+      <ul class="points">
+        <li><strong>Seasons and weather.</strong> The {village.seasons.length} seasons turn, rain and snow fall, and the lamps come on at dusk.</li>
+        <li><strong>Stories.</strong> Small things happen between sessions: {counts.stories} of them, and never more than {village.story.mostADay} in a day.</li>
+        <li><strong>Sound.</strong> There are {counts.sounds} sounds to focus by ({list(session.sounds.map((sound) => sound.name.toLowerCase()))}), or silence, which is where it starts.</li>
+        <li><strong>On your Home Screen.</strong> Widgets for the Home Screen and the Lock Screen, and a Live Activity while a session runs.</li>
+        <li><strong>While you are away.</strong> The village carries on. Come back after {village.away.cardAfterHours} hours or more and a card tells you what the folk got up to.</li>
+      </ul>
+      <div class="phone-row"><PhoneFrame src={shot(3).src} alt={shot(3).alt} size="small" /></div>
+    </section>
+
+    <section id="free" aria-labelledby="free-h">
+      <h2 id="free-h">What it costs, and what it knows</h2>
+      <ul class="points">
+        <li><strong>{PRICE_LINE}</strong> There are no purchases and no subscription.</li>
+        <li><strong>No account.</strong> The village lives on your phone, and the app works with no connection.</li>
+        <li><strong>{store.iphoneOnly ? 'For iPhone.' : 'For iPhone and iPad.'}</strong> {APP_STORE_ID ? 'It is on the App Store.' : 'It is coming to the App Store soon.'}</li>
+        <li><strong>Quiet about you.</strong> Unless you switch it off, the app shares anonymous usage figures to help make it better: never a name, or anything you typed. The <a href={ROUTES.privacy}>privacy policy</a> lists exactly what is sent.</li>
+      </ul>
+    </section>
+
+    <section class="final" aria-labelledby="get">
+      <h2 id="get">That is all of it</h2>
+      <p>If it sounds like your kind of thing, the lantern is waiting. If you would rather try the timer first, <a href={ROUTES.timer}>it runs in your browser</a> with nothing to install.</p>
+      <StoreButton ct="how-it-works" price />
+    </section>
+  </div>
+</Base>
+
+<style>
+  .top { padding-block: 1.5rem 2.5rem; border-bottom: var(--px) solid var(--color-edge); }
+  header { display: grid; gap: 0.875rem; margin-top: 1.75rem; justify-items: start; }
+  header p { margin: 0; }
+  h1 { margin: 0; font-size: clamp(2.25rem, 1.6rem + 3vw, 3.5rem); }
+  .dek { max-width: 40rem; color: var(--color-ink-soft); font-size: 1.125rem; line-height: 1.6; }
+
+  /* One track that may shrink: a list in columns, a table or a figure must never set the page's width. */
+  .body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3.25rem; padding-block: 2.5rem 1rem; }
+  section { scroll-margin-top: 1.5rem; }
+  section > h2, .words > h2 { margin: 0 0 1rem; font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.125rem); }
+  h3 { margin: 0 0 1rem; font-size: 1.25rem; line-height: 1.2; }
+  .prose, .words { max-width: 44rem; }
+  .prose p, .words p, .note, .final p { margin: 0 0 1rem; font-size: 1.0625rem; line-height: 1.7; color: var(--color-ink); text-wrap: pretty; }
+  .prose p:last-child, .words p:last-child { margin-bottom: 0; }
+  .note { margin: 1rem 0 0; color: var(--color-ink-soft); max-width: 44rem; }
+  a { text-decoration: underline; }
+
+  .toc { margin-inline: var(--px); padding: 1.125rem 1.375rem 1.25rem; }
+  .toc h2 { margin: 0 0 0.625rem; }
+  .toc ol { list-style: decimal; margin: 0; padding-left: 1.5rem; columns: 16rem auto; column-gap: 2.5rem; }
+  .toc li { break-inside: avoid; padding-block: 0.1875rem; }
+  .toc li::marker { font-weight: 700; color: var(--color-amber); }
+  .toc a { text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+
+  .with-phone { display: grid; gap: 2rem; }
+  .phone, .phone-row { display: flex; justify-content: center; }
+  .phone-row { margin-top: 2rem; }
+  @media (min-width: 56rem) {
+    .with-phone { grid-template-columns: minmax(0, 1fr) auto; gap: 3.5rem; align-items: start; }
+    .phone-row { justify-content: flex-start; }
+  }
+
+  .steps { list-style: decimal; margin: 0 0 1.25rem; padding-left: 1.5rem; display: grid; gap: 0.75rem; font-size: 1.0625rem; line-height: 1.7; }
+  .steps li::marker { font-weight: 700; color: var(--color-amber); }
+  .steps strong, .points strong { color: var(--color-ink); font-weight: 650; }
+
+  section :global(.fig) { margin-block: 1.75rem; max-width: 44rem; }
+  section :global(.table-wrap) { margin-block: 1.5rem 0; max-width: 44rem; }
+  .table-wrap th[scope='row'] { font-weight: 650; color: var(--color-ink); border-top: var(--px) solid var(--color-night); font-size: 1rem; white-space: nowrap; }
+  .table-wrap td { font-variant-numeric: tabular-nums; }
+
+  .traits { margin: 0; padding: var(--px); display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+  .traits > div { padding: 0.875rem 1rem 1rem; display: grid; gap: 0.25rem; align-content: start; }
+  .traits dt { font-weight: 700; color: var(--color-ink); }
+  .traits dd { margin: 0; color: var(--color-ink-soft); font-size: 0.9375rem; line-height: 1.55; }
+
+  .shelf { list-style: none; margin: 1.5rem 0 0; padding: var(--px); display: flex; flex-wrap: wrap; gap: 0.875rem; }
+  .shelf li { display: grid; place-items: center; width: 4rem; height: 4rem; background: var(--color-panel); box-shadow: -2px 0 0 0 var(--color-edge), 2px 0 0 0 var(--color-edge), 0 -2px 0 0 var(--color-edge), 0 2px 0 0 var(--color-edge); }
+
+  .builds { list-style: none; margin: 1.5rem 0 0; padding: var(--px); display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); max-width: 44rem; }
+  .builds li { padding: 0.875rem 1rem 1rem; display: grid; gap: 0.125rem; }
+  .builds strong { color: var(--color-ink); font-weight: 700; }
+  .builds span { color: var(--color-ink-soft); font-size: 0.9375rem; }
+
+  .points { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.875rem; max-width: 44rem; }
+  .points li { padding-left: 1.5rem; position: relative; line-height: 1.65; color: var(--color-ink-soft); font-size: 1.0625rem; }
+  .points li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 8px; height: 8px; background: var(--color-amber); }
+
+  .final { display: grid; gap: 0.25rem; justify-items: start; padding-block: 0.5rem 2rem; }
+  .final h2 { margin-bottom: 0.75rem; }
+  .final p { max-width: 40rem; color: var(--color-ink-soft); }
+</style>

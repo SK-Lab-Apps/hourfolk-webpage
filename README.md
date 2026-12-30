@@ -30,11 +30,28 @@ the font, the App Store badge, the chime and the QR codes are self-hosted or mad
 **Runtime.** Every script runs on Bun (`bunx --bun astro …`). The machine's Node version does not matter
 and never has to change. Only `bun run lighthouse` uses Node, and any Node from 22.19 works.
 
+## Seeing it on this machine
+
+In a terminal opened in this folder:
+
+```sh
+bun install              # once, and again after package.json changes
+bun run dev              # then open http://localhost:4321
+```
+
+That is the site as you edit it: change a file and the page reloads. Stop it with Ctrl+C. To see the
+site exactly as it will be served (built, checked, with the headers production sends):
+
+```sh
+bun run build            # builds into dist/ and runs the checks on what was built
+bun run preview          # then open http://localhost:4321
+```
+
 ## Commands
 
 ```sh
 bun install
-bun run dev              # the dev server
+bun run dev              # the dev server, on http://localhost:4321
 bun run build            # gen:og, astro build, check-dist, check-art
 bun run preview          # serve dist/ as the host will, with the headers of vercel.json
 
@@ -52,7 +69,7 @@ bun run check-overflow   # no page scrolls sideways at 375 or 768 px; no request
 bun run check-a11y       # axe on every page, at two widths
 bun run check-timer      # uses the timer as a visitor would
 bun run lighthouse       # mobile Lighthouse on /, a guide and a timer page; 95 or more, or it fails
-bun run screenshots      # .screenshots/ at 375 and 1440 px
+bun run screenshots      # .screenshots/ at 375 and 1440 px, and every figure by itself (add `all` for every page)
 
 bun run sync             # snapshot the app's numbers, icon, font and chime (commit what it writes)
 bun run gen:og           # the Open Graph pictures (also run by build)
@@ -84,6 +101,11 @@ timer/25`): the shell rewrites an argument that starts with a slash into a Windo
   `src/pages/learn/[slug].astro` adds the direct answer, the way to a timer, what to read next and the
   numbered sources. **Timer pages** (`src/content/timers/<minutes>.mdx`) are the timer set to one length
   with something to say about it. The schemas are in `src/content.config.ts`.
+- **The glossary** is data in `src/content/glossary.ts`: forty to sixty terms, each a sentence or two,
+  each tied to the guide that explains it and carries the sources. `/glossary` shows them by group and
+  marks them up as a `DefinedTermSet`.
+- **`/how-it-works`** explains the app for someone deciding whether to install it. Every number on it
+  comes from the sync, so it changes when the app does and `bun run sync` is run.
 - **Pictures.** The village appears only as whole screenshots of the app (`src/content/screens.ts`), in a
   phone frame. Everything else is drawn in code: the lantern and the small signs in `src/content/art.ts`,
   figures in `src/figures/`, the keepsakes from the app's own code through the sync. The art packs the
@@ -116,6 +138,13 @@ timer/25`): the shell rewrites an argument that starts with a slash into a Windo
 4. Add links to it from the guides it belongs with. `bun run check-content guides/<slug>`, then all the
    checks.
 
+### Adding a glossary term
+
+Add an entry to `src/content/glossary.ts` in the group it belongs to: an `id` (the fragment of its
+address), the term, a definition of one or two sentences, and the guide that explains it. If the
+definition says what research found, it must say no more than that guide does, because the guide is
+where the source is. `bun run check-content` holds the list to forty to sixty terms.
+
 ### After the app changes
 
 ```sh
@@ -137,8 +166,8 @@ pages to rewrite.
 
 ## The guides
 
-The first twelve are in `src/content/plan.ts`. Twelve more, for later (each to be checked against what
-people really search for before it is written):
+The first twelve are written, and `src/content/plan.ts` lists them. Twelve more, for later (each to be
+checked against what people really search for before it is written):
 
 1. Are attention spans really getting shorter?
 2. How long does it take to refocus after an interruption?
@@ -189,9 +218,11 @@ people really search for before it is written):
 Everything here is something only you can do. Search the repository for `TODO(you)` to find each in the
 code; `bun run check-launch` lists the ones a script can see.
 
-- [ ] **The six screenshots.** `src/content/screens.ts` lists them. Each is a drawn placeholder now. Give
-      me the six from the App Store listing (1320 by 2868) and they go in `src/assets/screenshots/`, with
-      real alt text.
+- [ ] **The six screenshots.** `src/content/screens.ts` lists them. Each is a drawn placeholder now, and
+      the placeholders are what `/` and `/how-it-works` show, marked as placeholders. Do not publish
+      before they are replaced. Save the six from the App Store listing (1320 by 2868) over the files in
+      `src/assets/screenshots/` under the same names, then set `placeholder: false` and write real alt
+      text for each in `src/content/screens.ts`. Whole screenshots only: nothing cut out of one.
 - [ ] **App Store number.** `APP_STORE_ID` in `src/config.ts` (App Store Connect > App Information >
       Apple ID). Until it is set, every store button reads "Coming soon to the App Store" and is not a
       link, and there is no Smart App Banner and no QR code. Setting it turns them all on.
@@ -204,10 +235,17 @@ code; `bun run check-launch` lists the ones a script can see.
       put to them in particular: the app shares anonymous usage figures unless the switch is turned off,
       without asking first. Whether that will do everywhere the app is sold is theirs to say. After the
       review, change `LEGAL_UPDATED`.
-- [ ] **Two answers I am waiting for.** Whether two words of another of your apps that a focus site might
-      want may be used here (the last two in `SIBLINGS` in `scripts/check-brand.ts`; both are banned
-      now), and whether the one guide about the 25-minute method may use the technique's trademarked
-      name in its title and text, or only once.
+- [ ] **Read the twelve guides.** They say things about research under your name. Every fact in them is
+      in `CONTENT_REVIEW.md` with the source it was checked against; the guides themselves are in
+      `src/content/guides/`. Change anything you would not say.
+- [ ] **Two choices made on your behalf, to confirm or change.** (1) Two words of another of your apps
+      that a focus site might want are still banned here (the last two in `SIBLINGS` in
+      `scripts/check-brand.ts`). No guide needed them. (2) The trademarked name of the 25-minute
+      technique is used once on the whole site, in the body of `/learn/the-25-minute-method`, with its
+      originator credited, which is the narrowest reading of your rule. If you want it in that guide's
+      title as well, say so: it is one setting in `scripts/lib/banned.ts` and a new title.
+- [ ] **The banned phrases.** `bun run check-content --list` prints the list the checks enforce. It is
+      yours to change (`scripts/lib/banned.ts`).
 - [ ] **A restore, tried once.** `/support` says a backup of the whole iPhone normally includes the
       village. Nobody has tried it. Restore a phone from a backup and see; if the village does not come
       back, the answer under "Is my village backed up?" in `src/content/faq.ts` must say so.

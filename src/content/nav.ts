@@ -9,6 +9,7 @@ export type NavKey = 'timer' | 'learn' | 'how' | 'glossary' | 'support';
 
 /** The header, in order. */
 export const NAV: readonly { href: string; label: string; key: NavKey }[] = [
+  { href: ROUTES.howItWorks, label: 'How it works', key: 'how' },
   { href: ROUTES.timer, label: 'Timer', key: 'timer' },
   { href: ROUTES.learn, label: 'Guides', key: 'learn' },
   { href: ROUTES.support, label: 'Support', key: 'support' },
@@ -21,11 +22,13 @@ export const FOOTER: readonly { heading: string; links: readonly { href: string;
     links: [
       { href: ROUTES.timer, label: 'Focus timer' },
       { href: ROUTES.learn, label: 'Guides' },
+      { href: ROUTES.glossary, label: 'Glossary' },
     ],
   },
   {
     heading: 'Hourfolk',
     links: [
+      { href: ROUTES.howItWorks, label: 'How it works' },
       { href: ROUTES.support, label: 'Support' },
       { href: ROUTES.privacy, label: 'Privacy' },
       { href: ROUTES.terms, label: 'Terms' },

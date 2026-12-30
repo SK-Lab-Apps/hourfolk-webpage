@@ -32,7 +32,7 @@ export const homeFaq: FaqItem[] = [
   },
   {
     question: 'What happens if I pick up my phone during a session?',
-    answer: `Nothing, as long as ${SITE_NAME} stays open. If you leave the app, or lock the phone, the lantern flickers and you have ${grace} to come back. After that the session ends early and the minutes you finished are still paid; only the bonus for seeing it through is missed. Nobody in the village scolds you for it.`,
+    answer: `Nothing, as long as ${SITE_NAME} stays open. If you leave the app, or lock the phone, the lantern flickers and you have ${grace} to come back. After that the session ends early and the minutes you finished are still paid; only the bonuses that come with seeing it through are missed. Nobody in the village scolds you for it.`,
   },
   {
     question: 'Do I need an account or an internet connection?',
@@ -51,7 +51,7 @@ export const homeFaq: FaqItem[] = [
 export const supportFaq: FaqItem[] = [
   {
     question: 'Why did my session end when I left the app?',
-    answer: `A session only runs while ${SITE_NAME} is open on the screen, because the point is time away from everything else on the phone. Leave the app, or lock the phone, and the lantern flickers; come back within ${grace} and it stays lit. Any longer and the session ends early. The minutes you had finished are still paid, without the bonus for seeing it through. Pulling down Control Center or a banner arriving does not count as leaving. So put the phone down with ${SITE_NAME} open: the screen dims by itself and stays on.`,
+    answer: `A session only runs while ${SITE_NAME} is open on the screen, because the point is time away from everything else on the phone. Leave the app, or lock the phone, and the lantern flickers; come back within ${grace} and it stays lit. Any longer and the session ends early. The whole minutes you had finished are still paid, without the bonuses that come with seeing it through. Pulling down Control Center or a banner arriving does not count as leaving. So put the phone down with ${SITE_NAME} open: the screen dims by itself and stays on.`,
   },
   {
     question: 'Can I pause a session?',

@@ -182,8 +182,18 @@ layout. `bun run check-launch` lists what is still open before launch.
   has a timer page. Log every sourced fact in `CONTENT_REVIEW.md`. Run `bun run check-content guides/<slug>`.
 - **A timer page:** `src/content/timers/<minutes>.mdx`. Something true and specific about that length; a
   line in `src/content/lengths.ts` if the app offers it at a tap.
+- **A glossary term:** an entry in `src/content/glossary.ts`, in its group: a definition of one or two
+  sentences and the guide that explains it. If the definition says what research found, it says no more
+  than that guide does, because the guide is where the source is; change the two together. A term is set
+  in the plain face, not the pixel one.
+- **`/how-it-works`** takes every number from the sync, like the home page. A sentence there about how
+  the app behaves is checked against the app's code or its store listing, and logged in
+  `CONTENT_REVIEW.md`.
 - **A new page written as code:** give it a date in `src/content/plan.ts`, and a link in
   `src/content/nav.ts` once it exists.
+- **A grid that holds a list in columns, a table or a figure** gets `grid-template-columns:
+  minmax(0, 1fr)`, or the widest of them sets the width of the page on a phone.
+- **Lists in a page's own styles need `list-style` set:** the reset takes the numbers and bullets off.
 - **After the app changes:** `bun run sync`, then read the diff in `src/data/app/`. The sync also takes a
   fingerprint of the app's `store/privacy.md` and of its list of everything it can send
   (`src/content/analytics.ts`). When either has moved, `check-content` fails until `/privacy` has been
