@@ -33,6 +33,8 @@ wide, the page says so; no claim promises a result; nothing diagnoses, treats or
 | Sievertsen 2016 | Sievertsen HH, Gino F, Piovesan M. Cognitive fatigue influences students' performance on standardized tests. *PNAS* 113(10): 2621–2624. https://doi.org/10.1073/pnas.1516947113 | Abstract, Europe PMC (PMID 26884183) |
 | Dunlosky 2013 | Dunlosky J, Rawson KA, Marsh EJ, Nathan MJ, Willingham DT. Improving students' learning with effective learning techniques. *Psychological Science in the Public Interest* 14(1): 4–58. https://doi.org/10.1177/1529100612453266 | Abstract, Europe PMC (PMID 26173288) |
 | Cepeda 2006 | Cepeda NJ, Pashler H, Vul E, Wixted JT, Rohrer D. Distributed practice in verbal recall tasks: A review and quantitative synthesis. *Psychological Bulletin* 132(3): 354–380. https://doi.org/10.1037/0033-2909.132.3.354 | Abstract, Europe PMC (PMID 16719566) |
+| StatPearls, sleep stages | Patel AK, Reddy V, Shumway KR, Araujo JF. Physiology, Sleep Stages. *StatPearls* (StatPearls Publishing, on the NCBI Bookshelf), updated 2024. https://pubmed.ncbi.nlm.nih.gov/30252388/ | Abstract, Europe PMC (PMID 30252388). A reference text for students, reviewed by its publisher, not a study |
+| Neubauer 1995 | Neubauer AC, Freudenthaler HH. Ultradian rhythms in cognitive performance: no evidence for a 1.5-h rhythm. *Biological Psychology* 40(3): 281–298. https://doi.org/10.1016/0301-0511(95)05121-p | Abstract, Europe PMC (PMID 7669837) |
 
 ---
 
@@ -83,6 +85,68 @@ Checked 2026-12-30.
 The page does not name the technique that made 25 minutes a custom: the name is a registered trademark,
 and the owner has yet to say which one guide may explain it by name (CLAUDE.md, "Voice and scope"). The
 name appears on the page only in the title of the paper it cites.
+
+## /timer/10
+
+Checked 2026-12-31.
+
+| Claim on the page | Source | Status |
+|---|---|---|
+| Ten minutes is the shortest session the app allows, and the shortest length offered at a tap | The app, through the sync (`session.minMinutes`, `session.quickLengths`) | ✅ `check-content` fails if the app's shortest session stops being ten minutes |
+| A large review of ten study techniques rated two as the most useful; one was spreading the study of the same material over several sessions | Dunlosky 2013, abstract (as above) | ✅ |
+| In a 2023 study, students on 12-minute blocks with 3-minute breaks got through about as much as students on blocks twice as long, and both groups reported less tiredness than students who stopped when they chose | Biwer 2023, abstract ("no difference between groups in… task completion"; "higher levels of fatigue… when self-regulating… compared to those in the systematic conditions") | ✅ |
+
+## /timer/15
+
+Checked 2026-12-31.
+
+| Claim on the page | Source | Status |
+|---|---|---|
+| A 2023 study of 87 university students: one group studied for 12 minutes and stopped for 3, over and over (a round of 15 minutes); they reported less tiredness and less distraction than students who chose their own moments to stop, and got through about as much work; a group on rounds twice as long did as well | Biwer 2023, abstract (as above) | ✅ "A round of 15 minutes" is arithmetic: 12 + 3 |
+| "Short rounds did no harm that the study could see" | Biwer 2023: no difference in task completion between the groups | ✅ Worded as what one study saw, not as a rule |
+| Breaks of ten minutes or less leave people a little less tired and a little more energetic, and do not reliably make the next stretch of work go better | Albulescu 2022, abstract (as above) | ✅ |
+
+## /timer/45
+
+Checked 2026-12-31.
+
+| Claim on the page | Source | Status |
+|---|---|---|
+| The claim that attention gives out after 10 to 15 minutes does not hold up: a 2016 paper found very few studies that measured attention directly and concluded the data do not support such a limit | Bradbury 2016, abstract (as above) | ✅ |
+| In a 2011 experiment, people doing a dull, repetitive task for 50 minutes got steadily worse; a group interrupted twice, briefly, did not drop at all | Illinois 2011 (as above) | ✅ |
+| "About the length of a lesson" | A comparison, not a measurement; no figure is given for how long lessons are | ⚠️ Left as a loose comparison on purpose |
+| Breaks of ten minutes or less help people feel better more reliably than they help the next stretch of work; harder work seems to need a longer rest | Albulescu 2022, abstract ("recovering from highly depleting tasks may need more than 10-minute breaks") | ✅ |
+
+## /timer/60
+
+Checked 2026-12-31.
+
+| Claim on the page | Source | Status |
+|---|---|---|
+| Standardized tests of every child in Danish public schools over four school years; the time of a test was set by the timetable; each hour later in the day, scores slightly lower; after a break of 20 to 30 minutes, higher by nearly twice as much | Sievertsen 2016, abstract (as above) | ✅ |
+| Breaks of ten minutes or less make people feel better without reliably making the next stretch of work go better, and longer breaks help more | Albulescu 2022, abstract ("the longer the break, the greater the boost was") | ✅ |
+| "After an hour, twenty minutes away from the desk is a fair trade" | Our suggestion, resting on the two rows above | ⚠️ Advice, worded as that; no result is promised |
+
+## /timer/90
+
+Checked 2026-12-31.
+
+| Claim on the page | Source | Status |
+|---|---|---|
+| A night's sleep runs in cycles that average about 90 minutes each | StatPearls, sleep stages, abstract ("cycles through all stages approximately 4 to 6 times each night, averaging 90 minutes for each cycle") | ✅ |
+| In one test, 60 people did a short thinking task every 10 minutes for 9 hours; neither their performance nor their ratings of alertness showed a 90-minute rhythm; the researchers concluded that some earlier reports of one may have come from lenient statistics | Neubauer 1995, abstract ("Sixty subjects were tested every 10 min for 9 h"; "no significant 90-min periodicity for any of the variables"; "several positive reports for the BRAC might be due to lack of conservatism in statistical methods") | ✅ |
+| "The suggestion that the waking mind keeps the same beat is much less secure" | Neubauer 1995, which also says the idea "has received some empirical support" in earlier studies | ✅ Worded as less secure, not as disproved |
+
+## /timer/120
+
+Checked 2026-12-31.
+
+| Claim on the page | Source | Status |
+|---|---|---|
+| Two hours is the longest session the app allows | The app, through the sync (`session.maxMinutes`) | ✅ `check-content` fails if the app's longest session stops being two hours |
+| In a 2011 experiment, people doing a repetitive task got steadily worse over 50 minutes unless briefly interrupted along the way | Illinois 2011 (as above) | ✅ |
+| A large review rated spreading study over several sessions as one of the two most useful things a learner can do; four half-hours on four days are likely to hold better than one long evening | Dunlosky 2013, abstract (as above) | ✅ "Likely", because the review is about distributed practice in general, not about these exact lengths |
+| In a study of school tests, a break of 20 to 30 minutes did more good than an hour of the day did harm | Sievertsen 2016, abstract (+1.7 against −0.9, in hundredths of a standard deviation) | ✅ |
 
 ## Pages with nothing to log
 

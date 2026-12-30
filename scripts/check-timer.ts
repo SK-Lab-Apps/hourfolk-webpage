@@ -9,8 +9,9 @@
  * that counts from the moment it will end shows ten minutes fewer at once. It
  * pauses (and the clock moving on must then change nothing), resumes, runs to
  * the end, and reads what the page then says a session would have earned in
- * the app against the figures of the sync. It resets with R. It picks other
- * lengths on /focus-timer. It checks that the chime is not even fetched until
+ * the app against the figures of the sync. It resets with R. Every other
+ * timer page is then opened, run to its end and read against the app's
+ * figures for its own length. It picks other lengths on /focus-timer. It checks that the chime is not even fetched until
  * the sound button is pressed, that nothing is ever asked of another origin,
  * and that nothing is kept in the browser. Last, it loads the page with
  * JavaScript off and checks that the controls are gone and the words are not.
@@ -21,6 +22,7 @@ import type { Page } from 'puppeteer-core';
 import { COMING_SOON } from '../src/config';
 import glow from '../src/data/app/glow.json';
 import session from '../src/data/app/session.json';
+import { clock } from '../src/lib/text';
 import { builtPages, launch, requireChrome } from './lib/chrome';
 import { finish } from './lib/repo';
 import { startServer } from './serve';
@@ -55,8 +57,13 @@ const number = (n: number) => n.toLocaleString('en-US');
 try {
   const timerPages = (await builtPages()).filter((path) => path.startsWith('/timer/'));
   expect(timerPages.length > 0, 'there is no /timer/<minutes> page to check');
-  const path = timerPages[0]!;
-  const minutes = Number(path.split('/').pop());
+  // The long walk-through is done on the length the app's own lantern opens on (it needs a length that
+  // is still running after two jumps of ten minutes); the other pages get a shorter look below.
+  const lengthOf = (page: string) => Number(page.split('/').pop());
+  const opening = `/timer/${session.defaults.sessionMinutes}`;
+  const path = timerPages.includes(opening) ? opening : (timerPages.find((each) => lengthOf(each) > 20 && lengthOf(each) < 60) ?? timerPages[0]!);
+  const minutes = lengthOf(path);
+  expect(minutes > 20 && minutes < 60, `${path}: the walk-through needs a timer page of more than 20 minutes and less than an hour`);
 
   // ── a page for one length ───────────────────────────────────────────────────
   const page = await browser.newPage();
@@ -121,6 +128,24 @@ try {
   expect(kept.local === 0 && kept.session === 0 && kept.cookie === '', `${path}: something was kept in the browser: ${JSON.stringify(kept)}`);
   await page.close();
 
+  // ── every other timer page: its own length, and the app's figures for it at the end ──
+  for (const each of timerPages.filter((other) => other !== path)) {
+    const length = lengthOf(each);
+    const tab = await browser.newPage();
+    tab.on('pageerror', (error) => problems.push(`${each}: a script failed: ${String((error as Error).message ?? error)}`));
+    await tab.setViewport({ width: 1280, height: 900 });
+    await tab.goto(origin + each, { waitUntil: 'networkidle0' });
+    expect((await text(tab, '[data-time]')) === clock(length * 60), `${each}: opens on "${await text(tab, '[data-time]')}", not ${clock(length * 60)}`);
+    expect(!(await shown(tab, '[data-done]')), `${each}: what a session would have earned is shown before the timer has run`);
+    await tab.keyboard.press('Space');
+    await new Promise((done) => setTimeout(done, 300));
+    await pass(tab, length * MINUTE);
+    expect((await phase(tab)) === 'done', `${each}: the timer did not finish when its time was up`);
+    const end = await text(tab, '[data-done]');
+    expect(end.includes(number(pays(length).least)) && end.includes(number(pays(length).most)), `${each}: at the end it says "${end.slice(0, 160)}"; the app would have paid ${number(pays(length).least)} to ${number(pays(length).most)}`);
+    await tab.close();
+  }
+
   // ── the timer of any length ─────────────────────────────────────────────────
   const any = await browser.newPage();
   any.on('pageerror', (error) => problems.push(`/focus-timer: a script failed: ${String((error as Error).message ?? error)}`));
@@ -160,4 +185,4 @@ try {
   await server.stop(true);
 }
 
-finish('check-timer', problems, 'the timer counts from the moment it will end, pauses, resumes, resets, ends on the app\'s own figures, fetches its sound only when asked, keeps nothing, and reads with JavaScript off');
+finish('check-timer', problems, 'the timer counts from the moment it will end, pauses, resumes, resets, ends every length on the app\'s own figures, fetches its sound only when asked, keeps nothing, and reads with JavaScript off');

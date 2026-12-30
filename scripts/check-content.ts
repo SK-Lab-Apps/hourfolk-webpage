@@ -49,7 +49,10 @@ const warn = (where: string, message: string) => warnings.push(`${where}: ${mess
 
 const TITLE_MAX = 60;
 const SUFFIX = ` | ${SITE_NAME}`.length;
-const TODAY = new Date().toISOString().slice(0, 10);
+// A page's date is the day on its writer's calendar, and this may run on a machine whose clock is in
+// another zone (Vercel's is UTC, hours behind a writer in Asia). So "the future" starts only after the
+// latest date it is anywhere on Earth, which is fourteen hours ahead of UTC.
+const TODAY = new Date(Date.now() + 14 * 60 * 60 * 1000).toISOString().slice(0, 10);
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const words = (text: string) => text.split(/\s+/).filter((word) => /[A-Za-z0-9]/.test(word)).length;
 
@@ -137,7 +140,7 @@ function checkHead(front: Front, where: string) {
   if (!ISO.test(published) || !ISO.test(modified)) fail(where, 'datePublished and dateModified must be YYYY-MM-DD');
   else {
     if (modified < published) fail(where, `dateModified (${modified}) is before datePublished (${published})`);
-    if (modified > TODAY || published > TODAY) fail(where, `a date is in the future (today is ${TODAY})`);
+    if (modified > TODAY || published > TODAY) fail(where, `a date is in the future (it is no later than ${TODAY} anywhere)`);
   }
 }
 
@@ -282,6 +285,12 @@ if (!only) {
   if (privacy.notes !== PRIVACY_READ_AGAINST.notes) fail('/privacy', 'the app\'s store/privacy.md has changed since this page was read against it. Read src/pages/privacy.astro against it, change what is no longer true (and LEGAL_UPDATED if the words change), then copy "notes" from src/data/app/privacy.json into PRIVACY_READ_AGAINST in src/config.ts');
   if (privacy.sent !== PRIVACY_READ_AGAINST.sent) fail('/privacy', 'the list of what the app can send (its src/content/analytics.ts) has changed since this page was read against it. Read section 1 of src/pages/privacy.astro against it, change what is no longer true (and LEGAL_UPDATED if the words change), then copy "sent" from src/data/app/privacy.json into PRIVACY_READ_AGAINST in src/config.ts');
   if (!session.quickLengths.includes(defaults.sessionMinutes)) warn('the app', `the lantern opens on ${defaults.sessionMinutes} minutes, which is not one of the lengths offered at a tap: /focus-timer opens on it all the same`);
+
+  // Two timer pages say in words what their length is to the app: the shortest session and the longest.
+  const SAYS_SHORTEST = 10;
+  const SAYS_LONGEST = 120;
+  if (timerLengths.has(SAYS_SHORTEST) && (session.minMinutes !== SAYS_SHORTEST || Math.min(...session.quickLengths) !== SAYS_SHORTEST)) fail(`timers/${SAYS_SHORTEST}`, `says ${SAYS_SHORTEST} minutes is the shortest session the app allows and the shortest offered at a tap; the app's shortest is now ${session.minMinutes}. Rewrite the page`);
+  if (timerLengths.has(SAYS_LONGEST) && session.maxMinutes !== SAYS_LONGEST) fail(`timers/${SAYS_LONGEST}`, `says ${SAYS_LONGEST} minutes is the longest session the app allows; the app's longest is now ${session.maxMinutes}. Rewrite the page`);
 
   // Every length the app offers at a tap has its line, and there is no line for a length it does not offer.
   for (const minutes of session.quickLengths) if (!LENGTH_SAYS[minutes]) fail('src/content/lengths.ts', `no line for ${minutes} minutes, which the app offers as a quick choice`);

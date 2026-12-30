@@ -165,7 +165,8 @@ const meta = {
   appCommit: commit,
   appCommitDate: commitDate,
   appWorkingTreeDirty: dirty,
-  syncedOn: new Date().toISOString().slice(0, 10),
+  // The day on this machine's own calendar, not UTC's.
+  syncedOn: ((now) => `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`)(new Date()),
   source: 'scripts/sync-from-app.ts',
 };
 
