@@ -33,7 +33,7 @@ import { SCREENS } from '../src/content/screens';
 import privacy from '../src/data/app/privacy.json';
 import session from '../src/data/app/session.json';
 import store from '../src/data/app/store.json';
-import { MEDICAL_ALLOWED_FILES, describeHit, findBanned, listBanned } from './lib/banned';
+import { MEDICAL_ALLOWED_FILES, TRADEMARK, TRADEMARK_GUIDE, TRADEMARK_ORIGINATOR, describeHit, findBanned, listBanned } from './lib/banned';
 import { PUBLIC, SRC, finish, rel, walk } from './lib/repo';
 
 if (process.argv.includes('--list')) {
@@ -162,8 +162,8 @@ function checkSources(front: Front, body: string, where: string, least: number) 
 }
 
 /** The banned phrases, in everything of ours on the page. A cited paper's title is its own. */
-function checkWords(text: string, where: string, medicalAllowed = false) {
-  for (const hit of findBanned(text, medicalAllowed ? ['medical'] : [], { play: false })) fail(where, describeHit(hit));
+function checkWords(text: string, where: string, medicalAllowed = false, trademark: boolean | 'once' = true) {
+  for (const hit of findBanned(text, medicalAllowed ? ['medical'] : [], { play: false, trademark })) fail(where, describeHit(hit));
 }
 
 // ── guides ──────────────────────────────────────────────────────────────────────
@@ -230,7 +230,15 @@ for (const file of guideFiles) {
   const owed = Math.min(3, guideSlugs.size - 1);
   if (linked.size < owed) fail(where, `links to ${linked.size} other guide(s): it must link at least ${owed}`);
 
-  checkWords(`${str('title')} ${str('seoTitle')} ${str('description')} ${str('dek')} ${str('answer')} ${str('query')} ${arr('keywords').join(' ')} ${text}`, where);
+  // The head of a guide never names the trademarked technique. The body of one guide may, once, crediting its originator.
+  checkWords(`${str('title')} ${str('seoTitle')} ${str('description')} ${str('dek')} ${str('answer')} ${str('query')} ${arr('keywords').join(' ')}`, where);
+  checkWords(text, where, false, slug === TRADEMARK_GUIDE ? 'once' : true);
+  if (slug === TRADEMARK_GUIDE && new RegExp(TRADEMARK, 'i').test(text)) {
+    const at = text.search(new RegExp(TRADEMARK, 'i'));
+    const passage = text.slice(Math.max(0, at - 400), at + 400);
+    if (!passage.includes(TRADEMARK_ORIGINATOR)) fail(where, `names the technique without crediting ${TRADEMARK_ORIGINATOR} beside it`);
+    if (!/registered trademark/i.test(passage)) fail(where, 'names the technique without saying beside it that the name is a registered trademark');
+  }
 }
 
 // ── timer pages ─────────────────────────────────────────────────────────────────

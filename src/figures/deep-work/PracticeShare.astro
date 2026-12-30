@@ -1,0 +1,32 @@
+---
+/**
+ * How much of the difference in performance between people deliberate
+ * practice explained, field by field, in a 2014 analysis that pooled the
+ * studies of it. (Macnamara, Hambrick and Oswald, 2014; CONTENT_REVIEW.md.)
+ */
+const X0 = 96;
+const PER_POINT = 8.4; // units for one percentage point: 26% is 218 units
+const bars = [
+  { label: 'Games', value: 26, shown: '26%' },
+  { label: 'Music', value: 21, shown: '21%' },
+  { label: 'Sports', value: 18, shown: '18%' },
+  { label: 'Education', value: 4, shown: '4%' },
+  { label: 'Professions', value: 0.6, shown: 'less than 1%' },
+];
+---
+<svg class="fig-svg" viewBox="0 0 360 176" shape-rendering="crispEdges">
+  <text x="12" y="14">Share of the difference between people that practice explained</text>
+  {bars.map((bar, i) => {
+    const y = 32 + i * 28;
+    const width = Math.max(3, bar.value * PER_POINT);
+    return (
+      <g>
+        <title>{`${bar.label}: deliberate practice explained ${bar.shown} of the difference in performance`}</title>
+        <text class="fig-strong" x="12" y={y + 12}>{bar.label}</text>
+        <rect class="fig-warm" x={X0} y={y} width={width} height="16" />
+        <text class="fig-num" x={X0 + width + 6} y={y + 13.5}>{bar.shown}</text>
+      </g>
+    );
+  })}
+  <line class="fig-rule" x1={X0 - 0.5} y1="28" x2={X0 - 0.5} y2="164" />
+</svg>

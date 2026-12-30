@@ -1,0 +1,25 @@
+---
+/**
+ * A goal alone and a goal with a plan for when and where: in the first study
+ * of a 1997 paper, difficult goals were completed about three times as often
+ * when people had attached such a plan. Two bars, one three times the other.
+ * (Gollwitzer and Brandstätter, 1997; CONTENT_REVIEW.md.)
+ */
+const UNIT = 96;
+const bars = [
+  { label: 'A goal alone', sub: '"I will work on the essay this week"', times: 1, y: 38 },
+  { label: 'A goal with a moment named', sub: '"After dinner on Tuesday, I will open it"', times: 3, y: 108 },
+];
+---
+<svg class="fig-svg" viewBox="0 0 360 162" shape-rendering="crispEdges">
+  <text x="12" y="14">How often a difficult goal was completed</text>
+  {bars.map((bar) => (
+    <g>
+      <title>{`${bar.label}: completed ${bar.times === 1 ? 'at the usual rate' : 'about three times as often'}`}</title>
+      <text class="fig-strong" x="12" y={bar.y}>{bar.label}</text>
+      <text x="12" y={bar.y + 15}>{bar.sub}</text>
+      <rect class="fig-warm" x="12" y={bar.y + 23} width={bar.times * UNIT} height="14" />
+      {bar.times > 1 && <text class="fig-num" x={12 + bar.times * UNIT + 6} y={bar.y + 35.5}>3×</text>}
+    </g>
+  ))}
+</svg>

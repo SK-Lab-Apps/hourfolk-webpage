@@ -1,0 +1,29 @@
+---
+/**
+ * What a review of 691 measured links found goes with putting things off, in
+ * plain words: four things closely, three only weakly. A filled mark is a
+ * strong and consistent link; a hollow one a weak link. (Steel, 2007;
+ * CONTENT_REVIEW.md.)
+ */
+const strong = ['How unpleasant the task seems', 'How far off its reward or deadline is', 'How sure you are that you can do it', 'How readily you act on impulse'];
+const weak = ['Being prone to worry', 'Being rebellious', 'Seeking thrills'];
+---
+<svg class="fig-svg" viewBox="0 0 360 232" shape-rendering="crispEdges">
+  <text class="fig-strong" x="12" y="16">Closely tied to putting things off</text>
+  {strong.map((line, i) => (
+    <g>
+      <title>{`${line}: a strong and consistent link`}</title>
+      <rect class="fig-warm" x="12" y={28 + i * 24} width="10" height="10" />
+      <text x="30" y={37.5 + i * 24}>{line}</text>
+    </g>
+  ))}
+  <line class="fig-rule" x1="12" y1="130.5" x2="348" y2="130.5" />
+  <text class="fig-strong" x="12" y="152">Only weakly tied to it</text>
+  {weak.map((line, i) => (
+    <g>
+      <title>{`${line}: only a weak link`}</title>
+      <rect x="12.5" y={164.5 + i * 24} width="9" height="9" fill="none" stroke="var(--color-ink-faint)" stroke-width="1" />
+      <text x="30" y={173.5 + i * 24}>{line}</text>
+    </g>
+  ))}
+</svg>

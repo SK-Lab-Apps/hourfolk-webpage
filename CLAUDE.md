@@ -72,9 +72,12 @@ read it first.
 - Do not name or compare other focus apps.
 - **Never say Android is coming**, or mention Android at all, unless `GOOGLE_PLAY_URL` is set.
 - **The name of the 25-minute technique is a registered trademark.** It is never used to describe
-  Hourfolk, in a title as our brand, or as a label on the timer. Until the owner says which one guide may
-  explain it by name (crediting its originator), the word appears nowhere in our own words; the one
-  exception is the exact title of a paper we cite. `check-content` and `check-dist` enforce this.
+  Hourfolk, in a title as our brand, or as a label on the timer. The owner's rule is that a guide may
+  explain the technique by name, once, with its originator credited. That is read as narrowly as it can
+  be: the word is used once on the whole site, in the body of `/learn/the-25-minute-method`, in a passage
+  that names Francesco Cirillo and says the name is his registered trademark. It is never in a title, a
+  description or an answer. Everywhere else it appears only in the exact title of a source we cite.
+  `check-content` and `check-dist` enforce this (`scripts/lib/banned.ts`).
 - "Free" is true and may be said: the words are `PRICE_LINE` in `src/config.ts`.
 - The banned phrases are in `scripts/lib/banned.ts`; `bun run check-content --list` prints them.
 

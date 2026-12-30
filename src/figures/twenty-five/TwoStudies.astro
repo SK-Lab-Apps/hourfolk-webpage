@@ -1,0 +1,40 @@
+---
+/**
+ * Timed breaks set against breaks taken at will, in two studies from the same
+ * research group: the first found timed breaks better on tiredness and
+ * motivation; the second found no overall difference. Words in a grid, with a
+ * mark beside each: filled where a difference was found, hollow where none
+ * was. (Biwer and others, 2023; Smits and others, 2025; CONTENT_REVIEW.md.)
+ */
+const COLS = [
+  { x: 106, head: '2023', sub: '87 students, one day' },
+  { x: 232, head: '2025', sub: '94 students, two hours' },
+];
+const rows = [
+  { label: 'Tiredness', y: 78, cells: [{ found: true, says: 'lower' }, { found: false, says: 'no overall difference' }] },
+  { label: 'Motivation', y: 112, cells: [{ found: true, says: 'higher' }, { found: false, says: 'no overall difference' }] },
+  { label: 'Work done', y: 146, cells: [{ found: false, says: 'no difference' }, { found: false, says: 'no difference' }] },
+];
+---
+<svg class="fig-svg" viewBox="0 0 360 172" shape-rendering="crispEdges">
+  <text x="12" y="14">With timed breaks, set against breaks taken at will</text>
+  {COLS.map((col) => (
+    <g>
+      <text class="fig-num" x={col.x} y="40">{col.head}</text>
+      <text x={col.x} y="55">{col.sub}</text>
+    </g>
+  ))}
+  {rows.map((row) => (
+    <g>
+      <title>{`${row.label}: in 2023, ${row.cells[0]!.says}; in 2025, ${row.cells[1]!.says}`}</title>
+      <line class="fig-rule" x1="12" y1={row.y - 16.5} x2="348" y2={row.y - 16.5} />
+      <text class="fig-strong" x="12" y={row.y + 4}>{row.label}</text>
+      {row.cells.map((cell, i) => (
+        <g>
+          {cell.found ? <rect class="fig-warm" x={COLS[i]!.x} y={row.y - 5} width="10" height="10" /> : <rect x={COLS[i]!.x + 0.5} y={row.y - 4.5} width="9" height="9" fill="none" stroke="var(--color-ink-faint)" stroke-width="1" />}
+          <text x={COLS[i]!.x + 16} y={row.y + 4}>{cell.says}</text>
+        </g>
+      ))}
+    </g>
+  ))}
+</svg>

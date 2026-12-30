@@ -1,0 +1,32 @@
+---
+/**
+ * The three places a phone was put in a 2017 study, in the order of how people
+ * then did on the tests: another room best, a pocket or bag slightly lower,
+ * the desk lowest. The steps show the order only; the release that reports it
+ * gives no sizes, and a 2022 repeat found no difference at all. (Ward and
+ * others, 2017, through the University of Texas at Austin's release; Ruiz
+ * Pardo and Minda, 2022; CONTENT_REVIEW.md.)
+ */
+const places = [
+  { label: 'On the desk', rank: 'lowest', steps: 1 },
+  { label: 'In a pocket or bag', rank: 'in between', steps: 2 },
+  { label: 'In another room', rank: 'highest', steps: 3 },
+];
+const COL = 112;
+const STEP = 26;
+const FLOOR = 132;
+---
+<svg class="fig-svg" viewBox="0 0 360 190" shape-rendering="crispEdges">
+  <text x="12" y="14">How people did on the tests, by where the phone was</text>
+  {places.map((place, i) => (
+    <g>
+      <title>{`${place.label}: ${place.rank}`}</title>
+      {Array.from({ length: place.steps }, (_, s) => (
+        <rect class="fig-warm" x={12 + i * COL} y={FLOOR - (s + 1) * STEP} width={COL - 12} height={STEP - 2} />
+      ))}
+      <text class="fig-strong" x={12 + i * COL} y={FLOOR + 16}>{place.label}</text>
+      <text x={12 + i * COL} y={FLOOR + 32}>{place.rank}</text>
+    </g>
+  ))}
+  <text x="12" y="184">The order the 2017 study reported, not the size of the differences</text>
+</svg>

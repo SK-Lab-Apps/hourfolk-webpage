@@ -5,7 +5,10 @@
  * timer on it is also taken with the lantern lit, twelve minutes in, and at
  * the end, when it says what the session would have earned. The first screens
  * are also laid side by side on two sheets, one for each width, for looking
- * over the whole site at a glance. Needs a built dist/ and a local Chrome.
+ * over the whole site at a glance. Every figure in a guide is taken by itself
+ * as a phone shows it, and the figures are laid side by side on a third sheet:
+ * a figure is drawn by hand, and a label that runs into another shows there.
+ * Needs a built dist/ and a local Chrome.
  *
  *   bun run screenshots                    # the pages that set the pattern
  *   bun run screenshots home timer/25      # only these (no leading slash: see pageArg)
@@ -33,11 +36,12 @@ const sizes = [
   { width: 1440, height: 1000, tag: 'desktop', mobile: false, scale: 1 },
 ];
 
-/** The first screens taken in this run, for the two sheets. */
+/** The first screens taken in this run, for the two sheets, and the figures, for theirs. */
 const folds: Record<string, string[]> = { mobile: [], desktop: [] };
+const figures: string[] = [];
 
 /** Lays pictures of one size side by side, a few to a row, each `width` pixels wide. */
-async function sheet(files: string[], out: string, width: number, columns: number) {
+async function sheet(files: string[], out: string, width: number, columns: number, what = 'first screens') {
   if (files.length === 0) return;
   const gap = 24;
   const tiles = await Promise.all(files.map((file) => sharp(file).resize({ width }).png().toBuffer({ resolveWithObject: true })));
@@ -47,7 +51,7 @@ async function sheet(files: string[], out: string, width: number, columns: numbe
     .composite(tiles.map((tile, i) => ({ input: tile.data, left: gap + (i % columns) * (width + gap), top: gap + Math.floor(i / columns) * (height + gap) })))
     .png()
     .toFile(out);
-  console.log(`[screenshots] ${rel(out)}: ${files.length} first screens`);
+  console.log(`[screenshots] ${rel(out)}: ${files.length} ${what}`);
 }
 
 const port = 4399;
@@ -72,6 +76,14 @@ try {
       folds[size.tag]!.push(`${base}-fold.png`);
       await page.screenshot({ path: `${base}.png`, fullPage: true });
       console.log(`[screenshots] ${rel(base)}.png (and -fold)`);
+      // Each figure by itself, as a phone shows it: the narrowest it will ever be drawn.
+      if (size.mobile) {
+        for (const [i, figure] of (await page.$$('figure.fig')).entries()) {
+          const file = join(OUT, `${pageName(path)}-figure-${i + 1}.png`);
+          await figure.screenshot({ path: file });
+          figures.push(file);
+        }
+      }
       // The timer, running and done: the page's clock is moved on, which is all a timer that counts from its end needs.
       if (await page.$('[data-timer] [data-go]')) {
         const pass = async (minutes: number) => {
@@ -99,6 +111,7 @@ try {
   }
   await sheet(folds.mobile!, join(OUT, 'sheet-375.png'), 375, 7);
   await sheet(folds.desktop!, join(OUT, 'sheet-1440.png'), 720, 4);
+  await sheet(figures, join(OUT, 'sheet-figures.png'), 560, 3, 'figures');
 } finally {
   await browser.close();
   await server.stop(true);

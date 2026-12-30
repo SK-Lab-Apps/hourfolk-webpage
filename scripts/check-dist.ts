@@ -27,7 +27,7 @@ import { existsSync } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { APP_STORE_ID, COMING_SOON, DOMAIN, GOOGLE_PLAY_URL, IS_FREE } from '../src/config';
-import { MEDICAL_ALLOWED_ROUTES, describeHit, findBanned } from './lib/banned';
+import { MEDICAL_ALLOWED_ROUTES, TRADEMARK_GUIDE, describeHit, findBanned } from './lib/banned';
 import { DIST, finish, rel, walk } from './lib/repo';
 
 const problems: string[] = [];
@@ -215,7 +215,7 @@ for (const file of htmlFiles) {
   }
 
   // ── what the page says ──────────────────────────────────────────────────────
-  for (const hit of findBanned(saidBy(html), MEDICAL_ALLOWED_ROUTES.has(route) ? ['medical'] : [], { play: !!GOOGLE_PLAY_URL })) fail(where, describeHit(hit));
+  for (const hit of findBanned(saidBy(html), MEDICAL_ALLOWED_ROUTES.has(route) ? ['medical'] : [], { play: !!GOOGLE_PLAY_URL, trademark: route === `/learn/${TRADEMARK_GUIDE}` ? 'once' : true })) fail(where, describeHit(hit));
 
   // ── the JavaScript it ships ─────────────────────────────────────────────────
   let bytes = 0;

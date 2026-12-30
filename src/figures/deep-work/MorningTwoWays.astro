@@ -1,0 +1,60 @@
+---
+/**
+ * One morning of three hours, two ways: the same work and the same messages,
+ * taken as they come, or with one long block for the hard thing first. An
+ * illustration of the idea, not a measurement: the figure says so on its face.
+ * (The fragments in the first row are in keeping with what González and Mark,
+ * 2004, observed: a few minutes on one thing before the next.)
+ */
+const X0 = 12;
+const PER_MINUTE = 336 / 180;
+const x = (minute: number) => X0 + minute * PER_MINUTE;
+type Span = { from: number; to: number; kind: 'deep' | 'other' };
+/** Short stretches of the hard task with something else between each. */
+const scattered: Span[] = [];
+const pattern = [9, 4, 6, 3, 11, 5, 4, 3, 8, 6, 5, 4, 10, 3, 7, 5, 6, 4, 9, 5, 5, 3, 8, 4, 7, 5, 6, 4, 8, 3];
+let t = 0;
+pattern.forEach((length, i) => {
+  if (t >= 180) return;
+  scattered.push({ from: t, to: Math.min(180, t + length), kind: i % 2 === 0 ? 'deep' : 'other' });
+  t += length;
+});
+if (t < 180) scattered.push({ from: t, to: 180, kind: 'other' });
+const rows = [
+  { label: 'Taking it as it comes', y: 50, spans: scattered, says: 'The hard task in many short stretches, with messages and small jobs between them' },
+  {
+    label: 'One long block first',
+    y: 102,
+    spans: [
+      { from: 0, to: 90, kind: 'deep' },
+      { from: 90, to: 110, kind: 'other' },
+      { from: 110, to: 150, kind: 'deep' },
+      { from: 150, to: 180, kind: 'other' },
+    ] as Span[],
+    says: 'Ninety minutes on the hard task, then the messages and small jobs in a batch, then a second, shorter block',
+  },
+];
+---
+<svg class="fig-svg" viewBox="0 0 360 178" shape-rendering="crispEdges">
+  <text x="348" y="14" text-anchor="end">an example, not a measurement</text>
+  {rows.map((row) => (
+    <g>
+      <title>{row.says}</title>
+      <text class="fig-strong" x={X0} y={row.y - 8}>{row.label}</text>
+      {row.spans.map((span) => (
+        <rect class={span.kind === 'deep' ? 'fig-warm' : 'fig-cool'} x={x(span.from)} y={row.y} width={Math.max(1, (span.to - span.from) * PER_MINUTE - 1.5)} height="14" />
+      ))}
+    </g>
+  ))}
+  <line class="fig-rule" x1={X0} y1="130.5" x2="348" y2="130.5" />
+  {[0, 60, 120, 180].map((minute, i) => (
+    <g>
+      <line class="fig-rule" x1={x(minute) - (minute === 180 ? 0.5 : -0.5)} y1="130.5" x2={x(minute) - (minute === 180 ? 0.5 : -0.5)} y2="135" />
+      <text x={x(minute)} y="149" text-anchor={minute === 0 ? 'start' : minute === 180 ? 'end' : 'middle'}>{i === 0 ? 'start' : `${i} h`}</text>
+    </g>
+  ))}
+  <rect class="fig-warm" x="12" y="160" width="10" height="10" />
+  <text x="27" y="169.5">The hard task</text>
+  <rect class="fig-cool" x="122" y="160" width="10" height="10" />
+  <text x="137" y="169.5">Messages and small jobs</text>
+</svg>

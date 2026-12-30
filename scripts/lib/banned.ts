@@ -67,12 +67,17 @@ export const PLAY_WORDS: readonly string[] = ['android', 'google play'];
 /**
  * The name of the 25-minute technique is a registered trademark. It is never
  * used to describe Hourfolk, as a label on the timer, or as our brand in a
- * title. Until the owner says which one guide may explain the technique by
- * name (with its originator credited), the word appears nowhere in our own
- * words. The one exception is the exact title of a paper we cite, which has to
- * be given as it was published.
+ * title. The owner's rule: "A guide may explain the technique by name, once,
+ * with its originator credited." That is read here as narrowly as it can be:
+ * one guide (TRADEMARK_GUIDE), one use of the word, in the body of the guide
+ * and never in its title, description or answer, in a passage that names the
+ * originator and says the name is a registered trademark. Everywhere else the
+ * word appears only in the exact title of a source we cite, which has to be
+ * given as it was published.
  */
 export const TRADEMARK = 'pomodoro';
+export const TRADEMARK_GUIDE = 'the-25-minute-method';
+export const TRADEMARK_ORIGINATOR = 'Francesco Cirillo';
 
 /** Where the medical list does not apply: the two pages that say what the app is not, and the Terms behind them. */
 export const MEDICAL_ALLOWED_ROUTES: ReadonlySet<string> = new Set(['/terms', '/support']);
@@ -90,7 +95,7 @@ export type Hit = { kind: BannedKind | 'trademark'; phrase: string; near: string
  * Every banned phrase in a stretch of text. `skip` leaves whole lists out (the medical one, on the pages
  * that may use it); `play: true` says there is a Play listing, so Android may be named.
  */
-export function findBanned(text: string, skip: readonly BannedKind[] = [], opts: { trademark?: boolean; play?: boolean } = {}): Hit[] {
+export function findBanned(text: string, skip: readonly BannedKind[] = [], opts: { trademark?: boolean | 'once'; play?: boolean } = {}): Hit[] {
   const hits: Hit[] = [];
   const near = (index: number, length: number) => text.slice(Math.max(0, index - 40), index + length + 40).replace(/\s+/g, ' ').trim();
   for (const { kind, phrase, re } of [...PATTERNS, ...(opts.play ? [] : PLAY_PATTERNS)]) {
@@ -100,19 +105,24 @@ export function findBanned(text: string, skip: readonly BannedKind[] = [], opts:
   }
   if (opts.trademark !== false) {
     TRADEMARK_RE.lastIndex = 0;
-    for (let m = TRADEMARK_RE.exec(text); m; m = TRADEMARK_RE.exec(text)) hits.push({ kind: 'trademark', phrase: TRADEMARK, near: near(m.index, m[0].length) });
+    // 'once': the one guide that may name the technique. Its first use is the allowed one; any other is not.
+    let allowed = opts.trademark === 'once' ? 1 : 0;
+    for (let m = TRADEMARK_RE.exec(text); m; m = TRADEMARK_RE.exec(text)) {
+      if (allowed > 0) allowed -= 1;
+      else hits.push({ kind: 'trademark', phrase: TRADEMARK, near: near(m.index, m[0].length) });
+    }
   }
   return hits;
 }
 
 export const describeHit = (hit: Hit): string =>
-  hit.kind === 'spelling' ? `"${hit.phrase}" is the British spelling; the site is in US English. Near: …${hit.near}…` : hit.kind === 'trademark' ? `the trademarked name "${hit.phrase}" (allowed only in the title of a cited paper) near: …${hit.near}…` : `banned ${hit.kind} phrase "${hit.phrase}" near: …${hit.near}…`;
+  hit.kind === 'spelling' ? `"${hit.phrase}" is the British spelling; the site is in US English. Near: …${hit.near}…` : hit.kind === 'trademark' ? `the trademarked name "${hit.phrase}" (allowed once, in the body of the guide ${TRADEMARK_GUIDE}, and in the titles of cited sources) near: …${hit.near}…` : `banned ${hit.kind} phrase "${hit.phrase}" near: …${hit.near}…`;
 
 /** The whole list, for showing to a person. */
 export function listBanned(): string {
   const lines = (Object.keys(BANNED) as BannedKind[]).map((kind) => `${kind} (${BANNED[kind].length}):\n  ${BANNED[kind].join(', ')}`);
   lines.push(`until there is a Play listing:\n  ${PLAY_WORDS.join(', ')}`);
-  lines.push(`trademark:\n  ${TRADEMARK} (anywhere but the title of a cited paper)`);
+  lines.push(`trademark:\n  ${TRADEMARK} (allowed once, in the body of the guide ${TRADEMARK_GUIDE}, with ${TRADEMARK_ORIGINATOR} credited; and in the titles of cited sources)`);
   lines.push(`the medical list is not applied to: ${[...MEDICAL_ALLOWED_ROUTES].join(', ')}`);
   return lines.join('\n\n');
 }

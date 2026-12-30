@@ -1,0 +1,29 @@
+---
+/**
+ * What a 2023 review found when it pooled the studies of a phone's mere
+ * presence: six pooled analyses, of which one (working memory) showed an
+ * effect and five showed none. One square for each analysis. (Parry, 2023;
+ * CONTENT_REVIEW.md.)
+ */
+const SIZE = 44;
+const GAP = 12;
+const X0 = 12;
+const squares = [true, false, false, false, false, false];
+---
+<svg class="fig-svg" viewBox="0 0 360 142" shape-rendering="crispEdges">
+  <text x="12" y="14">Six pooled analyses of 56 studies and 7,093 people</text>
+  {squares.map((found, i) => (
+    <g>
+      <title>{found ? 'One analysis, of working memory, found a small effect of a phone being present' : 'This analysis found no effect of a phone being present'}</title>
+      {found ? (
+        <rect class="fig-warm" x={X0 + i * (SIZE + GAP)} y="30" width={SIZE} height={SIZE} />
+      ) : (
+        <rect x={X0 + i * (SIZE + GAP) + 0.5} y="30.5" width={SIZE - 1} height={SIZE - 1} fill="none" stroke="var(--color-ink-faint)" stroke-width="1" />
+      )}
+    </g>
+  ))}
+  <rect class="fig-warm" x="12" y="96" width="10" height="10" />
+  <text x="27" y="105.5">Found an effect: working memory, and a small one</text>
+  <rect x="12.5" y="118.5" width="9" height="9" fill="none" stroke="var(--color-ink-faint)" stroke-width="1" />
+  <text x="27" y="127.5">Found no effect</text>
+</svg>
