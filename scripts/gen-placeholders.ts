@@ -27,16 +27,16 @@ let made = 0;
 for (const screen of SCREENS) {
   if (!screen.placeholder) continue;
   const caption = store.screens.find((each) => each.n === screen.n)?.caption ?? '';
-  const captionLines = fit('bold', caption, [84, 72, 60], W - 240, 3);
+  const captionLines = fit(caption, [84, 72, 60], W - 240, 3);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
     <rect width="${W}" height="${H}" fill="#141a2e"/>
     <rect y="${H * 0.62}" width="${W}" height="${H * 0.38}" fill="#0e1323"/>
     ${stars(W, H * 0.6, 12, 40)}
     ${lantern(W / 2, H * 0.36, 24, 0.9)}
-    ${textPaths('medium', [`Screenshot ${screen.n} of ${SCREENS.length}  ·  placeholder`], W / 2, 250, 50, '#f3c56b', { tracking: 2, align: 'center' })}
-    ${textPaths('bold', [screen.name], W / 2, H * 0.66, 110, '#f2ead6', { align: 'center' })}
-    ${textPaths('bold', captionLines.lines, W / 2, H * 0.66 + 190, captionLines.size, '#b9c0d4', { align: 'center' })}
-    ${textPaths('medium', ['The real screen of the app goes here'], W / 2, H - 330, 46, '#7f89a6', { tracking: 2, align: 'center' })}
+    ${textPaths([`Screenshot ${screen.n} of ${SCREENS.length}  ·  placeholder`], W / 2, 250, 50, '#f3c56b', { tracking: 2, align: 'center' })}
+    ${textPaths([screen.name], W / 2, H * 0.66, 110, '#f2ead6', { align: 'center' })}
+    ${textPaths(captionLines.lines, W / 2, H * 0.66 + 190, captionLines.size, '#b9c0d4', { align: 'center' })}
+    ${textPaths(['The real screen of the app goes here'], W / 2, H - 330, 46, '#7f89a6', { tracking: 2, align: 'center' })}
     <rect x="30" y="30" width="${W - 60}" height="${H - 60}" fill="none" stroke="#39446b" stroke-width="12" stroke-dasharray="48 36"/>
   </svg>`;
   await sharp(Buffer.from(svg)).png({ compressionLevel: 9, palette: true }).toFile(join(out, screen.file));

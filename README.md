@@ -96,9 +96,11 @@ timer/25`): the shell rewrites an argument that starts with a slash into a Windo
 - **Checks** run in `bun run check` (the source), `bun run build` (the built site) and
   `bun run check-chrome` (in a real browser, under the headers production sends). The Chrome checks run on
   this machine, not on Vercel.
-- **Fonts.** Headings are Pixelify Sans, in the app's own two files. Numerals are never set in it (its 5
-  reads as an S): they fall through to the system face. Each weight has a fallback with matched metrics
-  (`scripts/font-metrics.ts` prints the figures), so nothing moves when the font arrives.
+- **Fonts.** Headings are Pixelify Sans Medium, in the app's own file; the app's Bold is not used (its
+  capital C reads as an O), and buttons, the menu and other small interface words are in the plain face,
+  as the app's buttons are. Numerals are never set in the pixel face (its 5 reads as an S): they fall
+  through to the system one. A fallback with matched metrics (`scripts/font-metrics.ts` prints the
+  figures) means nothing moves when the font arrives.
 
 ### Adding a guide
 

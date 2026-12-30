@@ -84,13 +84,21 @@ read it first.
   `#1f2742`, ink `#f2ead6`, soft ink `#b9c0d4`, amber `#f3c56b`, deep amber `#e09a3d`. A dark site. The
   tokens are in `src/styles/global.css`. Faint ink passes AA on the two night colours only: never set
   small text in it on a panel.
-- **Headings in Pixelify Sans**, self-hosted, in the app's own two files (they have the font's joined
-  letters switched off). Body text in the system face.
+- **Headings in Pixelify Sans Medium**, self-hosted, in the app's own file (it has the font's joined
+  letters switched off). Body text in the system face. One weight for every heading: the app's other
+  file, the Bold, is not used, because in it the opening of the capital C is a hairline and "Coming soon"
+  reads as "Ooming soon" at any size. `check-art` refuses a font whose C does not read as one.
+- **The pixel face is for headings (20 pixels and up) and the small headings over them (`.label`), and
+  for nothing a visitor presses or finds their way by.** Buttons, the menu, breadcrumbs, table headings,
+  captions and the e-mail address are in the plain face. The app does the same, having tried the pixel
+  face on its buttons and put it back (its `src/ui/Button.tsx` says why).
 - **Numerals are never set in Pixelify Sans**: its 5 reads as an S ("25:00" as "2S:00"). The digits are
   left out of the font's range in CSS, so they fall through to the system face everywhere, as the app's
   numbers do. Pictures made at build draw their own digits (`scripts/lib/type.ts`).
-- **Its capital B reads as a G and its capital Z as a 2.** So small labels are not forced into capitals,
-  and a heading does not begin with a capital B or Z where another word does as well.
+- **Its capital B reads as a G and its capital Z as a 2, and below about 24 pixels its capital C reads
+  as an O and its G as a 6.** So small labels are not forced into capitals, no heading begins with a
+  capital B or Z where another word does as well, and a small heading or label does not begin with a
+  capital C or G either ("Pick a length", not "Choose a length").
 - Pixel art drawn here is kept as rows of letters (`src/lib/pixels.ts`, `src/content/art.ts`), drawn as
   inline SVG at whole-number scales, and never smoothed.
 - **Figures** are inline SVG drawn for the site (`src/figures/`), 360 units wide, blocky, with the two

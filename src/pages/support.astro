@@ -62,7 +62,8 @@ const jsonld = [graph([organization(), breadcrumbList(crumbs), faqPage(supportFa
   .lead { font-size: 1.1875rem; line-height: 1.6; color: var(--color-ink-soft); max-width: 36rem; }
   .reach { margin-inline: var(--px); padding: 1.25rem 1.375rem 1.375rem; display: grid; gap: 0.5rem; }
   .reach h2, .reach p { margin: 0; }
-  .mail { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.25rem, 1rem + 1.6vw, 1.75rem); font-variant-ligatures: none; overflow-wrap: anywhere; }
+  /* An address is typed out by whoever reads it: the plain face, where no letter can be taken for another. */
+  .mail { font-weight: 700; font-size: clamp(1.25rem, 1rem + 1.6vw, 1.75rem); overflow-wrap: anywhere; }
   .mail a { text-decoration: none; }
   .mail a:hover { text-decoration: underline; }
   .note { color: var(--color-ink-soft); font-size: 1rem; }

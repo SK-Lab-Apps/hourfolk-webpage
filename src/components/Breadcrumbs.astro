@@ -14,7 +14,8 @@ const { items, class: cls = '' } = Astro.props;
   </ol>
 </nav>
 <style>
-  .crumbs { font-family: var(--font-display); font-weight: 500; font-size: 0.9375rem; letter-spacing: 0.04em; font-variant-ligatures: none; }
+  .crumbs { font-weight: 500; font-size: 0.9375rem; }
+  [aria-current='page'] { font-weight: 600; }
   ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; }
   li { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
   a { color: var(--color-ink-soft); text-decoration: none; padding-block: 0.25rem; }

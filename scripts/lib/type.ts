@@ -1,8 +1,10 @@
 /**
  * type.ts — words as SVG paths, for the pictures made at build (the Open Graph
  * cards, the screenshot placeholders). The letters are taken from the font
- * files in src/assets/fonts with opentype.js, so the result is the same on
- * every machine and no system font is involved.
+ * file in src/assets/fonts with opentype.js, so the result is the same on
+ * every machine and no system font is involved. It is the one file the pages
+ * use, Pixelify Sans Medium: in the Bold the capital C is all but closed and
+ * reads as an O (src/styles/global.css says more).
  *
  * Numerals are not taken from the font. Pixelify Sans draws its 5 almost
  * exactly like its S, so "25:00" reads as "2S:00". On the pages the digits
@@ -22,11 +24,7 @@ const load = async (file: string) => {
   return opentype.parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer);
 };
 
-export const fonts = {
-  bold: await load('PixelifySans-Bold.ttf'),
-  medium: await load('PixelifySans-Medium.ttf'),
-};
-export type FontKey = keyof typeof fonts;
+const font = await load('PixelifySans-Medium.ttf');
 
 /** The ten digits, six squares by seven. */
 const DIGITS: Readonly<Record<string, readonly string[]>> = {
@@ -47,8 +45,7 @@ const DIGIT_ADVANCE = 7;
 const isDigit = (letter: string) => letter in DIGITS;
 
 /** The size of one square of a digit: a seventh of the height of the font's capitals. */
-function square(key: FontKey, size: number): number {
-  const font = fonts[key];
+function square(size: number): number {
   const capHeight = (font.tables.os2 as { sCapHeight?: number }).sCapHeight || font.ascender * 0.76;
   return ((capHeight / font.unitsPerEm) * size) / DIGIT_ROWS;
 }
@@ -66,18 +63,18 @@ function runs(text: string): { text: string; digits: boolean }[] {
 }
 
 /** How wide a line is at a size, with `tracking` extra pixels between letters. */
-export function measure(key: FontKey, text: string, size: number, tracking = 0): number {
-  const width = runs(text).reduce((sum, run) => sum + (run.digits ? run.text.length * DIGIT_ADVANCE * square(key, size) : fonts[key].getAdvanceWidth(run.text, size)), 0);
+export function measure(text: string, size: number, tracking = 0): number {
+  const width = runs(text).reduce((sum, run) => sum + (run.digits ? run.text.length * DIGIT_ADVANCE * square(size) : font.getAdvanceWidth(run.text, size)), 0);
   return width + tracking * Math.max(0, [...text].length - 1);
 }
 
 /** Breaks words into lines no wider than `maxWidth`. */
-export function wrap(key: FontKey, text: string, size: number, maxWidth: number): string[] {
+export function wrap(text: string, size: number, maxWidth: number): string[] {
   const lines: string[] = [];
   let line = '';
   for (const word of text.split(/\s+/)) {
     const trial = line ? `${line} ${word}` : word;
-    if (!line || measure(key, trial, size) <= maxWidth) line = trial;
+    if (!line || measure(trial, size) <= maxWidth) line = trial;
     else {
       lines.push(line);
       line = word;
@@ -88,25 +85,24 @@ export function wrap(key: FontKey, text: string, size: number, maxWidth: number)
 }
 
 /** The largest of `sizes` at which the text fits in `maxLines` lines of `maxWidth`, with its lines. */
-export function fit(key: FontKey, text: string, sizes: readonly number[], maxWidth: number, maxLines: number): { size: number; lines: string[] } {
+export function fit(text: string, sizes: readonly number[], maxWidth: number, maxLines: number): { size: number; lines: string[] } {
   for (const size of sizes) {
-    const lines = wrap(key, text, size, maxWidth);
+    const lines = wrap(text, size, maxWidth);
     if (lines.length <= maxLines) return { size, lines };
   }
   const size = sizes[sizes.length - 1]!;
-  return { size, lines: wrap(key, text, size, maxWidth).slice(0, maxLines) };
+  return { size, lines: wrap(text, size, maxWidth).slice(0, maxLines) };
 }
 
 /** SVG paths for lines of text whose top left is at (x, y). `align` centres each line on x instead. */
-export function textPaths(key: FontKey, lines: readonly string[], x: number, y: number, size: number, fill: string, opts: { lineHeight?: number; tracking?: number; align?: 'left' | 'center' } = {}): string {
-  const font = fonts[key];
+export function textPaths(lines: readonly string[], x: number, y: number, size: number, fill: string, opts: { lineHeight?: number; tracking?: number; align?: 'left' | 'center' } = {}): string {
   const { lineHeight = 1.12, tracking = 0, align = 'left' } = opts;
   const ascent = (font.ascender / font.unitsPerEm) * size;
-  const unit = square(key, size);
+  const unit = square(size);
   let out = '';
   lines.forEach((line, i) => {
     const baseline = y + ascent + i * size * lineHeight;
-    let cx = align === 'center' ? x - measure(key, line, size, tracking) / 2 : x;
+    let cx = align === 'center' ? x - measure(line, size, tracking) / 2 : x;
     for (const run of runs(line)) {
       // Letters go a run at a time, so the font's own spacing between them is kept, unless they are tracked apart.
       const pieces = run.digits || tracking !== 0 ? [...run.text] : [run.text];

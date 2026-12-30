@@ -292,16 +292,14 @@ await write('store.json', { name: listed('Name'), subtitle: listed('Subtitle'), 
 await mkdir(join(SRC, 'assets', 'brand'), { recursive: true });
 await copyFile(inApp('assets', 'app', 'icon.png'), join(SRC, 'assets', 'brand', 'icon.png'));
 
-// Pixelify Sans (SIL Open Font License 1.1), in the app's own two files: they have the font's joined
-// letters switched off, because its joined "fi" reads as a capital A. The TTFs are kept for drawing the
-// Open Graph images; the pages load the same two files as WOFF2, which packs a font smaller without
-// changing a glyph or a table in it. The licence travels with both.
+// Pixelify Sans (SIL Open Font License 1.1), in the app's own file: it has the font's joined letters
+// switched off, because its joined "fi" reads as a capital A. Of the app's two weights the site takes the
+// Medium only: in the Bold the capital C is all but closed and reads as an O (src/styles/global.css). The
+// TTF is kept for drawing the Open Graph images; the pages load the same file as WOFF2, which packs a font
+// smaller without changing a glyph or a table in it. The licence travels with both.
 await mkdir(join(SRC, 'assets', 'fonts'), { recursive: true });
 await mkdir(join(PUBLIC, 'fonts'), { recursive: true });
-const fonts = [
-  ['PixelifySans-Bold.ttf', 'pixelify-sans-bold.woff2'],
-  ['PixelifySans-Medium.ttf', 'pixelify-sans-medium.woff2'],
-] as const;
+const fonts = [['PixelifySans-Medium.ttf', 'pixelify-sans-medium.woff2']] as const;
 for (const [ttf, woff2] of fonts) {
   const bytes = await readFile(inApp('assets', 'fonts', ttf));
   await writeFile(join(SRC, 'assets', 'fonts', ttf), bytes);

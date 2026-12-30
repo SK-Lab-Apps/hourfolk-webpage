@@ -35,7 +35,7 @@ import opentype from 'opentype.js';
 import sharp from 'sharp';
 import wawoff2 from 'wawoff2';
 import { SCREEN_SIZE } from '../src/content/screens';
-import { ligaLookups } from './lib/fonts';
+import { LEAST_OPENING_OF_C, ligaLookups, openingOfC } from './lib/fonts';
 import { APP, DIST, PACKS, PUBLIC, REPO, SRC, appIsHere, finish, rel, walk } from './lib/repo';
 
 const IMAGE = /\.(png|jpe?g|webp|avif|gif|svg|ico|bmp|tiff?)$/i;
@@ -114,7 +114,7 @@ if (appIsHere() && existsSync(PACKS)) {
   compared = `none of ${ours.length + built.length} pictures is one of the ${packFiles.length} files in the art packs`;
 }
 
-// ── 4. the heading font is the app's own, with its joined letters off ───────────
+// ── 4. the heading font is the app's own, with its joined letters off and a C that reads as one ──
 const fontFiles = [...(await walk(join(SRC, 'assets', 'fonts'))), ...(await walk(join(PUBLIC, 'fonts')))].filter((file) => /\.(ttf|otf|woff2)$/i.test(file));
 if (fontFiles.length === 0) problems.push('no font files in src/assets/fonts or public/fonts: run `bun run sync`');
 for (const file of fontFiles) {
@@ -123,7 +123,9 @@ for (const file of fontFiles) {
   const font = opentype.parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer);
   const joins = ligaLookups(font);
   if (joins > 0) problems.push(`${rel(file)}: still joins letters (its "liga" feature points at ${joins} lookup(s)), so "fi" would be drawn as one shape that reads as a capital A. Use the app's own font files: run \`bun run sync\``);
+  const opening = openingOfC(font);
+  if (opening < LEAST_OPENING_OF_C) problems.push(`${rel(file)}: the opening of its capital C is ${(opening * 100).toFixed(1)}% of the letter's size, so "Coming soon" would read as "Ooming soon". The site uses the app's Medium file only, never the Bold: take this file out`);
   if (!existsSync(join(file, '..', 'OFL.txt'))) problems.push(`${rel(file)}: its licence (OFL.txt) is not beside it`);
 }
 
-finish('check-art', problems, `every picture is accounted for; ${compared}; ${fontFiles.length} font files have their joined letters off`);
+finish('check-art', problems, `every picture is accounted for; ${compared}; ${fontFiles.length} font files have their joined letters off and a capital C that reads as one`);

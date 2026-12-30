@@ -36,7 +36,13 @@
   --color-chart-warm: #d08a2e;
   --color-chart-cool: #5d86d9;
 
-  /* The pixel face for words; numerals fall through it to the system face (see the @font-face rules below). */
+  /*
+   * The pixel face is for headings and the small headings over them, as in the app, and for nothing a
+   * visitor has to press or find their way by: buttons, the menu, the trail of links and table headings
+   * are in the plain face. The app tried the pixel face on its buttons and put it back (its
+   * src/ui/Button.tsx says why): at that size its capital C reads as an O and its B as a G.
+   * Numerals fall through the pixel face to the system one (see the @font-face rules below).
+   */
   --font-display: 'Pixelify Sans', 'Pixelify Sans Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 
@@ -44,24 +50,30 @@
 }
 
 /*
- * Pixelify Sans, self-hosted: the app's own two files as WOFF2 (bun run sync). They have the font's
- * joined letters switched off inside them, because its joined "fi" reads as a capital A.
- * SIL Open Font License 1.1; the licence is beside them in /fonts.
+ * Pixelify Sans, self-hosted: the app's own Medium file as WOFF2 (bun run sync). It has the font's
+ * joined letters switched off inside it, because its joined "fi" reads as a capital A.
+ * SIL Open Font License 1.1; the licence is beside it in /fonts.
+ *
+ * One weight, for every size. The app also has the Bold, for its titles, and the site does not use it:
+ * in the Bold the opening of the capital C is 3% of the letter's size, a hairline at any size, so
+ * "Coming soon" reads as "Ooming soon" and "Children" as "Ohildren". In the Medium it is twice that
+ * (bun scripts/font-metrics.ts prints it). The one file is declared for every weight, so a heading that
+ * asks for 700 gets these letters as they are, not smeared into a made-up bold, while the numerals in
+ * it, which are not in this font's range, come out in the system's real bold.
  *
  * Numerals are never set in it. Pixelify Sans draws its 5 almost exactly like its S, so "25:00" reads
  * as "2S:00": no good on a site about timers. The app sets its numbers in the system face for the same
  * reason. Here the digits (U+0030 to U+0039) are left out of the font's range, which sends them on to
  * the next face in the list, the system one, wherever they turn up: no markup needed, and none to forget.
  */
-@font-face { font-family: 'Pixelify Sans'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/pixelify-sans-bold.woff2') format('woff2'); unicode-range: U+0000-002F, U+003A-10FFFF; }
-@font-face { font-family: 'Pixelify Sans'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/pixelify-sans-medium.woff2') format('woff2'); unicode-range: U+0000-002F, U+003A-10FFFF; }
+@font-face { font-family: 'Pixelify Sans'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/fonts/pixelify-sans-medium.woff2') format('woff2'); unicode-range: U+0000-002F, U+003A-10FFFF; }
 
 /*
  * A fallback that takes the same room, so nothing moves when the web font arrives. The figures are
- * measured on real English text by scripts/font-metrics.ts (Pixelify Sans against Arial): run it again
- * if the font files change.
+ * measured on real English text by scripts/font-metrics.ts (Pixelify Sans Medium against Arial Bold, for
+ * what asks for a heavy weight, and against Arial): run it again if the font file changes.
  */
-@font-face { font-family: 'Pixelify Sans Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Arial'); font-weight: 700; size-adjust: 104.42%; ascent-override: 88.11%; descent-override: 26.82%; line-gap-override: 0%; unicode-range: U+0000-002F, U+003A-10FFFF; }
+@font-face { font-family: 'Pixelify Sans Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Arial'); font-weight: 700; size-adjust: 102.38%; ascent-override: 89.86%; descent-override: 27.35%; line-gap-override: 0%; unicode-range: U+0000-002F, U+003A-10FFFF; }
 @font-face { font-family: 'Pixelify Sans Fallback'; src: local('Arial'), local('ArialMT'); font-weight: 500; size-adjust: 110.61%; ascent-override: 83.18%; descent-override: 25.31%; line-gap-override: 0%; unicode-range: U+0000-002F, U+003A-10FFFF; }
 
 @layer base {
@@ -180,7 +192,10 @@
   .plaque-well { background: var(--color-well); }
   .plaque-lit { --rim: var(--color-amber-lip); }
 
-  /* Buttons: a plaque with a line of light along its top and a lip under it; pressed, it goes down. */
+  /*
+   * Buttons: a plaque with a line of light along its top and a lip under it; pressed, it goes down.
+   * Their words are in the plain face, bold, as the app's are.
+   */
   .btn {
     --face: var(--color-slate);
     --light: var(--color-slate-light);
@@ -195,12 +210,10 @@
     border: 0;
     background: var(--face);
     color: var(--color-ink);
-    font-family: var(--font-display);
+    font-family: var(--font-sans);
     font-weight: 700;
-    font-size: 1.0625rem;
+    font-size: 1rem;
     line-height: 1.2;
-    letter-spacing: 0.02em;
-    font-variant-ligatures: none;
     text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
@@ -235,12 +248,10 @@
     padding: 0.5rem 1rem;
     background: var(--color-well);
     color: var(--color-ink-soft);
-    font-family: var(--font-display);
-    font-weight: 500;
+    font-family: var(--font-sans);
+    font-weight: 600;
     font-size: 1rem;
     line-height: 1.2;
-    letter-spacing: 0.02em;
-    font-variant-ligatures: none;
     box-shadow:
       calc(var(--px) * -1) 0 0 0 var(--color-line),
       var(--px) 0 0 0 var(--color-line),
@@ -278,7 +289,7 @@
     margin-inline: var(--px);
   }
   .table-wrap table { width: 100%; min-width: 26rem; font-size: 1rem; }
-  .table-wrap th { text-align: left; padding: 0.75rem 1rem; font-family: var(--font-display); font-weight: 500; font-size: 0.9375rem; letter-spacing: var(--tracking-label); font-variant-ligatures: none; color: var(--color-ink-soft); }
+  .table-wrap th { text-align: left; padding: 0.75rem 1rem; font-weight: 650; font-size: 0.9375rem; color: var(--color-ink-soft); }
   .table-wrap td { padding: 0.75rem 1rem; vertical-align: top; border-top: var(--px) solid var(--color-night); }
 
   /* Running text: guides, the legal pages, support. */

@@ -312,7 +312,7 @@ for (const guide of guideRoutes) if (!links.get('/learn')?.has(guide)) fail('/le
 for (const timer of timerRoutes) if (!links.get('/focus-timer')?.has(timer)) fail('/focus-timer', `the hub does not link ${timer}`);
 
 // ── what must always be there ───────────────────────────────────────────────────
-for (const path of ['/privacy.html', '/terms.html', '/support.html', '/404.html', '/og.png', '/favicon.ico', '/favicon.svg', '/apple-touch-icon.png', '/icon-192.png', '/icon-512.png', '/site.webmanifest', '/robots.txt', '/fonts/pixelify-sans-bold.woff2', '/fonts/pixelify-sans-medium.woff2', '/fonts/OFL.txt', '/sounds/chime.wav', '/badges/download-on-the-app-store.svg']) {
+for (const path of ['/privacy.html', '/terms.html', '/support.html', '/404.html', '/og.png', '/favicon.ico', '/favicon.svg', '/apple-touch-icon.png', '/icon-192.png', '/icon-512.png', '/site.webmanifest', '/robots.txt', '/fonts/pixelify-sans-medium.woff2', '/fonts/OFL.txt', '/sounds/chime.wav', '/badges/download-on-the-app-store.svg']) {
   if (!inDist.has(path)) fail('dist', `${path} is missing`);
 }
 for (const file of files) {

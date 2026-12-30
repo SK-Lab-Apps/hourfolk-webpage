@@ -46,13 +46,13 @@ const lengths = await Promise.all(session.quickLengths.map(async (minutes) => ({
   .lengths-list { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
   .lengths-list a { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); align-items: center; gap: 0.75rem; height: 100%; padding: 0.875rem 1rem; text-decoration: none; color: inherit; }
   .lengths-list a:hover { background: var(--color-panel-raised); }
-  .n { font-family: var(--font-display); font-weight: 700; font-size: 1.75rem; line-height: 1; font-variant-ligatures: none; color: var(--color-amber); white-space: nowrap; }
+  .n { font-weight: 700; font-size: 1.75rem; line-height: 1; font-variant-numeric: tabular-nums; color: var(--color-amber); white-space: nowrap; }
   .unit { font-size: 0.875rem; font-weight: 500; color: var(--color-ink-soft); }
   .line { color: var(--color-ink-soft); font-size: 0.9375rem; line-height: 1.45; }
   .lengths-chips { display: flex; flex-wrap: wrap; gap: 0.625rem; }
   .chip {
     display: inline-grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; padding: 0 0.625rem;
-    font-family: var(--font-display); font-weight: 500; font-size: 1.0625rem; font-variant-ligatures: none;
+    font-weight: 600; font-size: 1.0625rem; font-variant-numeric: tabular-nums;
     color: var(--color-ink); background: var(--color-panel); text-decoration: none;
     box-shadow: -2px 0 0 0 var(--color-edge), 2px 0 0 0 var(--color-edge), 0 -2px 0 0 var(--color-edge), 0 2px 0 0 var(--color-edge);
   }

@@ -40,8 +40,8 @@ const backdrop = (light = 1) => `
 
 /** The name of the site along the foot of every card. */
 const foot = (says: string) => `
-  ${textPaths('bold', [SITE_NAME], 72, H - 70, 40, AMBER)}
-  ${textPaths('medium', [says], 300, H - 64, 27, SOFT, { tracking: 1 })}`;
+  ${textPaths([SITE_NAME], 72, H - 70, 40, AMBER)}
+  ${textPaths([says], 300, H - 64, 27, SOFT, { tracking: 1 })}`;
 
 async function card(file: string, inner: string): Promise<void> {
   await mkdir(join(file, '..'), { recursive: true });
@@ -51,11 +51,11 @@ async function card(file: string, inner: string): Promise<void> {
 
 /** A card with a small heading over a title of up to three lines. */
 function titled(label: string, title: string, footSays: string): string {
-  const { size, lines } = fit('bold', title, [76, 68, 60, 52], 640, 3);
+  const { size, lines } = fit(title, [76, 68, 60, 52], 640, 3);
   const top = 150 + (3 - lines.length) * size * 0.5;
   return `${backdrop()}
-    ${textPaths('medium', [label], 72, top - 66, 32, AMBER, { tracking: 1 })}
-    ${textPaths('bold', lines, 72, top, size, INK, { lineHeight: 1.14 })}
+    ${textPaths([label], 72, top - 66, 32, AMBER, { tracking: 1 })}
+    ${textPaths(lines, 72, top, size, INK, { lineHeight: 1.14 })}
     ${foot(footSays)}`;
 }
 
@@ -71,12 +71,12 @@ let made = 0;
 
 // The site's own card.
 {
-  const { size, lines } = fit('bold', TAGLINE, [76, 68, 60], 640, 3);
+  const { size, lines } = fit(TAGLINE, [76, 68, 60], 640, 3);
   await card(
     join(PUBLIC, 'og.png'),
     `${backdrop()}
-     ${textPaths('medium', ['A focus timer for iPhone'], 72, 104, 32, AMBER, { tracking: 1 })}
-     ${textPaths('bold', lines, 72, 170, size, INK, { lineHeight: 1.14 })}
+     ${textPaths(['A focus timer for iPhone'], 72, 104, 32, AMBER, { tracking: 1 })}
+     ${textPaths(lines, 72, 170, size, INK, { lineHeight: 1.14 })}
      ${foot(PRICE_LINE)}`,
   );
   made++;
@@ -92,8 +92,8 @@ for (const file of existsSync(timersDir) ? await readdir(timersDir) : []) {
   await card(
     join(og, 'timer', `${minutes}.png`),
     `${backdrop()}
-     ${textPaths('medium', ['Focus timer'], 72, 146, 32, AMBER, { tracking: 1 })}
-     ${textPaths('bold', [clock(minutes * 60)], 66, 196, minutes >= 60 ? 170 : 220, INK)}
+     ${textPaths(['Focus timer'], 72, 146, 32, AMBER, { tracking: 1 })}
+     ${textPaths([clock(minutes * 60)], 66, 196, minutes >= 60 ? 170 : 220, INK)}
      ${foot(`${minutes} minutes · ${PRICE_LINE}`)}`,
   );
   made++;
