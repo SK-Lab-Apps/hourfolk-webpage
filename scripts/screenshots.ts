@@ -3,8 +3,9 @@
  * written to .screenshots/ (not committed). For each page: the whole page, and
  * the first screen alone, for judging what is above the fold. A page with the
  * timer on it is also taken with the lantern lit, twelve minutes in, and at
- * the end, when it says what the session would have earned. Needs a built
- * dist/ and a local Chrome.
+ * the end, when it says what the session would have earned. The first screens
+ * are also laid side by side on two sheets, one for each width, for looking
+ * over the whole site at a glance. Needs a built dist/ and a local Chrome.
  *
  *   bun run screenshots                    # the pages that set the pattern
  *   bun run screenshots home timer/25      # only these (no leading slash: see pageArg)
@@ -12,6 +13,7 @@
  */
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
+import sharp from 'sharp';
 import { builtPages, launch, pageArg, pageName, requireChrome } from './lib/chrome';
 import { REPO, rel } from './lib/repo';
 import { startServer } from './serve';
@@ -30,6 +32,23 @@ const sizes = [
   { width: 375, height: 812, tag: 'mobile', mobile: true, scale: 2 },
   { width: 1440, height: 1000, tag: 'desktop', mobile: false, scale: 1 },
 ];
+
+/** The first screens taken in this run, for the two sheets. */
+const folds: Record<string, string[]> = { mobile: [], desktop: [] };
+
+/** Lays pictures of one size side by side, a few to a row, each `width` pixels wide. */
+async function sheet(files: string[], out: string, width: number, columns: number) {
+  if (files.length === 0) return;
+  const gap = 24;
+  const tiles = await Promise.all(files.map((file) => sharp(file).resize({ width }).png().toBuffer({ resolveWithObject: true })));
+  const height = Math.max(...tiles.map((tile) => tile.info.height));
+  const rows = Math.ceil(tiles.length / columns);
+  await sharp({ create: { width: gap + columns * (width + gap), height: gap + rows * (height + gap), channels: 3, background: '#39446b' } })
+    .composite(tiles.map((tile, i) => ({ input: tile.data, left: gap + (i % columns) * (width + gap), top: gap + Math.floor(i / columns) * (height + gap) })))
+    .png()
+    .toFile(out);
+  console.log(`[screenshots] ${rel(out)}: ${files.length} first screens`);
+}
 
 const port = 4399;
 const server = startServer(port);
@@ -50,6 +69,7 @@ try {
       });
       const base = join(OUT, `${pageName(path)}-${size.tag}`);
       await page.screenshot({ path: `${base}-fold.png`, fullPage: false });
+      folds[size.tag]!.push(`${base}-fold.png`);
       await page.screenshot({ path: `${base}.png`, fullPage: true });
       console.log(`[screenshots] ${rel(base)}.png (and -fold)`);
       // The timer, running and done: the page's clock is moved on, which is all a timer that counts from its end needs.
@@ -67,14 +87,18 @@ try {
         await page.click('[data-timer] [data-go]');
         await pass(12);
         await page.screenshot({ path: `${base}-running.png`, fullPage: false });
+        folds[size.tag]!.push(`${base}-running.png`);
         await pass(120);
         await page.evaluate(() => document.querySelector('[data-done]')?.scrollIntoView({ block: 'center' }));
         await page.screenshot({ path: `${base}-done.png`, fullPage: false });
+        folds[size.tag]!.push(`${base}-done.png`);
         console.log(`[screenshots] ${rel(base)}-running.png and -done.png`);
       }
       await page.close();
     }
   }
+  await sheet(folds.mobile!, join(OUT, 'sheet-375.png'), 375, 7);
+  await sheet(folds.desktop!, join(OUT, 'sheet-1440.png'), 720, 4);
 } finally {
   await browser.close();
   await server.stop(true);
