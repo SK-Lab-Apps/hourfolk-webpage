@@ -1,0 +1,76 @@
+---
+/**
+ * PhoneFrame — a plain phone drawn round a whole screenshot of the app. This is
+ * the only way the village's art appears on the site: the art packs' licence
+ * allows them in the app and forbids passing the files on, so there are no
+ * sprites or cut-outs here, only the app's own screens, whole (CLAUDE.md).
+ *
+ * The screenshots are 1320 pixels wide, three device pixels to the phone's
+ * point. They are only ever shown at a width that is a whole fraction of that
+ * on the screen's own pixels, so the app's pixel art lands on whole pixels and
+ * is not smoothed: 440 CSS pixels (`large`), 220 (`small`), and on a phone with
+ * three device pixels to the CSS pixel, two thirds of full size. `sizes` tells
+ * the browser the exact width, so it takes the file that fits and scales
+ * nothing.
+ */
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { SHOT_WIDTHS, shotSizes } from '@/lib/screens';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  /** `large` is 440 pixels wide from 64rem up and `small` below it; `small` is 220 everywhere. */
+  size?: 'small' | 'large';
+  /** Above the fold: load it first. */
+  priority?: boolean;
+  class?: string;
+}
+const { src, alt, size = 'small', priority = false, class: cls = '' } = Astro.props;
+const sizes = shotSizes(size);
+---
+<figure class:list={['phone', `phone-${size}`, cls]}>
+  <div class="phone-screen">
+    <Picture
+      src={src}
+      alt={alt}
+      formats={['avif', 'webp']}
+      fallbackFormat="webp"
+      widths={SHOT_WIDTHS}
+      sizes={sizes}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchpriority={priority ? 'high' : undefined}
+      decoding={priority ? 'sync' : 'async'}
+    />
+  </div>
+</figure>
+
+<style>
+  .phone {
+    /* The screen's width. The frame is reserved from this, so nothing moves when the picture arrives. */
+    --screen: 220px;
+    --bezel: 8px;
+    position: relative;
+    flex: none;
+    width: calc(var(--screen) + var(--bezel) * 2);
+    margin: 0;
+    padding: var(--bezel);
+    background: var(--color-edge);
+    border-radius: 2.25rem;
+    box-shadow: 0 0 0 2px var(--color-line), 0 24px 48px rgb(0 0 0 / 0.45);
+  }
+  @media (min-resolution: 3dppx) { .phone { --screen: calc(880px / 3); } }
+  @media (min-width: 64rem) {
+    .phone { --screen: 220px; }
+    .phone-large { --screen: 440px; --bezel: 12px; border-radius: 3.75rem; }
+  }
+  .phone-screen {
+    width: var(--screen);
+    aspect-ratio: 1320 / 2868;
+    overflow: hidden;
+    border-radius: 1.75rem;
+    background: var(--color-night);
+  }
+  @media (min-width: 64rem) { .phone-large .phone-screen { border-radius: 3rem; } }
+  .phone-screen :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+</style>

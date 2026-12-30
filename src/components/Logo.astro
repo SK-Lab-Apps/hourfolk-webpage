@@ -1,0 +1,22 @@
+---
+/**
+ * The app's icon, as the mark of the site. It is the owner's own drawing (the
+ * app's assets/app/icon.png), served as an SVG of whole squares made from that
+ * picture by `bun run gen:icons`, so it is crisp at any whole-number size.
+ * Decoration: the word beside it is the name.
+ */
+interface Props { size?: 24 | 32 | 40 | 48 | 64; class?: string }
+const { size = 32, class: cls } = Astro.props;
+---
+<img class:list={['logo', cls]} src="/favicon.svg" alt="" width={size} height={size} decoding="async" />
+
+<style>
+  .logo {
+    flex: none;
+    box-shadow:
+      -2px 0 0 0 var(--color-edge),
+      2px 0 0 0 var(--color-edge),
+      0 -2px 0 0 var(--color-edge),
+      0 2px 0 0 var(--color-edge);
+  }
+</style>

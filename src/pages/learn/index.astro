@@ -1,0 +1,70 @@
+---
+/** /learn — the guides, by what they are about. The hub links every guide. */
+import Base from '@/layouts/Base.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import GuideCard from '@/components/GuideCard.astro';
+import AppCard from '@/components/AppCard.astro';
+import { TOPICS } from '@/content.config';
+import { ROUTES } from '@/config';
+import { allGuides } from '@/lib/content';
+import { breadcrumbList, graph, organization, type Seo } from '@/lib/seo';
+
+Astro.locals.campaign = 'guides';
+const guides = await allGuides();
+const shelves = (Object.keys(TOPICS) as (keyof typeof TOPICS)[])
+  .map((topic) => ({ topic, name: TOPICS[topic], guides: guides.filter((guide) => guide.data.topic === topic) }))
+  .filter((shelf) => shelf.guides.length > 0);
+
+const crumbs = [
+  { name: 'Home', path: ROUTES.home },
+  { name: 'Guides', path: ROUTES.learn },
+];
+const seo: Seo = {
+  title: 'Guides to Focusing: What the Research Says',
+  description: 'Plain guides to focusing: how long to study, breaks that rest you, the phone in the room. Each one sourced, and honest about what is not known.',
+  path: ROUTES.learn,
+};
+const jsonld = [graph([organization(), breadcrumbList(crumbs)])];
+---
+<Base seo={seo} jsonld={jsonld} current="learn">
+  <div class="deep stars top">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <header>
+        <p class="label label-amber">{guides.length} {guides.length === 1 ? 'guide' : 'guides'} so far</p>
+        <h1>Guides to focusing</h1>
+        <p class="dek">What people ask when they want to get something done and keep picking up the phone, answered plainly. Every claim about how minds work has its source at the foot of the page, and where the evidence is thin, the guide says so.</p>
+      </header>
+    </div>
+  </div>
+
+  <div class="wrap shelves">
+    {shelves.map((shelf) => (
+      <section aria-labelledby={`topic-${shelf.topic}`}>
+        <h2 id={`topic-${shelf.topic}`}>{shelf.name}</h2>
+        <div class="cards">
+          {shelf.guides.map((guide) => <GuideCard guide={guide} />)}
+        </div>
+      </section>
+    ))}
+    <section class="try" aria-labelledby="try">
+      <h2 id="try">Or skip the reading</h2>
+      <p>The <a href={ROUTES.timer}>focus timer</a> runs in your browser. Pick a length and begin.</p>
+    </section>
+    <div class="card"><AppCard ct="guides" /></div>
+  </div>
+</Base>
+
+<style>
+  .top { padding-block: 1.5rem 2.5rem; border-bottom: var(--px) solid var(--color-edge); }
+  header { display: grid; gap: 0.75rem; margin-top: 1.75rem; }
+  header p { margin: 0; }
+  h1 { margin: 0; font-size: clamp(2.25rem, 1.6rem + 3vw, 3.5rem); }
+  .dek { max-width: 40rem; color: var(--color-ink-soft); font-size: 1.125rem; line-height: 1.6; }
+  .shelves { display: grid; gap: 2.75rem; padding-block: 2.75rem 1rem; }
+  h2 { margin: 0 0 1rem; font-size: 1.75rem; }
+  .cards { display: grid; gap: 0.875rem; padding: var(--px); grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+  .try p { margin: 0; color: var(--color-ink-soft); }
+  .card { max-width: 46rem; }
+  .card :global(.appcard) { margin-block: 0; }
+</style>

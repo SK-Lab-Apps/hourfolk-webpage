@@ -1,0 +1,35 @@
+---
+/**
+ * Questions and answers with native <details>, so they open with JavaScript
+ * off. The page emits the matching FAQPage JSON-LD from the same list. An
+ * answer may use the small markup of src/lib/text.ts (links, emphasis).
+ */
+import { inlineMarkup } from '@/lib/text';
+interface Props { items: { question: string; answer: string }[]; class?: string }
+const { items, class: cls = '' } = Astro.props;
+---
+<div class:list={['faq', cls]}>
+  {items.map((it) => (
+    <details class="plaque">
+      <summary>{it.question}</summary>
+      <p set:html={inlineMarkup(it.answer)} />
+    </details>
+  ))}
+</div>
+<style>
+  .faq { display: grid; gap: 0.75rem; padding: var(--px); }
+  details { padding: 0 1.125rem; }
+  summary {
+    position: relative; cursor: pointer; list-style: none; padding: 1rem 2rem 1rem 0;
+    font-weight: 650; font-size: 1.0625rem; line-height: 1.4; color: var(--color-ink);
+  }
+  summary::-webkit-details-marker { display: none; }
+  /* A plus made of two bars; open, the upright one goes and it is a minus. */
+  summary::before, summary::after {
+    content: ''; position: absolute; right: 0.25rem; top: 50%; width: 0.75rem; height: 2px; margin-top: -1px; background: var(--color-amber);
+  }
+  summary::after { transform: rotate(90deg); }
+  details[open] summary::after { display: none; }
+  p { margin: 0 0 1.125rem; color: var(--color-ink-soft); line-height: 1.6; }
+  p :global(a) { color: var(--color-amber); }
+</style>

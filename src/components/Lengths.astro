@@ -1,0 +1,61 @@
+---
+/**
+ * Lengths — the app's quick choices of session length, each a link to a timer
+ * of that length: its own page where it has one, or the timer set to it. With
+ * `says` each has its line (src/content/lengths.ts); without, they are chips.
+ */
+import { LENGTH_SAYS } from '@/content/lengths';
+import { session } from '@/lib/app-data';
+import { timerHref } from '@/lib/content';
+interface Props {
+  says?: boolean;
+  /** The length of the page this is on: shown, but not as a link. */
+  current?: number;
+  class?: string;
+}
+const { says = false, current, class: cls = '' } = Astro.props;
+const lengths = await Promise.all(session.quickLengths.map(async (minutes) => ({ minutes, href: await timerHref(minutes), line: LENGTH_SAYS[minutes] })));
+---
+{says ? (
+  <ul class:list={['lengths-list', cls]}>
+    {lengths.map((length) => (
+      <li>
+        <a href={length.href} class="plaque">
+          <span class="n">{length.minutes}<span class="unit"> min</span></span>
+          <span class="line">{length.line}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+) : (
+  <ul class:list={['lengths-chips', cls]}>
+    {lengths.map((length) => (
+      <li>
+        {length.minutes === current ? (
+          <span class="chip is-current" aria-current="page">{length.minutes}<span class="sr-only"> minutes, this page</span></span>
+        ) : (
+          <a href={length.href} class="chip">{length.minutes}<span class="sr-only"> minute timer</span></a>
+        )}
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  ul { list-style: none; margin: 0; padding: var(--px); }
+  .lengths-list { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+  .lengths-list a { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); align-items: center; gap: 0.75rem; height: 100%; padding: 0.875rem 1rem; text-decoration: none; color: inherit; }
+  .lengths-list a:hover { background: var(--color-panel-raised); }
+  .n { font-family: var(--font-display); font-weight: 700; font-size: 1.75rem; line-height: 1; font-variant-ligatures: none; color: var(--color-amber); white-space: nowrap; }
+  .unit { font-size: 0.875rem; font-weight: 500; color: var(--color-ink-soft); }
+  .line { color: var(--color-ink-soft); font-size: 0.9375rem; line-height: 1.45; }
+  .lengths-chips { display: flex; flex-wrap: wrap; gap: 0.625rem; }
+  .chip {
+    display: inline-grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; padding: 0 0.625rem;
+    font-family: var(--font-display); font-weight: 500; font-size: 1.0625rem; font-variant-ligatures: none;
+    color: var(--color-ink); background: var(--color-panel); text-decoration: none;
+    box-shadow: -2px 0 0 0 var(--color-edge), 2px 0 0 0 var(--color-edge), 0 -2px 0 0 var(--color-edge), 0 2px 0 0 var(--color-edge);
+  }
+  a.chip:hover { background: var(--color-panel-raised); color: var(--color-amber-light); }
+  .chip.is-current { background: var(--color-amber); color: var(--color-on-amber); font-weight: 700; }
+</style>

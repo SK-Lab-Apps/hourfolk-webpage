@@ -1,0 +1,24 @@
+---
+/** Visible breadcrumbs. The matching BreadcrumbList JSON-LD is built by the page from the same list. */
+interface Props { items: { name: string; path: string }[]; class?: string }
+const { items, class: cls = '' } = Astro.props;
+---
+<nav aria-label="Breadcrumb" class:list={['crumbs', cls]}>
+  <ol>
+    {items.map((it, i) => (
+      <li>
+        {i < items.length - 1 ? <a href={it.path}>{it.name}</a> : <span aria-current="page">{it.name}</span>}
+        {i < items.length - 1 && <span aria-hidden="true" class="sep">›</span>}
+      </li>
+    ))}
+  </ol>
+</nav>
+<style>
+  .crumbs { font-family: var(--font-display); font-weight: 500; font-size: 0.9375rem; letter-spacing: 0.04em; font-variant-ligatures: none; }
+  ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; }
+  li { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+  a { color: var(--color-ink-soft); text-decoration: none; padding-block: 0.25rem; }
+  a:hover { color: var(--color-amber-light); text-decoration: underline; }
+  [aria-current='page'] { color: var(--color-ink); overflow-wrap: anywhere; }
+  .sep { color: var(--color-ink-faint); }
+</style>

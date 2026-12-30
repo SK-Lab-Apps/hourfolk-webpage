@@ -1,0 +1,28 @@
+---
+/**
+ * The numbered sources at the foot of a page: who published it, what it is
+ * called, and the link. The numbers are the ones <Cite> points at.
+ */
+interface Props { sources: readonly { publisher: string; title: string; url: string; year?: number }[]; id?: string }
+const { sources, id = 'sources' } = Astro.props;
+---
+<section class="srcs" aria-labelledby={id}>
+  <h2 id={id}>Sources</h2>
+  <ol>
+    {sources.map((source, i) => (
+      <li id={`source-${i + 1}`}>
+        <span class="who">{source.publisher}{source.year ? ` (${source.year})` : ''}.</span> <a href={source.url} rel="noopener">{source.title}</a>
+      </li>
+    ))}
+  </ol>
+</section>
+<style>
+  .srcs { margin-block: 3rem 1rem; padding-top: 1.75rem; border-top: var(--px) solid var(--color-line); }
+  h2 { margin: 0 0 1rem; font-size: 1.5rem; }
+  ol { margin: 0; padding-left: 1.75rem; display: grid; gap: 0.625rem; list-style: decimal; font-size: 0.9375rem; line-height: 1.5; }
+  li { scroll-margin-top: 1.5rem; padding-left: 0.25rem; }
+  li::marker { font-family: var(--font-display); font-weight: 500; color: var(--color-amber); }
+  li:target { background: var(--color-panel); outline: var(--px) solid var(--color-amber-deep); outline-offset: 4px; }
+  .who { color: var(--color-ink-soft); }
+  a { overflow-wrap: anywhere; }
+</style>

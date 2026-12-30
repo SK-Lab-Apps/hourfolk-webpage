@@ -1,0 +1,39 @@
+---
+/**
+ * PixelArt — a picture kept as rows of letters (src/lib/pixels.ts), drawn as
+ * inline SVG: one path for each ink, whole squares only. `scale` is CSS pixels
+ * for each square, always a whole number, so the art is never smoothed.
+ *
+ * With `label` it is an image with that name; without, it is decoration.
+ */
+import { pixelPaths, pixelSize, type Inks, type PixelRows } from '@/lib/pixels';
+interface Props {
+  rows: PixelRows;
+  inks: Inks;
+  scale?: number;
+  label?: string;
+  class?: string;
+}
+const { rows, inks, scale = 4, label, class: cls } = Astro.props;
+if (!Number.isInteger(scale) || scale < 1) throw new Error(`PixelArt: scale must be a whole number, got ${scale}`);
+const { w, h } = pixelSize(rows);
+const paths = pixelPaths(rows, inks);
+---
+<svg
+  class:list={['pixel-art', cls]}
+  viewBox={`0 0 ${w} ${h}`}
+  width={w * scale}
+  height={h * scale}
+  shape-rendering="crispEdges"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  focusable="false"
+>
+  {paths.map((path) => <path d={path.d} fill={path.fill} />)}
+</svg>
+
+<style>
+  /* Never squeezed to fit: a picture made of squares keeps its whole-number size. */
+  .pixel-art { max-width: none; flex: none; }
+</style>

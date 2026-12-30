@@ -1,0 +1,27 @@
+---
+/**
+ * Figure — a picture drawn for the site, with the words that go with it. The
+ * drawing is slotted in as inline SVG (a component in src/figures/); `alt`
+ * says what it shows for someone who cannot see it, and `caption` is printed
+ * under it. Both are required: scripts/check-content.ts counts the figures in
+ * a guide and reads their alt text.
+ */
+interface Props {
+  alt: string;
+  caption: string;
+}
+const { alt, caption } = Astro.props;
+---
+<figure class="fig">
+  <div class="fig-frame plaque" role="img" aria-label={alt}>
+    <slot />
+  </div>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  .fig { margin: 2.25rem var(--px); }
+  .fig-frame { background: var(--color-night-deep); padding: 1rem; }
+  .fig-frame :global(svg) { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: 0.75rem; font-size: 0.9375rem; line-height: 1.5; color: var(--color-ink-soft); }
+</style>

@@ -1,0 +1,61 @@
+---
+/**
+ * Three ways to spend two hours of study: the two timed plans a 2023 study
+ * compared, drawn to scale, and an example of the third, in which students
+ * chose their own moments to stop. The study reports only that the third
+ * group's sessions and breaks ran longer, so that row is marked as an example.
+ * (Biwer and others, 2023; CONTENT_REVIEW.md.)
+ */
+const X0 = 12;
+const PER_MINUTE = 2.8; // 336 units for 120 minutes
+const GAP = 2; // a gap of the surface between marks, in place of an outline
+const x = (minute: number) => X0 + minute * PER_MINUTE;
+type Span = { from: number; to: number; kind: 'study' | 'break' };
+
+/** `on` minutes of study and `off` of break, over and over, for two hours. */
+function cycle(on: number, off: number): Span[] {
+  const spans: Span[] = [];
+  for (let t = 0; t < 120; t += on + off) {
+    spans.push({ from: t, to: t + on, kind: 'study' }, { from: t + on, to: t + on + off, kind: 'break' });
+  }
+  return spans;
+}
+const rows = [
+  { label: '12 minutes on, 3 off', note: '27 students', y: 50, spans: cycle(12, 3), says: 'Twelve minutes of study and a three-minute break, eight times in two hours' },
+  { label: '24 minutes on, 6 off', note: '25 students', y: 98, spans: cycle(24, 6), says: 'Twenty-four minutes of study and a six-minute break, four times in two hours' },
+  {
+    label: 'Stopping when you choose',
+    note: '35 students · an example',
+    y: 146,
+    spans: [
+      { from: 0, to: 52, kind: 'study' },
+      { from: 52, to: 68, kind: 'break' },
+      { from: 68, to: 120, kind: 'study' },
+    ] as Span[],
+    says: 'An example of choosing for yourself: two long stretches of study with one long break between them',
+  },
+];
+---
+<svg class="fig-svg" viewBox="0 0 360 200" shape-rendering="crispEdges">
+  <rect class="fig-warm" x="12" y="6" width="10" height="10" />
+  <text x="27" y="15">Study</text>
+  <rect class="fig-cool" x="72" y="6" width="10" height="10" />
+  <text x="87" y="15">Break</text>
+  {rows.map((row) => (
+    <g>
+      <title>{row.says}</title>
+      <text class="fig-strong" x={X0} y={row.y - 7}>{row.label}</text>
+      <text x={348} y={row.y - 7} text-anchor="end">{row.note}</text>
+      {row.spans.map((span) => (
+        <rect class={span.kind === 'study' ? 'fig-warm' : 'fig-cool'} x={x(span.from)} y={row.y} width={Math.max(1, (span.to - span.from) * PER_MINUTE - GAP)} height="14" />
+      ))}
+    </g>
+  ))}
+  <line class="fig-rule" x1={X0} y1="174.5" x2={348} y2="174.5" />
+  {[0, 30, 60, 90, 120].map((minute) => (
+    <g>
+      <line class="fig-rule" x1={x(minute) - (minute === 120 ? 0.5 : -0.5)} y1="174.5" x2={x(minute) - (minute === 120 ? 0.5 : -0.5)} y2="179" />
+      <text x={x(minute)} y="192" text-anchor={minute === 0 ? 'start' : minute === 120 ? 'end' : 'middle'}>{minute === 120 ? '120 min' : minute}</text>
+    </g>
+  ))}
+</svg>

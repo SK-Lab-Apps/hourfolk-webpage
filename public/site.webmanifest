@@ -1,0 +1,23 @@
+{
+  "name": "Hourfolk: Cozy Focus Timer",
+  "short_name": "Hourfolk",
+  "description": "A focus timer with a village inside it. Every minute you stay focused becomes Glow for a small pixel village.",
+  "start_url": "/",
+  "scope": "/",
+  "id": "https://www.hourfolk.app/",
+  "display": "browser",
+  "background_color": "#141a2e",
+  "theme_color": "#0e1323",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

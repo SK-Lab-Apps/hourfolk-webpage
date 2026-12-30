@@ -1,0 +1,103 @@
+---
+/**
+ * /timer/<minutes> — the timer set to one length, with something true and
+ * specific to say about that length (src/content/timers/<minutes>.mdx).
+ *
+ * With JavaScript off the page still makes sense: it says what the length is
+ * good for and links to the app. What a session of this length would earn in
+ * the app is said only by the timer, once it has run out.
+ */
+import { render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import Timer from '@/components/Timer.astro';
+import Lengths from '@/components/Lengths.astro';
+import AppCard from '@/components/AppCard.astro';
+import GuideCard from '@/components/GuideCard.astro';
+import Sources from '@/components/Sources.astro';
+import { DOMAIN, ROUTES, SITE_NAME, timerPath, type Campaign } from '@/config';
+import { session } from '@/lib/app-data';
+import { allTimers, writtenGuides } from '@/lib/content';
+import { breadcrumbList, graph, organization, webApplication, type Seo } from '@/lib/seo';
+import { clock, formatDate, lengthInWords } from '@/lib/text';
+
+export async function getStaticPaths() {
+  return (await allTimers()).map((timer) => ({ params: { length: String(timer.data.minutes) }, props: { timer } }));
+}
+
+const { timer } = Astro.props;
+const d = timer.data;
+if (timer.id !== String(d.minutes)) throw new Error(`timers/${timer.id}.mdx says it is ${d.minutes} minutes: the file name must be the number of minutes`);
+const { Content } = await render(timer);
+const ct: Campaign = `timer-${d.minutes}`;
+Astro.locals.campaign = ct;
+
+const path = timerPath(d.minutes);
+const seo: Seo = {
+  title: d.seoTitle,
+  description: d.description,
+  path,
+  ogImage: `${DOMAIN}/og/timer/${d.minutes}.png`,
+  ogImageAlt: `The ${SITE_NAME} lantern beside a timer reading ${clock(d.minutes * 60)}`,
+};
+const crumbs = [
+  { name: 'Home', path: ROUTES.home },
+  { name: 'Focus timer', path: ROUTES.timer },
+  { name: lengthInWords(d.minutes), path },
+];
+const jsonld = [graph([organization(), webApplication({ name: d.title, description: d.description, path }), breadcrumbList(crumbs)])];
+const guides = await writtenGuides(d.guides);
+---
+<Base seo={seo} jsonld={jsonld} current="timer">
+  <div class="deep stars stage">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <header>
+        <h1>{d.title}</h1>
+        <p class="dek">{d.dek}</p>
+      </header>
+      <Timer minutes={d.minutes} ct={ct} />
+    </div>
+  </div>
+
+  <div class="wrap wrap-article below">
+    <div class="article">
+      <Content />
+    </div>
+
+    <section aria-labelledby="other">
+      <h2 id="other">Another length</h2>
+      <Lengths current={d.minutes} />
+      <p class="any">Or <a href={ROUTES.timer}>set the timer to any length</a> from {lengthInWords(session.minMinutes)} to {lengthInWords(session.maxMinutes)}.</p>
+    </section>
+
+    <AppCard ct={ct} />
+
+    {guides.length > 0 && (
+      <section aria-labelledby="read">
+        <h2 id="read">Worth reading first</h2>
+        <div class="cards">
+          {guides.map((guide) => <GuideCard guide={guide} />)}
+        </div>
+      </section>
+    )}
+
+    {d.sources.length > 0 && <Sources sources={d.sources} />}
+    <p class="label updated">Updated <time datetime={d.dateModified}>{formatDate(d.dateModified)}</time></p>
+  </div>
+</Base>
+
+<style>
+  .stage { padding-block: 1.5rem 2rem; border-bottom: var(--px) solid var(--color-edge); }
+  header { display: grid; gap: 0.5rem; justify-items: center; text-align: center; margin-top: 1.5rem; }
+  h1 { margin: 0; font-size: clamp(2.25rem, 1.6rem + 3vw, 3.25rem); }
+  .dek { margin: 0; max-width: 34rem; color: var(--color-ink-soft); font-size: 1.125rem; line-height: 1.55; text-wrap: balance; }
+  .below { display: grid; gap: 3rem; padding-block: 2.5rem 1rem; }
+  .below :global(.appcard) { margin-block: 0; }
+  .below :global(.srcs) { margin-block: 0; }
+  .article :global(h2:first-child) { margin-top: 0; }
+  section > h2 { margin: 0 0 1rem; font-size: 1.75rem; }
+  .any { margin: 1.25rem 0 0; color: var(--color-ink-soft); }
+  .cards { display: grid; gap: 0.875rem; padding: var(--px); grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
+  .updated { margin: 0; }
+</style>

@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.astro/
+.vercel/
+
+# made at build by scripts/gen-og.ts; rebuilt by `bun run build`
+public/og/
+
+# local checks, screenshots and caches
+.lighthouse/
+.screenshots/
+.cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# env
+.env
+.env.*
+!.env.example

@@ -1,0 +1,176 @@
+---
+/**
+ * /privacy — what the app shares, with whom, and how to stop it.
+ *
+ * Written from the app's store/privacy.md, which is drawn from its code
+ * (src/services/analytics.ts, src/content/analytics.ts) and from what the
+ * analytics service was seen to store. The two must never disagree: when the
+ * app begins to send something new, or stops, that file and this page change
+ * together (CLAUDE.md). The app commit this was last checked against is in
+ * src/data/app/meta.json.
+ *
+ * The app's Settings and App Store Connect point at this address, so it
+ * answers 200 with no redirect, for ever. No banner, no pop-up: App Review
+ * reads this page.
+ */
+import Base from '@/layouts/Base.astro';
+import LegalShell from '@/components/LegalShell.astro';
+import { ANALYTICS_PROVIDER, CONTACT_EMAIL, LEGAL_UPDATED, PUBLISHER, ROUTES, SITE_NAME } from '@/config';
+import { breadcrumbList, graph, organization, type Seo } from '@/lib/seo';
+
+const seo: Seo = {
+  title: 'Privacy Policy',
+  description: `What the ${SITE_NAME} app shares and what it never does: anonymous usage figures, no name, no account, one switch to turn it off. This site collects nothing.`,
+  path: ROUTES.privacy,
+};
+const crumbs = [
+  { name: 'Home', path: ROUTES.home },
+  { name: 'Privacy Policy', path: ROUTES.privacy },
+];
+const jsonld = [graph([organization(), breadcrumbList(crumbs)])];
+const contents = [
+  { id: 'collects', label: 'What the app collects, and what it never does' },
+  { id: 'where', label: 'Where it goes' },
+  { id: 'anonymous', label: 'Nothing that says who you are' },
+  { id: 'off', label: 'How to switch it off' },
+  { id: 'kept', label: 'How long it is kept' },
+  { id: 'your-data', label: 'Asking about your data' },
+  { id: 'children', label: 'Children' },
+  { id: 'website', label: 'This website' },
+  { id: 'changes', label: 'Changes to this policy' },
+  { id: 'contact', label: 'Who to write to' },
+];
+const glance = [
+  ['Account', 'None'],
+  ['Your name', 'Never sent'],
+  ['Ads and tracking', 'None'],
+  ['Data sold', 'Never'],
+  ['Your village', 'On your phone'],
+  ['Usage figures', 'Anonymous; one switch turns them off'],
+];
+const P = ANALYTICS_PROVIDER;
+---
+<Base seo={seo} jsonld={jsonld}>
+  <LegalShell title="Privacy Policy" updated={LEGAL_UPDATED} crumbs={crumbs} contents={contents}>
+    <div slot="intro" class="intro">
+      <p>{SITE_NAME} is a focus timer with a village inside it. This page says, in plain words, what the app shares about how it is used, who receives it, how to stop it, and what this website does (which is nothing).</p>
+      <p>{SITE_NAME} is published by {PUBLISHER} ("we", "us"). You can write to us at <a class="address" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+      <section class="glance plaque" aria-labelledby="glance">
+        <h2 id="glance" class="label label-amber">At a glance</h2>
+        <dl>
+          {glance.map(([what, answer]) => (
+            <div>
+              <dt>{what}</dt>
+              <dd>{answer}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </div>
+
+    <section id="collects">
+      <h2><span class="num">1</span>What the app collects, and what it never does</h2>
+      <p>The app shares anonymous figures about how it is used, with one service, and only while the switch in Settings is on. The switch is on unless you turn it off (<a href="#off">section 4</a>). With it off, the app sends nothing at all.</p>
+
+      <h3>What is sent</h3>
+      <ul>
+        <li><strong>What was done in the app.</strong> That the app was opened and put away; which screen is showing and for how long; each step of the welcome; sessions started, seen through or ended early, with the minutes planned and finished, the Glow earned and the hour of the day; the "Stay a little longer?" card and what was chosen; what was bought with Glow (the item, its kind and its price in Glow); the lantern raised; a villager invited; things arranged; clothes changed; a villager's hard hour; stories shown and what was chosen; wishes, hearts and keepsakes; what the folk are building; the question about notifications; and which setting was changed to what (a choice or a number).</li>
+        <li><strong>The answers you tap in the welcome.</strong> The villagers ask what you will focus on, what pulls you away, how long you can focus in one go, how many minutes make a good day, when in the day you focus, which sound you like, what season it is outside, and how many days in a row you promise. Each answer is one of a few fixed choices or a number, and that choice is sent. Of "What shall we call you?" the app sends only whether a name was given, never the name.</li>
+        <li><strong>A few things true of your village now</strong>, kept on an anonymous profile: your streak, the number of villagers, the lantern's level, minutes and days focused, hearts, keepsakes, what has been built, the daily goal, Glow in hand, the village's mood, and four of the welcome's answers as they now stand.</li>
+        <li><strong>About the app and the phone:</strong> the app's version and build number, the system's name and version, whether the device is a phone or a tablet, and which kind of build is talking.</li>
+        <li><strong>Two random ids</strong> made by the analytics library: one for this install of the app, kept on the phone, and one for each visit.</li>
+      </ul>
+
+      <h3>What is never sent</h3>
+      <ul>
+        <li>The name of your village, a villager's name, what you asked the folk to call you, or anything else you typed.</li>
+        <li>The phone's model, maker or name; your language, region or time zone; the size of the screen.</li>
+        <li>Your location, an advertising identifier, your contacts, your photos, or health data.</li>
+        <li>An e-mail address or a sign-in: there is no account, so there is none to send.</li>
+      </ul>
+      <p>The analytics library would add several of these by itself. The app takes them off before anything leaves the phone.</p>
+
+      <h3>What stays on the phone</h3>
+      <p>The whole village, every setting, and every name, yours included. The daily note and the warning during a session are notifications the phone schedules for itself; nothing is pushed to it from a server. If you back up your iPhone, the backup is yours and Apple's to keep, and we have no access to it.</p>
+    </section>
+
+    <section id="where">
+      <h2><span class="num">2</span>Where it goes</h2>
+      <p>To one service: <strong>{P.name}</strong>, a product analytics company, on its servers in {P.country}. It processes these figures for us, under <a href={P.privacyUrl} rel="noopener">its own privacy terms</a>, so that we can see how the app is used and make it better: where people leave the welcome, which session lengths are finished, what is bought.</p>
+      <p>That is the only use. The figures are not used for advertising, they are not sold, and they are not shared with anyone else or combined with anyone else's data. The app has no ads and no advertising or tracking code of any kind.</p>
+    </section>
+
+    <section id="anonymous">
+      <h2><span class="num">3</span>Nothing that says who you are</h2>
+      <p>Nothing the app sends identifies a person. There is no name, no account, no e-mail address and no advertising identifier, and the install's id is made at random, not taken from the phone.</p>
+      <p>As with any request on the internet, your network address (IP address) reaches {P.name}'s servers when the figures arrive. Our {P.name} project is set to throw it away, and the app tells {P.name} not to look a location up from it. The figures that are stored carry no address and no place.</p>
+    </section>
+
+    <section id="off">
+      <h2><span class="num">4</span>How to switch it off</h2>
+      <p>In the app, open <strong>Menu</strong>, then <strong>Settings</strong>, then <strong>Privacy</strong>, and switch off <strong>Share anonymous usage</strong>. Nothing is sent from then on, and an app that is opened with the switch off never contacts {P.name} at all. You can switch it back on in the same place.</p>
+      <p><strong>Start over</strong>, also in Settings, erases the village and everything with it from the phone and replaces the install's random id with a new one. So does deleting the app and installing it again. To {P.name}, the phone is then a stranger: nothing ties what was sent before to what is sent after.</p>
+    </section>
+
+    <section id="kept">
+      <h2><span class="num">5</span>How long it is kept</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="How long each thing is kept: scrolls sideways on a small screen">
+        <table>
+          <thead><tr><th scope="col">What</th><th scope="col">Kept for</th></tr></thead>
+          <tbody>
+            <tr><td>The village, on your phone</td><td>Until you start over or delete the app</td></tr>
+            <tr><td>What was done in the app (the events)</td><td>One year, after which {P.name} deletes them</td></tr>
+            <tr><td>The anonymous profile (the few facts in section 1)</td><td>Until it is deleted</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="your-data">
+      <h2><span class="num">6</span>Asking about your data</h2>
+      <p>Because nothing ties a person to an id, there is no way for us to pick out one person's figures: not to send you a copy, and not to delete yours alone. That is not a way of refusing. It is what collecting nothing that identifies anyone means.</p>
+      <p>What you can do instead:</p>
+      <ul>
+        <li>switch the sharing off (<a href="#off">section 4</a>), which stops it at once;</li>
+        <li>use Start over, or delete the app, which makes your phone a stranger to {P.name};</li>
+        <li>write to us with any question. We answer within 30 days.</li>
+      </ul>
+      <p>If you live somewhere with a privacy law that gives you rights over personal data, such as the European Economic Area, the United Kingdom or California, those rights are yours to use, and you may also complain to your data protection authority. Where such a law asks for a legal basis, ours is a legitimate interest in understanding how the app is used; switching the sharing off is how you object, and it always works.</p>
+    </section>
+
+    <section id="children">
+      <h2><span class="num">7</span>Children</h2>
+      <p>{SITE_NAME} is made for a general audience. It is not directed at children under 13, and we do not knowingly collect personal information from them. The app asks nobody for their age or for contact details, and the name you may give the villagers stays on the phone.</p>
+    </section>
+
+    <section id="website">
+      <h2><span class="num">8</span>This website</h2>
+      <p>This website collects nothing. It sets no cookies and stores nothing in your browser, it has no analytics, no ads and no trackers, and it loads nothing from any other company: the font, the pictures and the sound are all served from this site. The timer runs entirely in your browser; the length you choose and the minutes you focus are never sent anywhere.</p>
+      <p>Like any website, it is delivered by a hosting company, which handles each request and may keep ordinary server logs, such as network addresses, for a short time for security.</p>
+    </section>
+
+    <section id="changes">
+      <h2><span class="num">9</span>Changes to this policy</h2>
+      <p>If what the app shares changes, this page changes with it, and so does the date at the top.</p>
+    </section>
+
+    <section id="contact">
+      <h2><span class="num">10</span>Who to write to</h2>
+      <div class="contact">
+        <p><strong>{PUBLISHER}</strong>, publisher of {SITE_NAME}</p>
+        <p><a class="address" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+      </div>
+    </section>
+  </LegalShell>
+</Base>
+
+<style>
+  .intro { display: grid; gap: 1rem; font-size: 1.125rem; line-height: 1.7; }
+  .intro p { margin: 0; }
+  .glance { margin: 0.75rem var(--px) 0; padding: 1.125rem 1.375rem 0.625rem; font-size: 1rem; }
+  .glance h2 { margin: 0 0 0.5rem; }
+  .glance dl { margin: 0; }
+  .glance dl > div { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: 1rem; padding-block: 0.625rem; border-top: var(--px) solid var(--color-night); }
+  .glance dt { color: var(--color-ink-soft); }
+  .glance dd { margin: 0; color: var(--color-ink); font-weight: 600; }
+</style>

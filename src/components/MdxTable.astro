@@ -1,0 +1,10 @@
+---
+/**
+ * MdxTable — a table written in a guide is drawn inside its own scrolling box,
+ * so a wide one scrolls by itself on a phone and never pushes the page
+ * sideways (scripts/check-overflow.ts).
+ */
+---
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table: scrolls sideways on a small screen">
+  <table {...Astro.props}><slot /></table>
+</div>

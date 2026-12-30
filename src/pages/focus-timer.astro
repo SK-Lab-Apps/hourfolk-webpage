@@ -1,0 +1,96 @@
+---
+/**
+ * /focus-timer — a focus timer that works in the browser, at any length the
+ * app allows. The pages at /timer/<minutes> are the same timer set to one
+ * length, each with something to say about that length.
+ */
+import Base from '@/layouts/Base.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import Timer from '@/components/Timer.astro';
+import Lengths from '@/components/Lengths.astro';
+import AppCard from '@/components/AppCard.astro';
+import GuideCard from '@/components/GuideCard.astro';
+import { DOMAIN, PRICE_LINE, ROUTES, SITE_NAME } from '@/config';
+import { session } from '@/lib/app-data';
+import { allGuides } from '@/lib/content';
+import { breadcrumbList, graph, organization, webApplication, type Seo } from '@/lib/seo';
+import { lengthInWords } from '@/lib/text';
+
+Astro.locals.campaign = 'timer';
+const opensOn = session.goal.defaultMinutes;
+const range = `${lengthInWords(session.minMinutes)} to ${lengthInWords(session.maxMinutes)}`;
+const description = `A calm focus timer for study and work that runs in your browser. Any length from ${session.minMinutes} minutes to ${session.maxMinutes / 60} hours, nothing to sign up for, and nothing kept about you.`;
+const seo: Seo = {
+  title: 'Focus Timer: A Calm Online Study Timer',
+  description,
+  path: ROUTES.timer,
+  ogImage: `${DOMAIN}/og/focus-timer.png`,
+  ogImageAlt: `The ${SITE_NAME} lantern beside the words: a focus timer that keeps the time and nothing else`,
+};
+const crumbs = [
+  { name: 'Home', path: ROUTES.home },
+  { name: 'Focus timer', path: ROUTES.timer },
+];
+const jsonld = [graph([organization(), webApplication({ name: `${SITE_NAME} focus timer`, description, path: ROUTES.timer }), breadcrumbList(crumbs)])];
+const guides = (await allGuides()).slice(0, 3);
+---
+<Base seo={seo} jsonld={jsonld} current="timer">
+  <div class="deep stars stage">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <header>
+        <h1>Focus timer</h1>
+        <p class="dek">Pick a length, light the lantern and put the phone down. It keeps the time and nothing else.</p>
+      </header>
+      <Timer minutes={opensOn} choose ct="timer" />
+    </div>
+  </div>
+
+  <div class="wrap wrap-narrow below">
+    <section aria-labelledby="how">
+      <h2 id="how">How it works</h2>
+      <ul class="points">
+        <li><strong>Any length the app allows.</strong> Tap one of the {session.quickLengths.length} lengths, or type any whole number of minutes from {range}.</li>
+        <li><strong>It stays right in a background tab.</strong> The timer counts from the moment it will end, not by ticking, and the time left is in the tab's title, so you can glance at it without coming back.</li>
+        <li><strong>The lantern is the progress bar.</strong> It burns brighter as the minutes pass, and is at its brightest from minute {session.lanternFullAtMinute}, as in the app.</li>
+        <li><strong>Sound only if you ask.</strong> It is silent until you press the sound button. Then a soft chime rings once now, so you know what to expect, and once at the end.</li>
+        <li><strong>Nothing is kept.</strong> No account, no cookie, nothing stored in your browser and nothing sent anywhere. {PRICE_LINE}</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="lengths">
+      <h2 id="lengths">Which length?</h2>
+      <p class="lede">There is no right answer, only the one that suits today's work. These are the lengths the app offers at a tap.</p>
+      <Lengths says />
+    </section>
+
+    <AppCard ct="timer" title="The same timer, with a village living on it" />
+
+    {guides.length > 0 && (
+      <section aria-labelledby="read">
+        <h2 id="read">Worth reading first</h2>
+        <div class="cards">
+          {guides.map((guide) => <GuideCard guide={guide} />)}
+        </div>
+        <p class="more"><a href={ROUTES.learn}>All the guides</a></p>
+      </section>
+    )}
+  </div>
+</Base>
+
+<style>
+  .stage { padding-block: 1.5rem 2rem; border-bottom: var(--px) solid var(--color-edge); }
+  header { display: grid; gap: 0.5rem; justify-items: center; text-align: center; margin-top: 1.5rem; }
+  h1 { margin: 0; font-size: clamp(2.25rem, 1.6rem + 3vw, 3.25rem); }
+  .dek { margin: 0; max-width: 34rem; color: var(--color-ink-soft); font-size: 1.125rem; line-height: 1.55; text-wrap: balance; }
+  .below { display: grid; gap: 3rem; padding-block: 3rem 1rem; }
+  .below :global(.appcard) { margin-block: 0; }
+  h2 { margin: 0 0 1rem; font-size: 1.75rem; }
+  .lede { margin: 0 0 1.25rem; color: var(--color-ink-soft); }
+  .points { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.875rem; }
+  .points li { padding-left: 1.5rem; position: relative; line-height: 1.6; color: var(--color-ink-soft); }
+  .points li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 8px; height: 8px; background: var(--color-amber); }
+  .points strong { color: var(--color-ink); font-weight: 650; }
+  .cards { display: grid; gap: 0.875rem; padding: var(--px); grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
+  .more { margin: 1.25rem 0 0; }
+</style>

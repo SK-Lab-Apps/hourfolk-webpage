@@ -1,0 +1,72 @@
+---
+/**
+ * /support — questions about using the app, with short answers, and how to
+ * reach the person who makes it. The app's Settings ("Help and contact") and
+ * App Store Connect point at this address, so it answers 200 with no redirect,
+ * for ever. Marked up as FAQPage.
+ */
+import Base from '@/layouts/Base.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import Faq from '@/components/Faq.astro';
+import StoreButton from '@/components/StoreButton.astro';
+import { CONTACT_EMAIL, ROUTES, SITE_NAME } from '@/config';
+import { supportFaq } from '@/content/faq';
+import { breadcrumbList, faqPage, graph, organization, type Seo } from '@/lib/seo';
+import { plainText } from '@/lib/text';
+
+Astro.locals.campaign = 'support';
+const seo: Seo = {
+  title: 'Support',
+  description: `Help with the ${SITE_NAME} app: why a session ended, moving things, widgets, the daily note, sounds, usage sharing, starting over, and how to reach us.`,
+  path: ROUTES.support,
+};
+const crumbs = [
+  { name: 'Home', path: ROUTES.home },
+  { name: 'Support', path: ROUTES.support },
+];
+const jsonld = [graph([organization(), breadcrumbList(crumbs), faqPage(supportFaq.map((item) => ({ question: item.question, answer: plainText(item.answer) })))])];
+---
+<Base seo={seo} jsonld={jsonld} current="support">
+  <div class="wrap wrap-narrow page">
+    <Breadcrumbs items={crumbs} />
+    <header>
+      <p class="label label-amber">Help and contact</p>
+      <h1>Support</h1>
+      <p class="lead">{SITE_NAME} is made by one person, and every message is read. Most questions have a short answer, and they are below. For anything else, write.</p>
+    </header>
+
+    <section class="reach plaque" aria-labelledby="reach">
+      <h2 id="reach" class="label">Write to</h2>
+      <p class="mail"><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+      <p class="note">If something went wrong, say what you were doing when it did and which iPhone you have. There are no accounts, so there is nothing else we need to know about you.</p>
+    </section>
+
+    <section aria-labelledby="answers">
+      <h2 id="answers">Questions and answers</h2>
+      <Faq items={supportFaq} />
+    </section>
+
+    <section class="small" aria-labelledby="also">
+      <h2 id="also" class="sr-only">Also</h2>
+      <p>{SITE_NAME} is a timer and a game. It is not medical advice and it does not treat anything; if something about your attention or your mood worries you, a doctor or another qualified professional is the right person to ask. The <a href={ROUTES.privacy}>Privacy Policy</a> and the <a href={ROUTES.terms}>Terms of Use</a> have the rest.</p>
+      <StoreButton ct="support" price />
+    </section>
+  </div>
+</Base>
+
+<style>
+  .page { padding-block: 1.5rem 3rem; display: grid; gap: 2.5rem; }
+  header { display: grid; gap: 0.75rem; margin-top: 0.25rem; }
+  header p { margin: 0; }
+  h1 { margin: 0; font-size: clamp(2.25rem, 1.6rem + 3vw, 3.25rem); }
+  .lead { font-size: 1.1875rem; line-height: 1.6; color: var(--color-ink-soft); max-width: 36rem; }
+  .reach { margin-inline: var(--px); padding: 1.25rem 1.375rem 1.375rem; display: grid; gap: 0.5rem; }
+  .reach h2, .reach p { margin: 0; }
+  .mail { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.25rem, 1rem + 1.6vw, 1.75rem); font-variant-ligatures: none; overflow-wrap: anywhere; }
+  .mail a { text-decoration: none; }
+  .mail a:hover { text-decoration: underline; }
+  .note { color: var(--color-ink-soft); font-size: 1rem; }
+  section > h2:not(.label):not(.sr-only) { margin: 0 0 1rem; font-size: 1.75rem; }
+  .small { display: grid; gap: 1.25rem; justify-items: start; }
+  .small p { margin: 0; color: var(--color-ink-soft); font-size: 0.9375rem; line-height: 1.6; }
+</style>

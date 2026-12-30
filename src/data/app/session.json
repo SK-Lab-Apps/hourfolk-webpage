@@ -1,0 +1,92 @@
+{
+  "quickLengths": [
+    10,
+    15,
+    25,
+    45,
+    60,
+    90,
+    120
+  ],
+  "minMinutes": 10,
+  "maxMinutes": 120,
+  "firstSparkMinutes": 2,
+  "countdownSeconds": 3,
+  "graceSeconds": 10,
+  "endEarlyHoldSeconds": 2,
+  "lanternFullAtMinute": 30,
+  "goal": {
+    "defaultMinutes": 25,
+    "leastMinutes": 10,
+    "mostMinutes": 240,
+    "forgivenEveryDays": 7,
+    "festivalEveryDays": 7,
+    "daysKept": 400
+  },
+  "sounds": [
+    {
+      "id": "rain",
+      "name": "Rain"
+    },
+    {
+      "id": "fireplace",
+      "name": "Fireplace"
+    },
+    {
+      "id": "night",
+      "name": "Night"
+    },
+    {
+      "id": "lofi",
+      "name": "Lo-fi"
+    }
+  ],
+  "focusOn": [
+    {
+      "id": "work",
+      "name": "Work"
+    },
+    {
+      "id": "study",
+      "name": "Study"
+    },
+    {
+      "id": "reading",
+      "name": "Reading"
+    },
+    {
+      "id": "phone",
+      "name": "Less phone"
+    },
+    {
+      "id": "own",
+      "name": "Something else"
+    }
+  ],
+  "pulledBy": [
+    {
+      "id": "phone",
+      "name": "My phone"
+    },
+    {
+      "id": "thoughts",
+      "name": "My own thoughts"
+    },
+    {
+      "id": "starting",
+      "name": "Getting started"
+    },
+    {
+      "id": "noise",
+      "name": "Noise and people"
+    },
+    {
+      "id": "tired",
+      "name": "Tiredness"
+    },
+    {
+      "id": "all",
+      "name": "A bit of everything"
+    }
+  ]
+}

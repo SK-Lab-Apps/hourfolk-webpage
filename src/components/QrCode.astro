@@ -1,0 +1,28 @@
+---
+/**
+ * A QR code to the store, made at build, for wide screens ("Scan to get it on
+ * your iPhone"). It renders nothing at all until the app has its number: there
+ * is nowhere for a code to lead yet.
+ */
+import { qrSvg } from '@/lib/qr';
+import { storeLink, type Campaign } from '@/config';
+interface Props { ct: Campaign; size?: number; class?: string }
+const { ct, size = 112, class: cls = '' } = Astro.props;
+const href = storeLink(ct);
+const svg = href ? await qrSvg(href, { size }) : null;
+---
+{svg && (
+  <div class:list={['qr', cls]}>
+    <div class="qr-code" set:html={svg} />
+    <p class="qr-says">Scan to get it on your iPhone</p>
+  </div>
+)}
+<style>
+  .qr { display: none; justify-items: center; gap: 0.5rem; }
+  @media (min-width: 64rem) { .qr { display: grid; } }
+  .qr-code {
+    line-height: 0; padding: 0.625rem; background: var(--color-ink);
+    box-shadow: -2px 0 0 0 var(--color-edge), 2px 0 0 0 var(--color-edge), 0 -2px 0 0 var(--color-edge), 0 2px 0 0 var(--color-edge);
+  }
+  .qr-says { margin: 0; max-width: 9rem; text-align: center; font-size: 0.8125rem; line-height: 1.35; color: var(--color-ink-soft); }
+</style>

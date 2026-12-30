@@ -1,0 +1,150 @@
+{
+  "foods": [
+    {
+      "id": "porridge",
+      "name": "Porridge",
+      "price": 15,
+      "belly": 70
+    },
+    {
+      "id": "stew",
+      "name": "Stew",
+      "price": 40,
+      "belly": 100
+    },
+    {
+      "id": "pie",
+      "name": "Feast pie",
+      "price": 120,
+      "belly": 100
+    }
+  ],
+  "items": [
+    {
+      "id": "item.bed.straw",
+      "category": "bed",
+      "name": "Straw bed",
+      "price": 250,
+      "restPerHour": 12,
+      "cheer": null,
+      "seats": null,
+      "quiet": false
+    },
+    {
+      "id": "item.bed.cozy",
+      "category": "bed",
+      "name": "Cozy bed",
+      "price": 900,
+      "restPerHour": 16,
+      "cheer": null,
+      "seats": null,
+      "quiet": false
+    },
+    {
+      "id": "item.bed.canopy",
+      "category": "bed",
+      "name": "Canopy bed",
+      "price": 2500,
+      "restPerHour": 16,
+      "cheer": null,
+      "seats": null,
+      "quiet": false
+    },
+    {
+      "id": "item.fun.swing",
+      "category": "fun",
+      "name": "Swing",
+      "price": 300,
+      "restPerHour": null,
+      "cheer": 25,
+      "seats": 1,
+      "quiet": false
+    },
+    {
+      "id": "item.fun.campfire",
+      "category": "fun",
+      "name": "Campfire ring",
+      "price": 400,
+      "restPerHour": null,
+      "cheer": 20,
+      "seats": 4,
+      "quiet": true
+    },
+    {
+      "id": "item.fun.gametable",
+      "category": "fun",
+      "name": "Game table",
+      "price": 800,
+      "restPerHour": null,
+      "cheer": 30,
+      "seats": 2,
+      "quiet": true
+    },
+    {
+      "id": "item.fun.bandstand",
+      "category": "fun",
+      "name": "Bandstand",
+      "price": 2000,
+      "restPerHour": null,
+      "cheer": 40,
+      "seats": 4,
+      "quiet": false
+    },
+    {
+      "id": "item.decor.flowers",
+      "category": "decor",
+      "name": "Flowers",
+      "price": 20,
+      "restPerHour": null,
+      "cheer": null,
+      "seats": null,
+      "quiet": false
+    },
+    {
+      "id": "item.decor.path",
+      "category": "decor",
+      "name": "Path",
+      "price": 30,
+      "restPerHour": null,
+      "cheer": null,
+      "seats": null,
+      "quiet": false
+    },
+    {
+      "id": "item.decor.fence",
+      "category": "decor",
+      "name": "Fence",
+      "price": 40,
+      "restPerHour": null,
+      "cheer": null,
+      "seats": null,
+      "quiet": false
+    },
+    {
+      "id": "item.decor.bench",
+      "category": "decor",
+      "name": "Bench",
+      "price": 120,
+      "restPerHour": null,
+      "cheer": null,
+      "seats": null,
+      "quiet": false
+    },
+    {
+      "id": "item.decor.lamp",
+      "category": "decor",
+      "name": "Lamp",
+      "price": 200,
+      "restPerHour": null,
+      "cheer": null,
+      "seats": null,
+      "quiet": false
+    }
+  ],
+  "wardrobe": {
+    "pieces": 42,
+    "colourways": 384,
+    "priceLeast": 50,
+    "priceMost": 400
+  }
+}

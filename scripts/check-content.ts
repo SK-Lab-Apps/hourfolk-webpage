@@ -1,0 +1,289 @@
+/**
+ * check-content.ts — the rules for what is written, enforced on the source.
+ *
+ *   bun run check-content                 # everything
+ *   bun run check-content guides/<slug>   # one guide
+ *   bun run check-content timers/<n>      # one timer page
+ *   bun run check-content --list          # print the banned phrases
+ *
+ * A guide: 1,200 to 1,800 words; a direct answer of 40 to 60 words; a title
+ * and a description within their limits and like no other page's; at least
+ * four H2s, every one a question; two or three figures, each with real alt
+ * text and a caption; exactly one card about the app, about 40% of the way
+ * down; sources present, numbered, https and never Wikipedia; every <Cite>
+ * pointing at a source and every source cited; real dates; links that lead
+ * somewhere; and none of the banned phrases (scripts/lib/banned.ts).
+ *
+ * A timer page: its file named for its minutes; limits on its title and
+ * description; something to say; sources if it cites any.
+ *
+ * Link minimums (three other guides from a guide, two guides from a timer
+ * page) are counted against the guides that exist, so they bite as the guides
+ * are written: with one guide there is nothing to link to yet. scripts/check-dist.ts
+ * holds the built pages to the same minimums.
+ */
+import { existsSync } from 'node:fs';
+import { readFile, readdir } from 'node:fs/promises';
+import { join } from 'node:path';
+import { parse as parseYaml } from 'yaml';
+import { SITE_NAME, STORE_NAME } from '../src/config';
+import { LENGTH_SAYS } from '../src/content/lengths';
+import { PAGES, PLANNED_GUIDES } from '../src/content/plan';
+import { SCREENS } from '../src/content/screens';
+import session from '../src/data/app/session.json';
+import store from '../src/data/app/store.json';
+import { MEDICAL_ALLOWED_FILES, describeHit, findBanned, listBanned } from './lib/banned';
+import { PUBLIC, SRC, finish, rel, walk } from './lib/repo';
+
+if (process.argv.includes('--list')) {
+  console.log(listBanned());
+  process.exit(0);
+}
+
+const only = process.argv[2];
+const problems: string[] = [];
+const warnings: string[] = [];
+const fail = (where: string, message: string) => problems.push(`${where}: ${message}`);
+const warn = (where: string, message: string) => warnings.push(`${where}: ${message}`);
+
+const TITLE_MAX = 60;
+const SUFFIX = ` | ${SITE_NAME}`.length;
+const TODAY = new Date().toISOString().slice(0, 10);
+const ISO = /^\d{4}-\d{2}-\d{2}$/;
+const words = (text: string) => text.split(/\s+/).filter((word) => /[A-Za-z0-9]/.test(word)).length;
+
+/** The words a reader reads: no imports, no components, no markup, no link targets. */
+const prose = (body: string) =>
+  body
+    .replace(/^import .*$/gm, '')
+    .replace(/<Cite[^>]*\/>/g, '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\{[^}]*\}/g, ' ')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/[*_#>`]/g, ' ');
+
+type Front = Record<string, unknown>;
+type Source = { publisher?: string; title?: string; url?: string; year?: number };
+async function load(file: string, where: string): Promise<{ front: Front; body: string } | null> {
+  const raw = (await readFile(file, 'utf8')).replace(/\r\n/g, '\n');
+  const match = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  if (!match) {
+    fail(where, 'no frontmatter');
+    return null;
+  }
+  try {
+    return { front: parseYaml(match[1]!) as Front, body: match[2]! };
+  } catch (error) {
+    fail(where, `the frontmatter is not valid YAML: ${(error as Error).message}`);
+    return null;
+  }
+}
+
+// ── what exists ─────────────────────────────────────────────────────────────────
+const guidesDir = join(SRC, 'content', 'guides');
+const timersDir = join(SRC, 'content', 'timers');
+const list = async (dir: string) => (existsSync(dir) ? (await readdir(dir)).filter((file) => file.endsWith('.mdx') && !file.startsWith('_')) : []);
+const guideFiles = await list(guidesDir);
+const timerFiles = await list(timersDir);
+const guideSlugs = new Set(guideFiles.map((file) => file.replace(/\.mdx$/, '')));
+const timerLengths = new Set(timerFiles.map((file) => Number(file.replace(/\.mdx$/, ''))));
+/** A guide may be named before it is written, if it is in the plan. A link is only drawn to one that exists. */
+const knownGuides = new Set<string>([...guideSlugs, ...PLANNED_GUIDES]);
+const publicFiles = new Set((await walk(PUBLIC)).map((file) => '/' + rel(file, PUBLIC)));
+const staticRoutes = new Set(Object.keys(PAGES));
+
+function linkOk(href: string): boolean {
+  const path = href.split('#')[0]!.split('?')[0]!;
+  if (path === '') return true;
+  if (staticRoutes.has(path) || publicFiles.has(path)) return true;
+  if (path.startsWith('/learn/')) return guideSlugs.has(path.slice('/learn/'.length));
+  if (path.startsWith('/timer/')) return timerLengths.has(Number(path.slice('/timer/'.length)));
+  return false;
+}
+function checkLinks(text: string, where: string): string[] {
+  const hrefs = [...text.matchAll(/\]\((\/[^)\s]*)\)|href="(\/[^"]*)"/g)].map((match) => (match[1] ?? match[2])!);
+  for (const href of hrefs) {
+    if (!linkOk(href)) fail(where, `a link leads nowhere: ${href}`);
+    if (href !== href.toLowerCase() && !publicFiles.has(href.split('#')[0]!)) fail(where, `a link is not lower-case: ${href}`);
+    if (href.length > 1 && href.split('#')[0]!.endsWith('/')) fail(where, `a link ends in a slash: ${href}`);
+  }
+  return hrefs;
+}
+
+// A page's H1 and its <title> may say the same thing; no two pages may share either.
+const titles = new Map<string, string>();
+const seoTitles = new Map<string, string>();
+const descriptions = new Map<string, string>();
+function unique(seen: Map<string, string>, value: string, where: string, what: string) {
+  const before = seen.get(value.toLowerCase());
+  if (before) fail(where, `${what} is the same as ${before}'s: "${value}"`);
+  else seen.set(value.toLowerCase(), where);
+}
+
+function checkHead(front: Front, where: string) {
+  const str = (key: string) => (typeof front[key] === 'string' ? (front[key] as string) : '');
+  if (!str('title')) fail(where, 'no title');
+  unique(titles, str('title'), where, 'the title');
+  const seoTitle = str('seoTitle');
+  if (!seoTitle) fail(where, 'no seoTitle');
+  if (seoTitle.length + SUFFIX > TITLE_MAX) fail(where, `seoTitle makes a <title> of ${seoTitle.length + SUFFIX} characters (${TITLE_MAX} at the most)`);
+  unique(seoTitles, seoTitle, where, 'the seoTitle');
+  const description = str('description');
+  if (description.length < 120 || description.length > 155) fail(where, `the description is ${description.length} characters (120 to 155)`);
+  unique(descriptions, description, where, 'the description');
+  const published = str('datePublished');
+  const modified = str('dateModified');
+  if (!ISO.test(published) || !ISO.test(modified)) fail(where, 'datePublished and dateModified must be YYYY-MM-DD');
+  else {
+    if (modified < published) fail(where, `dateModified (${modified}) is before datePublished (${published})`);
+    if (modified > TODAY || published > TODAY) fail(where, `a date is in the future (today is ${TODAY})`);
+  }
+}
+
+function checkSources(front: Front, body: string, where: string, least: number) {
+  const sources = (Array.isArray(front.sources) ? front.sources : []) as Source[];
+  if (sources.length < least) fail(where, `needs at least ${least} sources (${sources.length})`);
+  for (const source of sources) {
+    if (!source.publisher || !source.title || !source.url) fail(where, `a source is missing its publisher, title or url: ${JSON.stringify(source)}`);
+    else if (!source.url.startsWith('https://')) fail(where, `a source must be https: ${source.url}`);
+    if (source.url && /wikipedia\.org/i.test(source.url)) fail(where, `Wikipedia is never a source: ${source.url}`);
+  }
+  const cited = [...body.matchAll(/<Cite\s+n=\{?"?(\d+)"?\}?\s*\/>/g)].map((match) => Number(match[1]));
+  if ((body.match(/<Cite\b/g) ?? []).length !== cited.length) fail(where, 'a <Cite> is not written as <Cite n={1} />');
+  for (const n of cited) if (n < 1 || n > sources.length) fail(where, `<Cite n={${n}} /> points at no source (there are ${sources.length})`);
+  sources.forEach((source, i) => {
+    if (!cited.includes(i + 1)) fail(where, `source ${i + 1} (${source.publisher}) is never cited: cite it or take it out`);
+  });
+  return sources;
+}
+
+/** The banned phrases, in everything of ours on the page. A cited paper's title is its own. */
+function checkWords(text: string, where: string, medicalAllowed = false) {
+  for (const hit of findBanned(text, medicalAllowed ? ['medical'] : [], { play: false })) fail(where, describeHit(hit));
+}
+
+// ── guides ──────────────────────────────────────────────────────────────────────
+for (const file of guideFiles) {
+  const slug = file.replace(/\.mdx$/, '');
+  const where = `guides/${slug}`;
+  if (only && only !== where) continue;
+  if (!/^[a-z0-9-]+$/.test(slug)) fail(where, 'the file name must be lower-case letters, digits and hyphens');
+  const loaded = await load(join(guidesDir, file), where);
+  if (!loaded) continue;
+  const { front, body } = loaded;
+  const str = (key: string) => (typeof front[key] === 'string' ? (front[key] as string) : '');
+  const arr = (key: string) => (Array.isArray(front[key]) ? (front[key] as unknown[]).map(String) : []);
+
+  checkHead(front, where);
+  const answer = words(str('answer'));
+  if (answer < 40 || answer > 60) fail(where, `the answer is ${answer} words (40 to 60)`);
+
+  const text = prose(body);
+  const count = words(text);
+  if (count < 1200 || count > 1800) fail(where, `the body is ${count.toLocaleString('en-US')} words (1,200 to 1,800)`);
+  if (only) console.log(`[check-content] ${where}: ${count.toLocaleString('en-US')} words, an answer of ${answer}`);
+
+  const h2s = body.match(/^## .+$/gm) ?? [];
+  if (h2s.length < 4) fail(where, `needs at least four H2s (${h2s.length})`);
+  for (const h2 of h2s) if (!/\?\s*$/.test(h2)) fail(where, `an H2 is not a question: "${h2.slice(3)}"`);
+  if (/^# /m.test(body)) fail(where, 'the body must not have an H1: the page draws it from the title');
+
+  const figures = body.match(/<Figure\b[^>]*>/g) ?? [];
+  if (figures.length < 2 || figures.length > 3) fail(where, `needs two or three figures (${figures.length})`);
+  for (const figure of figures) {
+    const alt = figure.match(/\balt="([^"]*)"/)?.[1] ?? '';
+    const caption = figure.match(/\bcaption="([^"]*)"/)?.[1] ?? '';
+    if (words(alt) < 8) fail(where, `a figure needs alt text that says what it shows (at least 8 words): "${alt}"`);
+    if (words(caption) < 4) fail(where, 'a figure needs a caption');
+    checkWords(`${alt} ${caption}`, where);
+  }
+  if (/<img\b/i.test(body)) fail(where, 'no <img> in a guide: figures are drawn for the site as inline SVG (src/figures/)');
+
+  const cards = (body.match(/<AppCard\b/g) ?? []).length;
+  if (cards !== 1) fail(where, `needs exactly one <AppCard /> (${cards})`);
+  else {
+    const before = words(prose(body.slice(0, body.indexOf('<AppCard'))));
+    const at = before / count;
+    if (at < 0.3 || at > 0.55) fail(where, `<AppCard /> should sit about 40% of the way down (it is at ${Math.round(at * 100)}%)`);
+  }
+
+  checkSources(front, body, where, 2);
+
+  const timer = Number(front.timer);
+  if (!Number.isInteger(timer) || timer < session.minMinutes || timer > session.maxMinutes) fail(where, `timer must be a session length, ${session.minMinutes} to ${session.maxMinutes}`);
+  else if (!timerLengths.has(timer)) fail(where, `timer is ${timer}, and there is no /timer/${timer} page to send people to`);
+
+  const related = arr('related');
+  if (related.length < 3) fail(where, 'needs at least three related guides');
+  for (const other of related) {
+    if (other === slug) fail(where, 'related names the guide itself');
+    else if (!knownGuides.has(other)) fail(where, `related names "${other}", which is neither written nor in the plan (src/content/plan.ts)`);
+  }
+
+  const hrefs = checkLinks(body, where);
+  const linked = new Set([...hrefs.filter((href) => href.startsWith('/learn/')).map((href) => href.slice('/learn/'.length).split('#')[0]!), ...related.filter((other) => guideSlugs.has(other))]);
+  linked.delete(slug);
+  const owed = Math.min(3, guideSlugs.size - 1);
+  if (linked.size < owed) fail(where, `links to ${linked.size} other guide(s): it must link at least ${owed}`);
+
+  checkWords(`${str('title')} ${str('seoTitle')} ${str('description')} ${str('dek')} ${str('answer')} ${str('query')} ${arr('keywords').join(' ')} ${text}`, where);
+}
+
+// ── timer pages ─────────────────────────────────────────────────────────────────
+for (const file of timerFiles) {
+  const name = file.replace(/\.mdx$/, '');
+  const where = `timers/${name}`;
+  if (only && only !== where) continue;
+  const loaded = await load(join(timersDir, file), where);
+  if (!loaded) continue;
+  const { front, body } = loaded;
+  const str = (key: string) => (typeof front[key] === 'string' ? (front[key] as string) : '');
+  const minutes = Number(front.minutes);
+  if (String(minutes) !== name) fail(where, `the file is named ${name} and says it is ${front.minutes} minutes: the two must agree`);
+  if (!Number.isInteger(minutes) || minutes < session.minMinutes || minutes > session.maxMinutes) fail(where, `a session is ${session.minMinutes} to ${session.maxMinutes} whole minutes`);
+
+  checkHead(front, where);
+  const text = prose(body);
+  const count = words(text);
+  if (count < 150) fail(where, `says too little about its length to be a page of its own (${count} words; at least 150)`);
+  if (/^# /m.test(body)) fail(where, 'the body must not have an H1');
+  checkSources(front, body, where, 0);
+
+  const guides = (Array.isArray(front.guides) ? front.guides : []).map(String);
+  if (guides.length < 2) fail(where, 'needs at least two guides to link to');
+  for (const guide of guides) if (!knownGuides.has(guide)) fail(where, `guides names "${guide}", which is neither written nor in the plan`);
+  const hrefs = checkLinks(body, where);
+  const linked = new Set([...hrefs.filter((href) => href.startsWith('/learn/')).map((href) => href.slice('/learn/'.length).split('#')[0]!), ...guides.filter((guide) => guideSlugs.has(guide))]);
+  const owed = Math.min(2, guideSlugs.size);
+  if (linked.size < owed) fail(where, `links to ${linked.size} guide(s): it must link at least ${owed}`);
+
+  checkWords(`${str('title')} ${str('seoTitle')} ${str('description')} ${str('dek')} ${text}`, where);
+}
+
+// ── everything else that is written as data ─────────────────────────────────────
+if (!only) {
+  // The words kept as data (the questions and answers, the Terms, the lines about each length).
+  for (const file of await walk(join(SRC, 'content'))) {
+    if (!file.endsWith('.ts')) continue;
+    const where = rel(file);
+    const text = (await readFile(file, 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*(import\b.*|\/\/.*)$/gm, '');
+    checkWords(text, where, MEDICAL_ALLOWED_FILES.has(where));
+  }
+
+  // Every length the app offers at a tap has its line, and there is no line for a length it does not offer.
+  for (const minutes of session.quickLengths) if (!LENGTH_SAYS[minutes]) fail('src/content/lengths.ts', `no line for ${minutes} minutes, which the app offers as a quick choice`);
+  for (const minutes of Object.keys(LENGTH_SAYS).map(Number)) if (!session.quickLengths.includes(minutes)) fail('src/content/lengths.ts', `a line for ${minutes} minutes, which the app does not offer as a quick choice`);
+
+  // The screenshots are the App Store listing's six.
+  if (SCREENS.length !== store.screens.length) fail('src/content/screens.ts', `lists ${SCREENS.length} screenshots; the App Store listing has ${store.screens.length}`);
+  for (const screen of SCREENS) {
+    if (!existsSync(join(SRC, 'assets', 'screenshots', screen.file))) fail('src/content/screens.ts', `${screen.file} is missing from src/assets/screenshots/: run \`bun run gen:placeholders\``);
+    if (words(screen.alt) < 6) fail('src/content/screens.ts', `screenshot ${screen.n} needs alt text that says what it shows`);
+  }
+
+  if (STORE_NAME !== store.name) warn('src/config.ts', `STORE_NAME is "${STORE_NAME}" and the app's store listing says "${store.name}"`);
+  for (const planned of PLANNED_GUIDES) if (!guideSlugs.has(planned)) warn('guides', `planned and not yet written: ${planned}`);
+  for (const minutes of session.quickLengths) if (!timerLengths.has(minutes)) warn('timers', `no page yet for ${minutes} minutes, which the app offers as a quick choice`);
+}
+
+finish('check-content', problems, `${guideFiles.length} guide(s), ${timerFiles.length} timer page(s), the questions, the Terms and the rest`, warnings);

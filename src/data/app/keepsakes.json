@@ -1,0 +1,1414 @@
+[
+  {
+    "id": "feather.blue",
+    "name": "A blue feather",
+    "source": "gift",
+    "rows": [
+      "........oo..",
+      ".......oaao.",
+      "......oabao.",
+      ".....oabbao.",
+      "....oabbao..",
+      "...oabbao...",
+      "..oabbao....",
+      "..oabao.....",
+      ".oqaao......",
+      ".oqoo.......",
+      "oq..........",
+      "o..........."
+    ],
+    "inks": {
+      "o": "#1f3a66",
+      "a": "#4f86d9",
+      "b": "#9cc4ff",
+      "q": "#e8e2cf"
+    }
+  },
+  {
+    "id": "feather.red",
+    "name": "A red feather",
+    "source": "gift",
+    "rows": [
+      "........oo..",
+      ".......oaao.",
+      "......oabao.",
+      ".....oabbao.",
+      "....oabbao..",
+      "...oabbao...",
+      "..oabbao....",
+      "..oabao.....",
+      ".oqaao......",
+      ".oqoo.......",
+      "oq..........",
+      "o..........."
+    ],
+    "inks": {
+      "o": "#6b1f1f",
+      "a": "#d0503f",
+      "b": "#f29a7c",
+      "q": "#e8e2cf"
+    }
+  },
+  {
+    "id": "feather.white",
+    "name": "A white feather",
+    "source": "gift",
+    "rows": [
+      "........oo..",
+      ".......oaao.",
+      "......oabao.",
+      ".....oabbao.",
+      "....oabbao..",
+      "...oabbao...",
+      "..oabbao....",
+      "..oabao.....",
+      ".oqaao......",
+      ".oqoo.......",
+      "oq..........",
+      "o..........."
+    ],
+    "inks": {
+      "o": "#8a8fa6",
+      "a": "#e6e9f5",
+      "b": "#ffffff",
+      "q": "#cfc7ae"
+    }
+  },
+  {
+    "id": "stone.grey",
+    "name": "A smooth grey stone",
+    "source": "gift",
+    "rows": [
+      "...oooooo...",
+      "..obbbaaao..",
+      ".obbasaaaao.",
+      "oabaaaasaaco",
+      "oaasaaaaacco",
+      ".oaaaasccco.",
+      "..oooooooo.."
+    ],
+    "inks": {
+      "o": "#3d4253",
+      "a": "#8f96a8",
+      "b": "#c3c9d6",
+      "c": "#6b7286",
+      "s": "#8f96a8"
+    }
+  },
+  {
+    "id": "stone.speckled",
+    "name": "A speckled stone",
+    "source": "gift",
+    "rows": [
+      "...oooooo...",
+      "..obbbaaao..",
+      ".obbasaaaao.",
+      "oabaaaasaaco",
+      "oaasaaaaacco",
+      ".oaaaasccco.",
+      "..oooooooo.."
+    ],
+    "inks": {
+      "o": "#4a3f33",
+      "a": "#b5a48c",
+      "b": "#d9ccb6",
+      "c": "#8c7c66",
+      "s": "#4a3f33"
+    }
+  },
+  {
+    "id": "stone.mossy",
+    "name": "A mossy stone",
+    "source": "gift",
+    "rows": [
+      "...oooooo...",
+      "..obbbaaao..",
+      ".obbasaaaao.",
+      "oabaaaasaaco",
+      "oaasaaaaacco",
+      ".oaaaasccco.",
+      "..oooooooo.."
+    ],
+    "inks": {
+      "o": "#34402f",
+      "a": "#7d8a78",
+      "b": "#aab5a2",
+      "c": "#5b6857",
+      "s": "#6fae54"
+    }
+  },
+  {
+    "id": "flower.daisy",
+    "name": "A pressed daisy",
+    "source": "gift",
+    "rows": [
+      "....oooo....",
+      "...oppppo...",
+      "...oppppo...",
+      ".ooooyyoooo.",
+      "oppoyyyyoppo",
+      "oppoyyyyoppo",
+      ".ooooyyoooo.",
+      "...oppppo...",
+      "...oppppo...",
+      "....oooo...."
+    ],
+    "inks": {
+      "o": "#7b7f96",
+      "p": "#ffffff",
+      "y": "#f3c94a"
+    }
+  },
+  {
+    "id": "flower.poppy",
+    "name": "A pressed poppy",
+    "source": "gift",
+    "rows": [
+      "....oooo....",
+      "...oppppo...",
+      "...oppppo...",
+      ".ooooyyoooo.",
+      "oppoyyyyoppo",
+      "oppoyyyyoppo",
+      ".ooooyyoooo.",
+      "...oppppo...",
+      "...oppppo...",
+      "....oooo...."
+    ],
+    "inks": {
+      "o": "#6b1a1a",
+      "p": "#e2493b",
+      "y": "#2a1d1d"
+    }
+  },
+  {
+    "id": "flower.cornflower",
+    "name": "A pressed cornflower",
+    "source": "gift",
+    "rows": [
+      "....oooo....",
+      "...oppppo...",
+      "...oppppo...",
+      ".ooooyyoooo.",
+      "oppoyyyyoppo",
+      "oppoyyyyoppo",
+      ".ooooyyoooo.",
+      "...oppppo...",
+      "...oppppo...",
+      "....oooo...."
+    ],
+    "inks": {
+      "o": "#22306b",
+      "p": "#5b7fe6",
+      "y": "#c9b8ff"
+    }
+  },
+  {
+    "id": "flower.buttercup",
+    "name": "A pressed buttercup",
+    "source": "gift",
+    "rows": [
+      "....oooo....",
+      "...oppppo...",
+      "...oppppo...",
+      ".ooooyyoooo.",
+      "oppoyyyyoppo",
+      "oppoyyyyoppo",
+      ".ooooyyoooo.",
+      "...oppppo...",
+      "...oppppo...",
+      "....oooo...."
+    ],
+    "inks": {
+      "o": "#8a6410",
+      "p": "#ffd84a",
+      "y": "#e08a1e"
+    }
+  },
+  {
+    "id": "acorn.brown",
+    "name": "An acorn",
+    "source": "gift",
+    "rows": [
+      "...oo...",
+      "...oo...",
+      ".oooooo.",
+      "occcccco",
+      "ocdcdcco",
+      "oooooooo",
+      "oabaaaao",
+      "oabaaaao",
+      ".oaaaao.",
+      "..oaao..",
+      "...oo..."
+    ],
+    "inks": {
+      "o": "#3b2413",
+      "c": "#7a4f2a",
+      "d": "#a8764a",
+      "a": "#c99a5e",
+      "b": "#ecd0a0"
+    }
+  },
+  {
+    "id": "acorn.green",
+    "name": "A green acorn",
+    "source": "gift",
+    "rows": [
+      "...oo...",
+      "...oo...",
+      ".oooooo.",
+      "occcccco",
+      "ocdcdcco",
+      "oooooooo",
+      "oabaaaao",
+      "oabaaaao",
+      ".oaaaao.",
+      "..oaao..",
+      "...oo..."
+    ],
+    "inks": {
+      "o": "#2c3a1c",
+      "c": "#6b5a2e",
+      "d": "#93804a",
+      "a": "#9dbd5c",
+      "b": "#d2e69a"
+    }
+  },
+  {
+    "id": "button.red",
+    "name": "A red button",
+    "source": "gift",
+    "rows": [
+      "...oooo...",
+      ".ooaaaaoo.",
+      ".oabbbbao.",
+      "oabbbbbbao",
+      "oabbhbhbao",
+      "oabbbbbbao",
+      "oabbhbhbao",
+      ".oabbbbao.",
+      ".ooaaaaoo.",
+      "...oooo..."
+    ],
+    "inks": {
+      "o": "#5e1717",
+      "a": "#a93a32",
+      "b": "#d9584c",
+      "h": "#3a0f0f"
+    }
+  },
+  {
+    "id": "button.green",
+    "name": "A green button",
+    "source": "gift",
+    "rows": [
+      "...oooo...",
+      ".ooaaaaoo.",
+      ".oabbbbao.",
+      "oabbbbbbao",
+      "oabbhbhbao",
+      "oabbbbbbao",
+      "oabbhbhbao",
+      ".oabbbbao.",
+      ".ooaaaaoo.",
+      "...oooo..."
+    ],
+    "inks": {
+      "o": "#1f4024",
+      "a": "#3f7d47",
+      "b": "#62a86a",
+      "h": "#12260f"
+    }
+  },
+  {
+    "id": "button.bone",
+    "name": "A bone button",
+    "source": "gift",
+    "rows": [
+      "...oooo...",
+      ".ooaaaaoo.",
+      ".oabbbbao.",
+      "oabbbbbbao",
+      "oabbhbhbao",
+      "oabbbbbbao",
+      "oabbhbhbao",
+      ".oabbbbao.",
+      ".ooaaaaoo.",
+      "...oooo..."
+    ],
+    "inks": {
+      "o": "#6b6250",
+      "a": "#cfc5aa",
+      "b": "#f0e8d2",
+      "h": "#4a4336"
+    }
+  },
+  {
+    "id": "button.blue",
+    "name": "A blue button",
+    "source": "gift",
+    "rows": [
+      "...oooo...",
+      ".ooaaaaoo.",
+      ".oabbbbao.",
+      "oabbbbbbao",
+      "oabbhbhbao",
+      "oabbbbbbao",
+      "oabbhbhbao",
+      ".oabbbbao.",
+      ".ooaaaaoo.",
+      "...oooo..."
+    ],
+    "inks": {
+      "o": "#1c2f5e",
+      "a": "#3b62b0",
+      "b": "#5d86d9",
+      "h": "#101c3a"
+    }
+  },
+  {
+    "id": "shell.pink",
+    "name": "A pink shell",
+    "source": "gift",
+    "rows": [
+      "...ooooo...",
+      ".ooararaoo.",
+      "oararararao",
+      "oararararao",
+      "oararararao",
+      ".oarararao.",
+      "..oararao..",
+      "...oarao...",
+      "..ooaaaoo..",
+      "..ooooooo.."
+    ],
+    "inks": {
+      "o": "#7a4450",
+      "a": "#f8cfd0",
+      "r": "#de9197"
+    }
+  },
+  {
+    "id": "shell.white",
+    "name": "A white shell",
+    "source": "gift",
+    "rows": [
+      "...ooooo...",
+      ".ooararaoo.",
+      "oararararao",
+      "oararararao",
+      "oararararao",
+      ".oarararao.",
+      "..oararao..",
+      "...oarao...",
+      "..ooaaaoo..",
+      "..ooooooo.."
+    ],
+    "inks": {
+      "o": "#7c735f",
+      "a": "#f6f0e2",
+      "r": "#cbbfa5"
+    }
+  },
+  {
+    "id": "bow.red",
+    "name": "A red bow",
+    "source": "gift",
+    "rows": [
+      ".ooo....ooo.",
+      "oaaao..oaaao",
+      "oabbaooabbao",
+      "oabbbkkbbbao",
+      "oabbaooabbao",
+      "oaaao..oaaao",
+      ".ooooaaoooo.",
+      "...oaooao...",
+      "..oao..oao..",
+      "..oo....oo.."
+    ],
+    "inks": {
+      "o": "#5e1717",
+      "a": "#c0392f",
+      "b": "#e86a5c",
+      "k": "#8e241d"
+    }
+  },
+  {
+    "id": "bow.yellow",
+    "name": "A yellow bow",
+    "source": "gift",
+    "rows": [
+      ".ooo....ooo.",
+      "oaaao..oaaao",
+      "oabbaooabbao",
+      "oabbbkkbbbao",
+      "oabbaooabbao",
+      "oaaao..oaaao",
+      ".ooooaaoooo.",
+      "...oaooao...",
+      "..oao..oao..",
+      "..oo....oo.."
+    ],
+    "inks": {
+      "o": "#7a5a10",
+      "a": "#e9b93a",
+      "b": "#ffe08a",
+      "k": "#b98a1e"
+    }
+  },
+  {
+    "id": "bow.blue",
+    "name": "A blue bow",
+    "source": "gift",
+    "rows": [
+      ".ooo....ooo.",
+      "oaaao..oaaao",
+      "oabbaooabbao",
+      "oabbbkkbbbao",
+      "oabbaooabbao",
+      "oaaao..oaaao",
+      ".ooooaaoooo.",
+      "...oaooao...",
+      "..oao..oao..",
+      "..oo....oo.."
+    ],
+    "inks": {
+      "o": "#1c2f5e",
+      "a": "#3f6fc4",
+      "b": "#7fa6ee",
+      "k": "#2a4a8c"
+    }
+  },
+  {
+    "id": "leaf.green",
+    "name": "An oak leaf",
+    "source": "gift",
+    "rows": [
+      "....o....",
+      "...oao...",
+      "..oavao..",
+      ".oaavaao.",
+      ".ovavavo.",
+      "oaavvvaao",
+      "oavavavao",
+      "oaaavaaao",
+      ".oaavaao.",
+      "..oavao..",
+      "...ovo...",
+      "....v...."
+    ],
+    "inks": {
+      "o": "#1f3d1c",
+      "a": "#5fa04a",
+      "v": "#2f6a2a"
+    }
+  },
+  {
+    "id": "leaf.red",
+    "name": "A red autumn leaf",
+    "source": "gift",
+    "rows": [
+      "....o....",
+      "...oao...",
+      "..oavao..",
+      ".oaavaao.",
+      ".ovavavo.",
+      "oaavvvaao",
+      "oavavavao",
+      "oaaavaaao",
+      ".oaavaao.",
+      "..oavao..",
+      "...ovo...",
+      "....v...."
+    ],
+    "inks": {
+      "o": "#5a1c12",
+      "a": "#d2573a",
+      "v": "#8c2f1c"
+    }
+  },
+  {
+    "id": "leaf.gold",
+    "name": "A golden leaf",
+    "source": "gift",
+    "rows": [
+      "....o....",
+      "...oao...",
+      "..oavao..",
+      ".oaavaao.",
+      ".ovavavo.",
+      "oaavvvaao",
+      "oavavavao",
+      "oaaavaaao",
+      ".oaavaao.",
+      "..oavao..",
+      "...ovo...",
+      "....v...."
+    ],
+    "inks": {
+      "o": "#6e4a0e",
+      "a": "#f0bd3c",
+      "v": "#b07f1a"
+    }
+  },
+  {
+    "id": "mushroom.red",
+    "name": "A red-capped mushroom",
+    "source": "gift",
+    "rows": [
+      "...oooo...",
+      "..oaaaao..",
+      ".oaasaaao.",
+      "oaaaaasaao",
+      "oasaaaaaao",
+      "oooooooooo",
+      "...obbo...",
+      "...obbo...",
+      "..obbbbo..",
+      "..oooooo.."
+    ],
+    "inks": {
+      "o": "#4a1a14",
+      "a": "#d2463a",
+      "s": "#fff4e0",
+      "b": "#efe2c4"
+    }
+  },
+  {
+    "id": "mushroom.brown",
+    "name": "A brown-capped mushroom",
+    "source": "gift",
+    "rows": [
+      "...oooo...",
+      "..oaaaao..",
+      ".oaasaaao.",
+      "oaaaaasaao",
+      "oasaaaaaao",
+      "oooooooooo",
+      "...obbo...",
+      "...obbo...",
+      "..obbbbo..",
+      "..oooooo.."
+    ],
+    "inks": {
+      "o": "#3b2413",
+      "a": "#9a6a3c",
+      "s": "#e2c79a",
+      "b": "#efe2c4"
+    }
+  },
+  {
+    "id": "bird.wood",
+    "name": "A carved wooden bird",
+    "source": "gift",
+    "rows": [
+      "......ooo...",
+      ".....oaaao..",
+      ".....oaeakk.",
+      "o...oaaaao..",
+      "oo.oaaaaao..",
+      "oaoabbaaao..",
+      ".oaabbbaao..",
+      "..oaaaaoo...",
+      "...oooo.....",
+      "....o.o....."
+    ],
+    "inks": {
+      "o": "#3b2413",
+      "a": "#c08c58",
+      "b": "#8f6238",
+      "e": "#1c120a",
+      "k": "#e0a03d"
+    }
+  },
+  {
+    "id": "bird.blue",
+    "name": "A painted blue bird",
+    "source": "gift",
+    "rows": [
+      "......ooo...",
+      ".....oaaao..",
+      ".....oaeakk.",
+      "o...oaaaao..",
+      "oo.oaaaaao..",
+      "oaoabbaaao..",
+      ".oaabbbaao..",
+      "..oaaaaoo...",
+      "...oooo.....",
+      "....o.o....."
+    ],
+    "inks": {
+      "o": "#16264f",
+      "a": "#5b8fd6",
+      "b": "#3a66a8",
+      "e": "#0c1226",
+      "k": "#f3c56b"
+    }
+  },
+  {
+    "id": "bell.brass",
+    "name": "A small brass bell",
+    "source": "gift",
+    "rows": [
+      "...oo...",
+      "...oo...",
+      "..oaao..",
+      ".oabaao.",
+      ".oabaao.",
+      ".oabaao.",
+      "oaabaaao",
+      "oooooooo",
+      "...cc..."
+    ],
+    "inks": {
+      "o": "#5c4210",
+      "a": "#d9a93a",
+      "b": "#ffe9a0",
+      "c": "#8a6a1c"
+    }
+  },
+  {
+    "id": "bell.silver",
+    "name": "A small silver bell",
+    "source": "gift",
+    "rows": [
+      "...oo...",
+      "...oo...",
+      "..oaao..",
+      ".oabaao.",
+      ".oabaao.",
+      ".oabaao.",
+      "oaabaaao",
+      "oooooooo",
+      "...cc..."
+    ],
+    "inks": {
+      "o": "#454b5e",
+      "a": "#aab2c6",
+      "b": "#f0f3fb",
+      "c": "#6b7286"
+    }
+  },
+  {
+    "id": "key.iron",
+    "name": "An iron key",
+    "source": "gift",
+    "rows": [
+      ".ooo........",
+      "oaaao.......",
+      "oaoaoooooooo",
+      "oaoaaaaaaaao",
+      "oaaaooooaoao",
+      ".ooo...oaoao",
+      "........o.o."
+    ],
+    "inks": {
+      "o": "#2c303d",
+      "a": "#8f96a8"
+    }
+  },
+  {
+    "id": "key.brass",
+    "name": "A brass key",
+    "source": "gift",
+    "rows": [
+      ".ooo........",
+      "oaaao.......",
+      "oaoaoooooooo",
+      "oaoaaaaaaaao",
+      "oaaaooooaoao",
+      ".ooo...oaoao",
+      "........o.o."
+    ],
+    "inks": {
+      "o": "#5c4210",
+      "a": "#e0b54a"
+    }
+  },
+  {
+    "id": "candle.white",
+    "name": "A candle stub",
+    "source": "gift",
+    "rows": [
+      "...f...",
+      "..fyf..",
+      "..fyf..",
+      "...o...",
+      ".ooooo.",
+      "oaaaaao",
+      "oabaaao",
+      "oabaaao",
+      "oabaaao",
+      "oaaaaao",
+      "ooooooo"
+    ],
+    "inks": {
+      "o": "#6b6250",
+      "a": "#f2ecda",
+      "b": "#ffffff",
+      "f": "#e8862a",
+      "y": "#ffe07a"
+    }
+  },
+  {
+    "id": "candle.beeswax",
+    "name": "A beeswax candle stub",
+    "source": "gift",
+    "rows": [
+      "...f...",
+      "..fyf..",
+      "..fyf..",
+      "...o...",
+      ".ooooo.",
+      "oaaaaao",
+      "oabaaao",
+      "oabaaao",
+      "oabaaao",
+      "oaaaaao",
+      "ooooooo"
+    ],
+    "inks": {
+      "o": "#6e4a0e",
+      "a": "#e6b84a",
+      "b": "#ffe29a",
+      "f": "#e8862a",
+      "y": "#fff0a8"
+    }
+  },
+  {
+    "id": "string.red",
+    "name": "A ball of red string",
+    "source": "gift",
+    "rows": [
+      "..ooooo...",
+      ".oaabaao..",
+      "oaabaabao.",
+      "oabaabaao.",
+      "obaabaabo.",
+      "oaabaabao.",
+      ".obaabao..",
+      "..ooooo...",
+      "......kk..",
+      "........kk"
+    ],
+    "inks": {
+      "o": "#5e1717",
+      "a": "#d9584c",
+      "b": "#f29a8c",
+      "k": "#d9584c"
+    }
+  },
+  {
+    "id": "string.blue",
+    "name": "A ball of blue string",
+    "source": "gift",
+    "rows": [
+      "..ooooo...",
+      ".oaabaao..",
+      "oaabaabao.",
+      "oabaabaao.",
+      "obaabaabo.",
+      "oaabaabao.",
+      ".obaabao..",
+      "..ooooo...",
+      "......kk..",
+      "........kk"
+    ],
+    "inks": {
+      "o": "#1c2f5e",
+      "a": "#5d86d9",
+      "b": "#a3c0f5",
+      "k": "#5d86d9"
+    }
+  },
+  {
+    "id": "marble.blue",
+    "name": "A blue glass marble",
+    "source": "gift",
+    "rows": [
+      "..oooo..",
+      ".oabbao.",
+      "oabwbaao",
+      "oabbsaao",
+      "oaassaao",
+      "oaasaaao",
+      ".oaaaao.",
+      "..oooo.."
+    ],
+    "inks": {
+      "o": "#16264f",
+      "a": "#3f6fc4",
+      "b": "#7fa6ee",
+      "w": "#ffffff",
+      "s": "#bfe0ff"
+    }
+  },
+  {
+    "id": "marble.green",
+    "name": "A green glass marble",
+    "source": "gift",
+    "rows": [
+      "..oooo..",
+      ".oabbao.",
+      "oabwbaao",
+      "oabbsaao",
+      "oaassaao",
+      "oaasaaao",
+      ".oaaaao.",
+      "..oooo.."
+    ],
+    "inks": {
+      "o": "#16401f",
+      "a": "#3f9a52",
+      "b": "#7fd08e",
+      "w": "#ffffff",
+      "s": "#e6f7a8"
+    }
+  },
+  {
+    "id": "marble.amber",
+    "name": "An amber glass marble",
+    "source": "gift",
+    "rows": [
+      "..oooo..",
+      ".oabbao.",
+      "oabwbaao",
+      "oabbsaao",
+      "oaassaao",
+      "oaasaaao",
+      ".oaaaao.",
+      "..oooo.."
+    ],
+    "inks": {
+      "o": "#6a3c0c",
+      "a": "#d98a2a",
+      "b": "#f3c56b",
+      "w": "#ffffff",
+      "s": "#7a2f1c"
+    }
+  },
+  {
+    "id": "drawing.you",
+    "name": "A drawing of you",
+    "source": "gift",
+    "rows": [
+      "oooooooooo",
+      "oppppppppo",
+      "opppkkpppo",
+      "opppkkpppo",
+      "oppkkkkppo",
+      "opkpkkpkpo",
+      "opppkkpppo",
+      "opppkkpppo",
+      "oppkppkppo",
+      "oppkppkppo",
+      "oppppppppo",
+      "oooooooooo"
+    ],
+    "inks": {
+      "o": "#6b6250",
+      "p": "#f4ecd6",
+      "k": "#3a3a44"
+    }
+  },
+  {
+    "id": "drawing.lantern",
+    "name": "A drawing of the lantern",
+    "source": "gift",
+    "rows": [
+      "oooooooooo",
+      "oppppppppo",
+      "oppkkkkppo",
+      "oppkyykppo",
+      "oppkyykppo",
+      "oppkkkkppo",
+      "opppkkpppo",
+      "opppkkpppo",
+      "opppkkpppo",
+      "oppkkkkppo",
+      "oppppppppo",
+      "oooooooooo"
+    ],
+    "inks": {
+      "o": "#6b6250",
+      "p": "#f4ecd6",
+      "k": "#3a3a44",
+      "y": "#f3c56b"
+    }
+  },
+  {
+    "id": "map.scrap",
+    "name": "A scrap of map",
+    "source": "gift",
+    "rows": [
+      "ooooooooo..",
+      "opppppppoo.",
+      "opdpppgpppo",
+      "oppdppggppo",
+      "opppdppppo.",
+      "oppppdppoo.",
+      "opbbppdppo.",
+      "opbbbppxpo.",
+      "oppppppppoo",
+      "ooooooooooo"
+    ],
+    "inks": {
+      "o": "#6a5332",
+      "p": "#ead9b0",
+      "d": "#7a5a3a",
+      "g": "#6fae54",
+      "b": "#6aa6d9",
+      "x": "#c0392f"
+    }
+  },
+  {
+    "id": "thimble.tin",
+    "name": "A tin thimble",
+    "source": "gift",
+    "rows": [
+      "..oooo..",
+      ".oabaao.",
+      ".obdado.",
+      ".obadao.",
+      ".obdado.",
+      ".obadao.",
+      ".obaaao.",
+      "oooooooo",
+      "obbaaaao",
+      "oooooooo"
+    ],
+    "inks": {
+      "o": "#454b5e",
+      "a": "#aab2c6",
+      "b": "#f0f3fb",
+      "d": "#6b7286"
+    }
+  },
+  {
+    "id": "clover.fourleaf",
+    "name": "A four-leaf clover",
+    "source": "gift",
+    "rows": [
+      "..ooo.ooo..",
+      ".oaaaoaaao.",
+      ".oabaoabao.",
+      ".oaaaaaaao.",
+      "..ooaaaoo..",
+      ".oaaaaaaao.",
+      ".oabaoabao.",
+      ".oaaaoaaao.",
+      "..ooosooo..",
+      ".....so....",
+      "......s...."
+    ],
+    "inks": {
+      "o": "#1f3d1c",
+      "a": "#58a84a",
+      "b": "#9be088",
+      "s": "#2f6a2a"
+    }
+  },
+  {
+    "id": "pinecone.brown",
+    "name": "A pine cone",
+    "source": "gift",
+    "rows": [
+      "...oo...",
+      "..oabo..",
+      ".oababo.",
+      ".obabao.",
+      "oabababo",
+      "obababao",
+      "oabababo",
+      ".obabao.",
+      ".oababo.",
+      "..obao..",
+      "...oo..."
+    ],
+    "inks": {
+      "o": "#3b2413",
+      "a": "#8a5a2b",
+      "b": "#c08c58"
+    }
+  },
+  {
+    "id": "star.yellow",
+    "name": "A yellow paper star",
+    "source": "gift",
+    "rows": [
+      ".....o.....",
+      "....oao....",
+      "...oaaao...",
+      "oooaaaaaooo",
+      "oaaaaaaaaao",
+      ".oaaaaaaao.",
+      "..oaaaaao..",
+      "..oaaaaao..",
+      ".oaaaoaaao.",
+      ".oaao.oaao.",
+      ".ooo...ooo."
+    ],
+    "inks": {
+      "o": "#7a5a10",
+      "a": "#ffd84a"
+    }
+  },
+  {
+    "id": "star.white",
+    "name": "A white paper star",
+    "source": "gift",
+    "rows": [
+      ".....o.....",
+      "....oao....",
+      "...oaaao...",
+      "oooaaaaaooo",
+      "oaaaaaaaaao",
+      ".oaaaaaaao.",
+      "..oaaaaao..",
+      "..oaaaaao..",
+      ".oaaaoaaao.",
+      ".oaao.oaao.",
+      ".ooo...ooo."
+    ],
+    "inks": {
+      "o": "#7b7f96",
+      "a": "#f6f7ff"
+    }
+  },
+  {
+    "id": "horseshoe.lucky",
+    "name": "A lucky horseshoe",
+    "source": "gift",
+    "rows": [
+      "..oooooo..",
+      ".oaaaaaao.",
+      "oaaooooaao",
+      "oaho..ohao",
+      "oaao..oaao",
+      "oaho..ohao",
+      "oaao..oaao",
+      "oaho..ohao",
+      "oaao..oaao",
+      ".oo....oo."
+    ],
+    "inks": {
+      "o": "#2c303d",
+      "a": "#9aa1b3",
+      "h": "#454b5e"
+    }
+  },
+  {
+    "id": "spoon.wooden",
+    "name": "A wooden spoon",
+    "source": "gift",
+    "rows": [
+      ".ooo.",
+      "oaaao",
+      "oabao",
+      "oabao",
+      "oaaao",
+      ".oao.",
+      ".oao.",
+      ".oao.",
+      ".oao.",
+      ".oao.",
+      ".oao.",
+      ".ooo."
+    ],
+    "inks": {
+      "o": "#3b2413",
+      "a": "#c08c58",
+      "b": "#e2b98a"
+    }
+  },
+  {
+    "id": "whistle.tin",
+    "name": "A tin whistle",
+    "source": "gift",
+    "rows": [
+      ".ooooooooooo",
+      "okkaahahahao",
+      "okkaaaaaaaao",
+      ".ooooooooooo"
+    ],
+    "inks": {
+      "o": "#2c303d",
+      "a": "#c9ced9",
+      "k": "#3f8f6a",
+      "h": "#2c303d"
+    }
+  },
+  {
+    "id": "jar.fireflies",
+    "name": "A jar of fireflies",
+    "source": "gift",
+    "rows": [
+      ".oooooo.",
+      ".ollllo.",
+      ".oooooo.",
+      "oggggggo",
+      "ogfgggfo",
+      "ogggfggo",
+      "ogfggggo",
+      "oggggfgo",
+      "oggfgggo",
+      "oggggggo",
+      ".oooooo."
+    ],
+    "inks": {
+      "o": "#2c3a55",
+      "l": "#b98654",
+      "g": "#33466e",
+      "f": "#f6f08a"
+    }
+  },
+  {
+    "id": "honey.pot",
+    "name": "A small honey pot",
+    "source": "gift",
+    "rows": [
+      "...oooo...",
+      "..ollllo..",
+      ".oooooooo.",
+      "oahhaaaaao",
+      "oaahaaaaao",
+      "oabaaaaaao",
+      "oabaaaaaao",
+      ".oaaaaaao.",
+      "..oooooo.."
+    ],
+    "inks": {
+      "o": "#5a3410",
+      "l": "#8f6238",
+      "a": "#d98a2a",
+      "h": "#ffd76a",
+      "b": "#f3b24a"
+    }
+  },
+  {
+    "id": "streak.3",
+    "name": "A plain ribbon",
+    "source": "streak",
+    "rows": [
+      "............",
+      "..oo....oo..",
+      ".oaao..oaao.",
+      ".oabaooabao.",
+      ".oabbkkbbao.",
+      "..oabkkbao..",
+      ".oabbkkbbao.",
+      ".oabaooabao.",
+      ".oaao..oaao.",
+      "..oo....oo..",
+      "............",
+      "............"
+    ],
+    "inks": {
+      "o": "#2b3350",
+      "a": "#8d97b5",
+      "b": "#c3cbe0",
+      "k": "#6b7699"
+    }
+  },
+  {
+    "id": "streak.7",
+    "name": "A honey-yellow ribbon",
+    "source": "streak",
+    "rows": [
+      "............",
+      "..oo....oo..",
+      ".oaao..oaao.",
+      ".oabaooabao.",
+      ".oabbkkbbao.",
+      "..oabkkbao..",
+      ".oabbkkbbao.",
+      ".oabaooabao.",
+      ".oaao..oaao.",
+      "..oo....oo..",
+      "............",
+      "............"
+    ],
+    "inks": {
+      "o": "#5e450c",
+      "a": "#ffe08a",
+      "b": "#fff3c4",
+      "k": "#e0b54a"
+    }
+  },
+  {
+    "id": "streak.14",
+    "name": "A rose ribbon",
+    "source": "streak",
+    "rows": [
+      "............",
+      "..oo....oo..",
+      ".oaao..oaao.",
+      ".oabaooabao.",
+      ".oabbkkbbao.",
+      "..oabkkbao..",
+      ".oabbkkbbao.",
+      ".oabaooabao.",
+      ".oaao..oaao.",
+      "..oo....oo..",
+      "............",
+      "............"
+    ],
+    "inks": {
+      "o": "#551a22",
+      "a": "#f29a92",
+      "b": "#ffd0cb",
+      "k": "#d9736b"
+    }
+  },
+  {
+    "id": "streak.30",
+    "name": "A jade ribbon",
+    "source": "streak",
+    "rows": [
+      "............",
+      "..oo....oo..",
+      ".oaao..oaao.",
+      ".oabaooabao.",
+      ".oabbkkbbao.",
+      "..oabkkbao..",
+      ".oabbkkbbao.",
+      ".oabaooabao.",
+      ".oaao..oaao.",
+      "..oo....oo..",
+      "............",
+      "............"
+    ],
+    "inks": {
+      "o": "#1c4526",
+      "a": "#9ee6a8",
+      "b": "#d6f7da",
+      "k": "#6fc27d"
+    }
+  },
+  {
+    "id": "streak.60",
+    "name": "A sea-blue ribbon",
+    "source": "streak",
+    "rows": [
+      "............",
+      "..oo....oo..",
+      ".oaao..oaao.",
+      ".oabaooabao.",
+      ".oabbkkbbao.",
+      "..oabkkbao..",
+      ".oabbkkbbao.",
+      ".oabaooabao.",
+      ".oaao..oaao.",
+      "..oo....oo..",
+      "............",
+      "............"
+    ],
+    "inks": {
+      "o": "#173a5c",
+      "a": "#8ccfff",
+      "b": "#d2ecff",
+      "k": "#5ea9e0"
+    }
+  },
+  {
+    "id": "streak.100",
+    "name": "A moon-white ribbon",
+    "source": "streak",
+    "rows": [
+      "............",
+      "..oo....oo..",
+      ".oaao..oaao.",
+      ".oabaooabao.",
+      ".oabbkkbbao.",
+      "..oabkkbao..",
+      ".oabbkkbbao.",
+      ".oabaooabao.",
+      ".oaao..oaao.",
+      "..oo....oo..",
+      "............",
+      "............"
+    ],
+    "inks": {
+      "o": "#4c5078",
+      "a": "#e9ecff",
+      "b": "#ffffff",
+      "k": "#b9bedf"
+    }
+  },
+  {
+    "id": "project.fountain",
+    "name": "A cup of the first water",
+    "source": "project",
+    "rows": [
+      "............",
+      "............",
+      ".oooooooo...",
+      ".owwwwwwo...",
+      ".obbbbbbooo.",
+      ".occcccco.o.",
+      ".occcccco.o.",
+      ".occccccooo.",
+      ".occcccco...",
+      "..oooooo....",
+      "............",
+      "............"
+    ],
+    "inks": {
+      "o": "#3d4660",
+      "w": "#bfe6ff",
+      "b": "#5aa7e0",
+      "c": "#c9ced9"
+    }
+  },
+  {
+    "id": "project.windmill",
+    "name": "A twist of the first flour",
+    "source": "project",
+    "rows": [
+      "............",
+      "...oo..oo...",
+      "..offooffo..",
+      "...otttto...",
+      "..offffffo..",
+      ".offffffffo.",
+      ".offwwffffo.",
+      ".offwwffffo.",
+      ".offffffffo.",
+      ".offffffffo.",
+      "..oooooooo..",
+      "............"
+    ],
+    "inks": {
+      "o": "#6b5a3a",
+      "f": "#e8dcc0",
+      "w": "#fff8e6",
+      "t": "#b0563f"
+    }
+  },
+  {
+    "id": "project.greenhouse",
+    "name": "A seedling in a pot",
+    "source": "project",
+    "rows": [
+      "............",
+      "..oo....oo..",
+      ".oggo..oggo.",
+      ".ogggoogggo.",
+      "..oggssggo..",
+      ".....ss.....",
+      ".oooooooooo.",
+      ".oppppppppo.",
+      "..oppppppo..",
+      "..oppppppo..",
+      "...oooooo...",
+      "............"
+    ],
+    "inks": {
+      "o": "#3a3a22",
+      "g": "#6fbf5a",
+      "s": "#4f8f3f",
+      "p": "#c9703f"
+    }
+  }
+]

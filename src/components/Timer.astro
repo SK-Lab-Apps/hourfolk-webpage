@@ -1,0 +1,188 @@
+---
+/**
+ * Timer — a focus timer that runs in the browser, made to feel like the app's
+ * lantern mode: the night, a lantern that grows brighter as the minutes pass,
+ * the time left, and very little else.
+ *
+ * The page works with JavaScript off: the length is shown, the controls are
+ * not, and a line says why. Everything the script needs is in the markup:
+ *   - the length, and (with `choose`) the lengths a visitor may pick;
+ *   - how long the lantern takes to reach its brightest, as in the app;
+ *   - what each length pays in the app, least and most, straight from the
+ *     sync (src/data/app/glow.json): the script never works the rule out.
+ *
+ * What a session would have earned in the app, and the way to the App Store,
+ * are shown only once the timer has run out, in the page, never as a pop-up.
+ * The sound is off until the visitor presses its button, and nothing is kept:
+ * no cookie, no storage.
+ */
+import Lantern from '@/components/Lantern.astro';
+import StoreButton from '@/components/StoreButton.astro';
+import { PRICE_LINE, SITE_NAME, type Campaign } from '@/config';
+import { glow, paysFor, session } from '@/lib/app-data';
+import { clock, lengthInWords } from '@/lib/text';
+
+interface Props {
+  /** The length it opens on, in minutes. */
+  minutes: number;
+  /** Let the visitor pick a length: the app's quick choices, or any whole number it allows. */
+  choose?: boolean;
+  ct: Campaign;
+}
+const { minutes, choose = false, ct } = Astro.props;
+const first = paysFor(minutes);
+// [least, most] for each length this page can run.
+const pays = Object.fromEntries((choose ? glow.pays : [first]).map((row) => [row.minutes, [row.least, row.most]]));
+const cells = clock(minutes * 60).split('');
+---
+<section
+  class="timer"
+  aria-label={`${lengthInWords(minutes)} focus timer`}
+  data-timer
+  data-minutes={minutes}
+  data-min={session.minMinutes}
+  data-max={session.maxMinutes}
+  data-full-at={session.lanternFullAtMinute}
+  data-chime="/sounds/chime.wav"
+  data-pays={JSON.stringify(pays)}
+>
+  <div class="timer-lantern">
+    <Lantern size={6} light={0} lit={false} flicker />
+  </div>
+
+  <p class="timer-state label" data-state>{lengthInWords(minutes)}</p>
+  <p class="timer-time" role="timer" aria-live="off" data-time aria-label={`${lengthInWords(minutes)} left`}>
+    {cells.map((cell) => <span class={cell === ':' ? 'colon' : 'digit'} aria-hidden="true">{cell}</span>)}
+  </p>
+  <p class="sr-only" role="status" aria-live="polite" data-says></p>
+
+  {choose && (
+    <fieldset class="timer-lengths needs-js">
+      <legend class="sr-only">How long</legend>
+      <div class="chips">
+        {session.quickLengths.map((length) => (
+          <label class="chip">
+            <input type="radio" name="length" value={length} checked={length === minutes} />
+            <span>{length}<span class="sr-only"> minutes</span></span>
+          </label>
+        ))}
+        <label class="other">
+          <span>or</span>
+          <input type="number" name="other" min={session.minMinutes} max={session.maxMinutes} step="1" inputmode="numeric" placeholder="min" aria-label={`Any whole number of minutes from ${session.minMinutes} to ${session.maxMinutes}`} />
+        </label>
+      </div>
+    </fieldset>
+  )}
+
+  <div class="timer-controls needs-js">
+    <button type="button" class="btn btn-amber timer-go" data-go aria-label="Light the lantern: start the timer">Light the lantern</button>
+    <button type="button" class="btn" data-reset hidden>Reset</button>
+    <button type="button" class="btn" data-sound aria-pressed="false">Sound at the end: off</button>
+  </div>
+  <p class="timer-keys needs-js">Space starts and pauses. R resets.</p>
+
+  <noscript>
+    <p class="timer-nojs">The timer counts with JavaScript, which is switched off in this browser. The rest of this page does not need it.</p>
+  </noscript>
+
+  <div class="timer-done plaque plaque-lit" data-done hidden>
+    <p class="label label-amber">The lantern burned to the end</p>
+    <p class="done-says">
+      In {SITE_NAME}, those <span data-done-length>{lengthInWords(minutes)}</span> would have been at least
+      <strong data-done-least>{first.least.toLocaleString('en-US')}</strong> Glow for your village, and up to
+      <strong data-done-most>{first.most.toLocaleString('en-US')}</strong> with a happy one.
+    </p>
+    <p class="done-what">{SITE_NAME} is this timer with a small pixel village living on it. {PRICE_LINE}</p>
+    <div class="done-actions">
+      <StoreButton ct={ct} />
+      <button type="button" class="btn" data-again>Light it again</button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .timer {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    text-align: center;
+    padding-block: 1rem 2rem;
+  }
+  /*
+   * The lantern's box is fixed, so the page does not move when it is lit. Its size is a whole number of
+   * pixels for each square of the drawing: four on a phone, six on a wider screen, eight where there is
+   * also the height for it, so the button that starts the timer is on the first screen everywhere.
+   */
+  .timer-lantern { height: 176px; width: 176px; display: grid; place-items: center; }
+  .timer-lantern :global(.lantern) { width: 176px; height: 176px; }
+  .timer-state { margin: 0; min-height: 1.3em; }
+  /* Numerals are set in the system face, as the app's are: the pixel face's 5 reads as an S. */
+  .timer-time {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: clamp(4.5rem, 23vw, 8rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-ink);
+    white-space: nowrap;
+  }
+  /* Each digit has a box of one width, whatever the face, so nothing jumps as they change. */
+  .digit { display: inline-block; min-width: 0.6em; text-align: center; }
+  .colon { display: inline-block; width: 0.32em; text-align: center; color: var(--color-amber); position: relative; top: -0.06em; }
+  .timer[data-phase='running'] .timer-time, .timer[data-phase='done'] .timer-time { color: var(--color-amber-light); }
+
+  .timer-lengths { border: 0; margin: 0.5rem 0 0; padding: 0; min-width: 0; }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.625rem; padding: var(--px); }
+  .chip { position: relative; display: inline-flex; }
+  .chip input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; }
+  .chip > span {
+    display: inline-grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; padding: 0 0.625rem;
+    font-family: var(--font-display); font-weight: 500; font-size: 1.0625rem; font-variant-ligatures: none;
+    color: var(--color-ink); background: var(--color-panel);
+    box-shadow: -2px 0 0 0 var(--color-edge), 2px 0 0 0 var(--color-edge), 0 -2px 0 0 var(--color-edge), 0 2px 0 0 var(--color-edge);
+  }
+  .chip input:hover + span { background: var(--color-panel-raised); }
+  .chip input:checked + span { background: var(--color-amber); color: var(--color-on-amber); font-weight: 700; }
+  .chip input:focus-visible + span { outline: 3px solid var(--color-amber-light); outline-offset: 3px; }
+  .chip input:disabled + span { opacity: 0.45; }
+  .other { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--color-ink-soft); font-size: 0.9375rem; }
+  .other input {
+    width: 4.75rem; min-height: 2.75rem; padding: 0 0.5rem; border: 0; text-align: center;
+    font: inherit; font-size: 1.0625rem; color: var(--color-ink); background: var(--color-well);
+    box-shadow: -2px 0 0 0 var(--color-line), 2px 0 0 0 var(--color-line), 0 -2px 0 0 var(--color-line), 0 2px 0 0 var(--color-line);
+  }
+  .other input::placeholder { color: var(--color-ink-faint); }
+  .other input:disabled { opacity: 0.45; }
+
+  .timer-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.875rem; margin-top: 0.75rem; padding: var(--px); }
+  .timer-go { min-width: 13.5rem; min-height: 3.25rem; font-size: 1.1875rem; }
+  .timer-keys { margin: 0.25rem 0 0; color: var(--color-ink-faint); font-size: 0.875rem; }
+  .timer-nojs { margin: 0.5rem auto 0; max-width: 30rem; color: var(--color-ink-soft); }
+
+  .timer-done { margin-top: 1.5rem; max-width: 34rem; padding: 1.25rem 1.375rem 1.5rem; text-align: left; display: grid; gap: 0.75rem; }
+  .timer-done p { margin: 0; }
+  .done-says { font-size: 1.1875rem; line-height: 1.5; color: var(--color-ink); text-wrap: pretty; }
+  .done-says strong { color: var(--color-amber-light); font-weight: 700; }
+  .done-what { color: var(--color-ink-soft); font-size: 1rem; }
+  .done-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.875rem 1rem; margin-top: 0.25rem; padding: var(--px); }
+
+  @media (min-width: 48rem) {
+    .timer-lantern { height: 264px; width: 264px; }
+    .timer-lantern :global(.lantern) { width: 264px; height: 264px; }
+  }
+  @media (min-width: 48rem) and (min-height: 60rem) {
+    .timer-lantern { height: 352px; width: 352px; }
+    .timer-lantern :global(.lantern) { width: 352px; height: 352px; }
+  }
+</style>
+
+<style is:global>
+  /* What only a script can work is not shown without one. */
+  html:not(.js) .needs-js { display: none; }
+</style>
+
+<script>
+  import '@/scripts/timer';
+</script>

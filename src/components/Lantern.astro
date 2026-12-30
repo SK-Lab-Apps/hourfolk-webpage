@@ -1,0 +1,77 @@
+---
+/**
+ * Lantern — the lantern drawn for this site (src/content/art.ts), with its glow.
+ *
+ * How bright it is comes from one number, `--light`, from 0 to 1: the glass
+ * warms from a banked amber to its brightest, and the rings of glow round it
+ * fill in. The timer sets it as the minutes pass; elsewhere it is fixed by the
+ * `light` prop. `lit={false}` is the lantern before it is lit: dark glass and
+ * no flame.
+ *
+ * `size` is CSS pixels for each square of the drawing: a whole number, so the
+ * picture is never smoothed. Decoration: the words beside it say what it means.
+ */
+import { FLAME, FLAME_INKS, FLAME_LEANING, GLASS_AT, LANTERN, LANTERN_INKS } from '@/content/art';
+import { discPath, pixelPaths, pixelSize } from '@/lib/pixels';
+
+interface Props {
+  size?: number;
+  /** How bright, 0 to 1, until a script says otherwise. */
+  light?: number;
+  lit?: boolean;
+  /** Whether the flame moves (never under reduced motion). */
+  flicker?: boolean;
+  class?: string;
+}
+const { size = 6, light = 1, lit = true, flicker = false, class: cls } = Astro.props;
+if (!Number.isInteger(size) || size < 1) throw new Error(`Lantern: size must be a whole number, got ${size}`);
+
+const art = pixelSize(LANTERN);
+// Room round the lantern for its glow, in squares: the rings are centred on the middle of the glass.
+const VIEW = 44;
+const dx = (VIEW - art.w) / 2;
+const dy = 8;
+const cx = dx + art.w / 2;
+const cy = dy + GLASS_AT.y + FLAME.length / 2;
+const rings = [20, 16, 12, 8].map((radius, i) => ({ d: discPath(cx, cy, radius), i }));
+const body = pixelPaths(LANTERN, LANTERN_INKS, dx, dy);
+const flame = pixelPaths(FLAME, FLAME_INKS, dx + GLASS_AT.x, dy + GLASS_AT.y);
+const leaning = pixelPaths(FLAME_LEANING, FLAME_INKS, dx + GLASS_AT.x, dy + GLASS_AT.y);
+---
+<svg
+  class:list={['lantern', cls, { 'is-lit': lit, 'is-flickering': flicker }]}
+  style={`--light:${light}`}
+  viewBox={`0 0 ${VIEW} ${VIEW}`}
+  width={VIEW * size}
+  height={VIEW * size}
+  shape-rendering="crispEdges"
+  aria-hidden="true"
+  focusable="false"
+  data-lantern
+>
+  <g class="lantern-glow">
+    {rings.map((ring) => <path d={ring.d} class={`ring ring-${ring.i}`} />)}
+  </g>
+  {body.map((path) => <path d={path.d} fill={path.fill} class={path.key === 'g' ? 'glass' : undefined} />)}
+  <g class="flame flame-a">{flame.map((path) => <path d={path.d} fill={path.fill} />)}</g>
+  <g class="flame flame-b">{leaning.map((path) => <path d={path.d} fill={path.fill} />)}</g>
+</svg>
+
+<style>
+  .lantern { max-width: none; flex: none; overflow: visible; }
+  /* The glow: four blocky rings in amber, each a little of the light; where they overlap it is brightest. */
+  .ring { fill: var(--color-amber); fill-opacity: 0; }
+  .is-lit .ring { fill-opacity: calc(0.025 + var(--light) * 0.06); }
+  .is-lit .ring-3 { fill-opacity: calc(0.04 + var(--light) * 0.1); }
+  /* The glass: dark until lit, then from a banked amber to its brightest. */
+  .glass { fill: var(--color-panel-raised); }
+  .is-lit .glass { fill: color-mix(in srgb, var(--color-amber-light) calc(var(--light) * 100%), var(--color-kindled)); }
+  .flame { display: none; }
+  .is-lit .flame-a { display: inline; }
+  @media (prefers-reduced-motion: no-preference) {
+    .is-lit.is-flickering .flame-a { animation: lantern-flame-a 1.6s steps(1, end) infinite; }
+    .is-lit.is-flickering .flame-b { display: inline; animation: lantern-flame-b 1.6s steps(1, end) infinite; }
+  }
+  @keyframes lantern-flame-a { 0%, 100% { opacity: 1; } 55%, 80% { opacity: 0; } }
+  @keyframes lantern-flame-b { 0%, 100% { opacity: 0; } 55%, 80% { opacity: 1; } }
+</style>

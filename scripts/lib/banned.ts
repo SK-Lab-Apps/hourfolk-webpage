@@ -1,0 +1,110 @@
+/**
+ * banned.ts — the words and phrases the site never uses, and where each rule
+ * is relaxed. Used by scripts/check-content.ts (on what is written) and by
+ * scripts/check-dist.ts (on what every built page really says).
+ *
+ *   bun run check-content --list      # prints this list
+ *
+ * The rules they enforce are in CLAUDE.md, "Voice and scope":
+ *   guilt     never guilt, never fear, no shaming of phone use
+ *   promise   no promises about results, no hype
+ *   medical   no medical ground: nothing that diagnoses, treats or advises on a condition
+ *   claim     no ratings, reviews, user counts or "best"; no Android; no other focus apps by name
+ *
+ * A phrase is matched as whole words, in any case, with any space or hyphen
+ * between its words. Add to a list freely; take from one only with a reason
+ * written beside it.
+ */
+export type BannedKind = 'guilt' | 'promise' | 'medical' | 'claim';
+
+export const BANNED: Readonly<Record<BannedKind, readonly string[]>> = {
+  guilt: [
+    'wasting your life', 'waste your life', 'wasting your time', 'wasted your life',
+    'lazy', 'laziness', 'no excuses', 'ashamed', 'shame on', 'guilty', 'pathetic', 'loser', 'weak-willed',
+    'brain rot', 'rotting your brain', 'ruining your', 'destroying your', 'frying your', 'rewiring your brain',
+    'hijack', 'hijacks', 'hijacked', 'hijacking', 'zombie', 'slave to',
+    'addict', 'addicts', 'addicted', 'addiction', 'addictive',
+    'toxic', 'epidemic', 'crisis', 'before it is too late', "before it's too late", 'falling behind', 'left behind',
+  ],
+  promise: [
+    'guarantee', 'guarantees', 'guaranteed', 'proven to', 'scientifically proven', 'clinically proven',
+    'will double', 'double your', 'triple your', '10x', 'supercharge', 'supercharged', 'skyrocket',
+    'unlock your', 'unleash', 'hack', 'hacks', 'life-changing', 'change your life', 'transform your',
+    'instantly', 'effortless', 'effortlessly', 'never procrastinate again', 'in just',
+    'boost your productivity', 'laser focus', 'laser-focused', 'peak performance', 'superhuman',
+    'miracle', 'magic bullet', 'game-changer', 'game-changing', 'revolutionary', 'ultimate', 'secret to',
+  ],
+  medical: [
+    'adhd', 'attention deficit', 'anxiety', 'depression', 'depressed', 'insomnia', 'sleep disorder', 'disorder', 'disorders',
+    'diagnose', 'diagnosed', 'diagnosis', 'treatment', 'treatments', 'therapy', 'therapist', 'therapeutic',
+    'medication', 'medicine', 'medical', 'clinical', 'symptom', 'symptoms', 'cure', 'cures', 'cured',
+    'mental illness', 'mental health', 'burnout', 'neurodivergent', 'neurotypical', 'autism', 'autistic', 'ocd', 'ptsd', 'bipolar', 'trauma',
+  ],
+  claim: [
+    '#1', 'number one app', 'best focus app', 'best study app', 'best timer app', 'top-rated', 'award-winning',
+    'five-star', '5-star', 'star rating', 'out of 5', 'user reviews', 'customer reviews', 'testimonial', 'testimonials',
+    'users love', 'loved by', 'trusted by', 'join thousands', 'join millions', 'thousands of users', 'millions of users', 'million users', 'million downloads',
+    // Other focus apps are never named or compared with.
+    'focus keeper', 'pomofocus', 'tomato timer', 'marinara timer', 'pomodone', 'focusmate', 'habitica', 'rescuetime', 'cold turkey',
+    'study bunny', 'flipd', 'focus plant', 'focus flight', 'screenzen', 'toggl', 'forest app', 'forest: stay focused',
+  ],
+};
+
+/**
+ * Until there is a Play listing (GOOGLE_PLAY_URL in src/config.ts), Android is not mentioned at all: the
+ * site never says it is coming. Once there is one, these two are allowed.
+ */
+export const PLAY_WORDS: readonly string[] = ['android', 'google play'];
+
+/**
+ * The name of the 25-minute technique is a registered trademark. It is never
+ * used to describe Hourfolk, as a label on the timer, or as our brand in a
+ * title. Until the owner says which one guide may explain the technique by
+ * name (with its originator credited), the word appears nowhere in our own
+ * words. The one exception is the exact title of a paper we cite, which has to
+ * be given as it was published.
+ */
+export const TRADEMARK = 'pomodoro';
+
+/** Where the medical list does not apply: the two pages that say what the app is not, and the Terms behind them. */
+export const MEDICAL_ALLOWED_ROUTES: ReadonlySet<string> = new Set(['/terms', '/support']);
+export const MEDICAL_ALLOWED_FILES: ReadonlySet<string> = new Set(['src/content/legal.ts', 'src/pages/support.astro']);
+
+const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const pattern = (phrase: string) => new RegExp(`(^|[^a-z0-9])(${phrase.split(/[\s-]+/).map(escape).join('[\\s-]+')})(?![a-z0-9])`, 'gi');
+const PATTERNS = (Object.keys(BANNED) as BannedKind[]).flatMap((kind) => BANNED[kind].map((phrase) => ({ kind, phrase, re: pattern(phrase) })));
+const PLAY_PATTERNS = PLAY_WORDS.map((phrase) => ({ kind: 'claim' as const, phrase, re: pattern(phrase) }));
+const TRADEMARK_RE = new RegExp(TRADEMARK, 'gi');
+
+export type Hit = { kind: BannedKind | 'trademark'; phrase: string; near: string };
+
+/**
+ * Every banned phrase in a stretch of text. `skip` leaves whole lists out (the medical one, on the pages
+ * that may use it); `play: true` says there is a Play listing, so Android may be named.
+ */
+export function findBanned(text: string, skip: readonly BannedKind[] = [], opts: { trademark?: boolean; play?: boolean } = {}): Hit[] {
+  const hits: Hit[] = [];
+  const near = (index: number, length: number) => text.slice(Math.max(0, index - 40), index + length + 40).replace(/\s+/g, ' ').trim();
+  for (const { kind, phrase, re } of [...PATTERNS, ...(opts.play ? [] : PLAY_PATTERNS)]) {
+    if (skip.includes(kind)) continue;
+    re.lastIndex = 0;
+    for (let m = re.exec(text); m; m = re.exec(text)) hits.push({ kind, phrase, near: near(m.index, m[0].length) });
+  }
+  if (opts.trademark !== false) {
+    TRADEMARK_RE.lastIndex = 0;
+    for (let m = TRADEMARK_RE.exec(text); m; m = TRADEMARK_RE.exec(text)) hits.push({ kind: 'trademark', phrase: TRADEMARK, near: near(m.index, m[0].length) });
+  }
+  return hits;
+}
+
+export const describeHit = (hit: Hit): string =>
+  hit.kind === 'trademark' ? `the trademarked name "${hit.phrase}" (allowed only in the title of a cited paper) near: …${hit.near}…` : `banned ${hit.kind} phrase "${hit.phrase}" near: …${hit.near}…`;
+
+/** The whole list, for showing to a person. */
+export function listBanned(): string {
+  const lines = (Object.keys(BANNED) as BannedKind[]).map((kind) => `${kind} (${BANNED[kind].length}):\n  ${BANNED[kind].join(', ')}`);
+  lines.push(`until there is a Play listing:\n  ${PLAY_WORDS.join(', ')}`);
+  lines.push(`trademark:\n  ${TRADEMARK} (anywhere but the title of a cited paper)`);
+  lines.push(`the medical list is not applied to: ${[...MEDICAL_ALLOWED_ROUTES].join(', ')}`);
+  return lines.join('\n\n');
+}

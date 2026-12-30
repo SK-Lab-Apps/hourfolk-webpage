@@ -1,0 +1,970 @@
+{
+  "start": {
+    "glow": 250,
+    "porridge": 6,
+    "founders": 3,
+    "lanternLevel": 1,
+    "founderRerolls": 3
+  },
+  "villagers": {
+    "founders": 3,
+    "max": 8,
+    "diaryKeeps": 50
+  },
+  "inviteCosts": [
+    1500,
+    3000,
+    5000,
+    8000,
+    12000
+  ],
+  "needs": {
+    "bellyPerHour": -4,
+    "restPerHourAwake": -5,
+    "cheerPerHour": -3,
+    "awayFloor": {
+      "belly": 10,
+      "cheer": 25
+    }
+  },
+  "mood": {
+    "base": 50,
+    "bands": {
+      "bright": 75,
+      "steady": 40,
+      "dim": 20
+    }
+  },
+  "traits": [
+    {
+      "id": "cheerful",
+      "name": "Cheerful",
+      "says": "Sees the bright side. Mood +5.",
+      "opposite": "grumbler"
+    },
+    {
+      "id": "grumbler",
+      "name": "Grumbler",
+      "says": "Finds something to grumble about. Mood -5.",
+      "opposite": "cheerful"
+    },
+    {
+      "id": "night_owl",
+      "name": "Night Owl",
+      "says": "Up late and slow to rise.",
+      "opposite": "early_bird"
+    },
+    {
+      "id": "early_bird",
+      "name": "Early Bird",
+      "says": "Asleep early, up before the rest.",
+      "opposite": "night_owl"
+    },
+    {
+      "id": "chatterbox",
+      "name": "Chatterbox",
+      "says": "Chats often and gets more from it. Feels it when there is nobody to talk to.",
+      "opposite": "shy"
+    },
+    {
+      "id": "shy",
+      "name": "Shy",
+      "says": "Chats less, and does not mind being alone.",
+      "opposite": "chatterbox"
+    },
+    {
+      "id": "hothead",
+      "name": "Hothead",
+      "says": "When it all gets too much: stomps, argues, kicks the bucket.",
+      "opposite": "tender"
+    },
+    {
+      "id": "tender",
+      "name": "Tender",
+      "says": "When it all gets too much: goes quiet, cries by the pond.",
+      "opposite": "hothead"
+    },
+    {
+      "id": "foodie",
+      "name": "Foodie",
+      "says": "A good meal counts double. Porridge is only porridge.",
+      "opposite": null
+    },
+    {
+      "id": "bookworm",
+      "name": "Bookworm",
+      "says": "Gets more from quiet fun.",
+      "opposite": null
+    },
+    {
+      "id": "tinkerer",
+      "name": "Tinkerer",
+      "says": "Happiest after a good session of work. +3 when the lantern burns bright.",
+      "opposite": null
+    },
+    {
+      "id": "dreamer",
+      "name": "Dreamer",
+      "says": "Wanders to the edge of the fog, and sometimes comes back with something.",
+      "opposite": null
+    }
+  ],
+  "relations": {
+    "friendAt": 40,
+    "rivalAt": -30,
+    "countedChatEveryMinutes": [
+      40,
+      90
+    ],
+    "chatCheer": 5,
+    "friendChatCheer": 8,
+    "goodChat": {
+      "clash": 1,
+      "plain": 3,
+      "click": 5
+    },
+    "argument": -9,
+    "argumentChance": 0.07,
+    "argumentIfClash": 0.12,
+    "argumentIfRivals": 0.25,
+    "argumentIfLowMood": 0.12,
+    "sharedMeal": 2,
+    "comfort": 10,
+    "lonelyAfterHours": 6,
+    "lonelyCheer": -8,
+    "jokeChance": 0.2
+  },
+  "hearts": {
+    "count": 5,
+    "at": [
+      45,
+      150,
+      360,
+      720,
+      1300
+    ]
+  },
+  "wishes": [
+    {
+      "id": "minutes",
+      "says": "{n} minutes today"
+    },
+    {
+      "id": "long",
+      "says": "one session of {n} minutes"
+    },
+    {
+      "id": "twice",
+      "says": "{n} sessions today"
+    },
+    {
+      "id": "early",
+      "says": "a session before noon"
+    },
+    {
+      "id": "late",
+      "says": "a session this evening"
+    }
+  ],
+  "lantern": [
+    {
+      "level": 1,
+      "cost": 0,
+      "radiusTiles": 7,
+      "uncovers": "The lantern green"
+    },
+    {
+      "level": 2,
+      "cost": 1000,
+      "radiusTiles": 10,
+      "uncovers": "A pond"
+    },
+    {
+      "level": 3,
+      "cost": 3000,
+      "radiusTiles": 13,
+      "uncovers": "An overgrown orchard"
+    },
+    {
+      "level": 4,
+      "cost": 7000,
+      "radiusTiles": 16,
+      "uncovers": "A ruined watchtower"
+    },
+    {
+      "level": 5,
+      "cost": 15000,
+      "radiusTiles": 19,
+      "uncovers": "Standing stones with a faint light of their own"
+    }
+  ],
+  "lights": [
+    {
+      "id": "amber",
+      "name": "Amber",
+      "swatch": "#f3c56b",
+      "streak": 0
+    },
+    {
+      "id": "honey",
+      "name": "Honey",
+      "swatch": "#ffe08a",
+      "streak": 7
+    },
+    {
+      "id": "rose",
+      "name": "Rose",
+      "swatch": "#f29a92",
+      "streak": 14
+    },
+    {
+      "id": "jade",
+      "name": "Jade",
+      "swatch": "#9ee6a8",
+      "streak": 30
+    },
+    {
+      "id": "sea",
+      "name": "Sea",
+      "swatch": "#8ccfff",
+      "streak": 60
+    },
+    {
+      "id": "moon",
+      "name": "Moon",
+      "swatch": "#e9ecff",
+      "streak": 100
+    }
+  ],
+  "milestones": [
+    {
+      "days": 3,
+      "name": "Three in a row",
+      "keepsake": "streak.3",
+      "light": null
+    },
+    {
+      "days": 7,
+      "name": "A week of light",
+      "keepsake": "streak.7",
+      "light": "honey"
+    },
+    {
+      "days": 14,
+      "name": "A fortnight",
+      "keepsake": "streak.14",
+      "light": "rose"
+    },
+    {
+      "days": 30,
+      "name": "A month of light",
+      "keepsake": "streak.30",
+      "light": "jade"
+    },
+    {
+      "days": 60,
+      "name": "Sixty lanterns",
+      "keepsake": "streak.60",
+      "light": "sea"
+    },
+    {
+      "days": 100,
+      "name": "The hundredth night",
+      "keepsake": "streak.100",
+      "light": "moon"
+    }
+  ],
+  "projects": [
+    {
+      "id": "fountain",
+      "name": "The fountain",
+      "what": "a fountain",
+      "minutes": 240
+    },
+    {
+      "id": "windmill",
+      "name": "The windmill",
+      "what": "a windmill",
+      "minutes": 900
+    },
+    {
+      "id": "greenhouse",
+      "name": "The greenhouse",
+      "what": "a greenhouse",
+      "minutes": 1800
+    }
+  ],
+  "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+  ],
+  "away": {
+    "coarseAfterMinutes": 5,
+    "stepMinutes": 5,
+    "capHours": 48,
+    "cardAfterHours": 3,
+    "highlightsMost": 4,
+    "highlightsLeast": 2,
+    "countsAsOpeningAfterMinutes": 30
+  },
+  "story": {
+    "mostADay": 3,
+    "titles": [
+      "Someone at the edge of the fog",
+      "A lost sheep",
+      "First frost",
+      "The lantern festival",
+      "A birthday, probably",
+      "A storm",
+      "A strange light in the Drift",
+      "A travelling peddler",
+      "A song",
+      "A shooting star",
+      "Mushrooms",
+      "Tenants",
+      "A tall tale",
+      "The matter of the boot",
+      "The fog was humming",
+      "The garden came good",
+      "A kite",
+      "A cat",
+      "Snow",
+      "Half a map",
+      "A truce",
+      "Something from a pocket",
+      "Left at the lantern",
+      "Out of the shallows",
+      "Three evenings' work",
+      "A thing or a tale",
+      "A small speech",
+      "Pockets",
+      "Put right",
+      "Across the grass",
+      "Wrapped in a leaf",
+      "Which hand?",
+      "From the two of them",
+      "From the bottom of a boot",
+      "What the thaw left",
+      "The whole edge of the light",
+      "Finders givers",
+      "Under the snow",
+      "The last slice",
+      "A race round the pond",
+      "A duet",
+      "The knot",
+      "A bet about the weather",
+      "After you",
+      "A secret",
+      "Snowballs",
+      "The hat",
+      "Asleep sitting up",
+      "Whistling",
+      "Naming the stars",
+      "Two at one job",
+      "Two stews",
+      "Stuck",
+      "Captain",
+      "The good spoon",
+      "Dancing",
+      "Under one coat",
+      "The first swallow",
+      "Mud",
+      "Blossom",
+      "Ducklings",
+      "The longest evening",
+      "Fireflies",
+      "A hot day",
+      "Brambles",
+      "Harvest",
+      "Geese",
+      "Thick fog",
+      "The pond has frozen",
+      "Icicles",
+      "The longest night",
+      "A long rain",
+      "An echo",
+      "A rainbow",
+      "An owl",
+      "A yellow moon"
+    ]
+  },
+  "thoughts": [
+    {
+      "id": "slept_ground",
+      "text": "Slept on the ground",
+      "mood": -8,
+      "hours": 10
+    },
+    {
+      "id": "slept_well",
+      "text": "Slept well",
+      "mood": 4,
+      "hours": 10
+    },
+    {
+      "id": "slept_royal",
+      "text": "Slept like royalty",
+      "mood": 8,
+      "hours": 10
+    },
+    {
+      "id": "hearty_stew",
+      "text": "Hearty stew",
+      "mood": 4,
+      "hours": 8
+    },
+    {
+      "id": "proper_feast",
+      "text": "A proper feast",
+      "mood": 8,
+      "hours": 12
+    },
+    {
+      "id": "porridge_again",
+      "text": "Porridge again",
+      "mood": -2,
+      "hours": 6
+    },
+    {
+      "id": "berries",
+      "text": "Scraped by on berries",
+      "mood": -6,
+      "hours": 8
+    },
+    {
+      "id": "good_chat",
+      "text": "Had a good chat with {name}",
+      "mood": 3,
+      "hours": 6
+    },
+    {
+      "id": "argued",
+      "text": "Argued with {name}",
+      "mood": -4,
+      "hours": 6
+    },
+    {
+      "id": "lonely",
+      "text": "Nobody to talk to",
+      "mood": -3,
+      "hours": 4
+    },
+    {
+      "id": "had_fun",
+      "text": "Had a good time",
+      "mood": 2,
+      "hours": 4
+    },
+    {
+      "id": "lantern_bright",
+      "text": "The lantern burned bright today",
+      "mood": 5,
+      "hours": 12
+    },
+    {
+      "id": "lantern_early",
+      "text": "The lantern went out early",
+      "mood": -2,
+      "hours": 2
+    },
+    {
+      "id": "tinkered",
+      "text": "Got some good tinkering done",
+      "mood": 3,
+      "hours": 12
+    },
+    {
+      "id": "feels_better",
+      "text": "Feels a bit better",
+      "mood": 10,
+      "hours": 6
+    },
+    {
+      "id": "comforted",
+      "text": "{name} was kind to me",
+      "mood": 5,
+      "hours": 8
+    },
+    {
+      "id": "was_kind",
+      "text": "Helped {name} through a rough patch",
+      "mood": 3,
+      "hours": 6
+    },
+    {
+      "id": "found_something",
+      "text": "Found something at the edge of the fog",
+      "mood": 4,
+      "hours": 8
+    },
+    {
+      "id": "pretty_village",
+      "text": "Pretty village",
+      "mood": 1,
+      "hours": 6
+    },
+    {
+      "id": "new_clothes",
+      "text": "Something new to wear",
+      "mood": 3,
+      "hours": 12
+    },
+    {
+      "id": "newcomer",
+      "text": "{name} has come to stay",
+      "mood": 2,
+      "hours": 12
+    },
+    {
+      "id": "wish_granted",
+      "text": "My wish came true",
+      "mood": 6,
+      "hours": 16
+    },
+    {
+      "id": "closer",
+      "text": "The keeper is a friend of mine",
+      "mood": 3,
+      "hours": 24
+    },
+    {
+      "id": "gave_gift",
+      "text": "Gave the keeper something",
+      "mood": 2,
+      "hours": 12
+    },
+    {
+      "id": "built_it",
+      "text": "We built something, all of us",
+      "mood": 6,
+      "hours": 24
+    },
+    {
+      "id": "sparred",
+      "text": "Sparred with {name}",
+      "mood": 3,
+      "hours": 8
+    },
+    {
+      "id": "shared_bite",
+      "text": "{name} shared a bite with me",
+      "mood": 3,
+      "hours": 8
+    },
+    {
+      "id": "gave_present",
+      "text": "Gave {name} a little something",
+      "mood": 3,
+      "hours": 12
+    },
+    {
+      "id": "got_present",
+      "text": "{name} gave me a little something",
+      "mood": 4,
+      "hours": 12
+    },
+    {
+      "id": "festival",
+      "text": "The lantern festival",
+      "mood": 8,
+      "hours": 24
+    },
+    {
+      "id": "saw_sheep",
+      "text": "A sheep came to visit",
+      "mood": 3,
+      "hours": 12
+    },
+    {
+      "id": "kind_deed",
+      "text": "Did a kind thing",
+      "mood": 4,
+      "hours": 12
+    },
+    {
+      "id": "first_frost",
+      "text": "First frost on the grass",
+      "mood": 2,
+      "hours": 12
+    },
+    {
+      "id": "birthday",
+      "text": "A birthday in the village",
+      "mood": 3,
+      "hours": 12
+    },
+    {
+      "id": "birthday_own",
+      "text": "My birthday was remembered",
+      "mood": 8,
+      "hours": 24
+    },
+    {
+      "id": "storm",
+      "text": "Sat out the storm together",
+      "mood": 3,
+      "hours": 12
+    },
+    {
+      "id": "strange_light",
+      "text": "Saw a strange light in the Drift",
+      "mood": 3,
+      "hours": 12
+    },
+    {
+      "id": "stayed_safe",
+      "text": "Safe by the lantern",
+      "mood": 2,
+      "hours": 8
+    },
+    {
+      "id": "song",
+      "text": "A new song in the village",
+      "mood": 3,
+      "hours": 12
+    },
+    {
+      "id": "wrote_song",
+      "text": "Wrote a song",
+      "mood": 6,
+      "hours": 24
+    },
+    {
+      "id": "shooting_star",
+      "text": "Saw a shooting star",
+      "mood": 3,
+      "hours": 12
+    },
+    {
+      "id": "tall_tale",
+      "text": "Heard a tall tale",
+      "mood": 2,
+      "hours": 8
+    },
+    {
+      "id": "cat",
+      "text": "There is a cat about",
+      "mood": 3,
+      "hours": 24
+    },
+    {
+      "id": "made_up",
+      "text": "Made it up with {name}",
+      "mood": 5,
+      "hours": 12
+    },
+    {
+      "id": "rare_thing",
+      "text": "Got something rare from the peddler",
+      "mood": 5,
+      "hours": 24
+    },
+    {
+      "id": "grumbled",
+      "text": "Nobody helped look for the boot",
+      "mood": -2,
+      "hours": 6
+    },
+    {
+      "id": "bird_nest",
+      "text": "Birds in the lantern eaves",
+      "mood": 2,
+      "hours": 12
+    },
+    {
+      "id": "snow",
+      "text": "Snow in the valley",
+      "mood": 3,
+      "hours": 12
+    },
+    {
+      "id": "kite",
+      "text": "Flew a kite",
+      "mood": 3,
+      "hours": 8
+    },
+    {
+      "id": "half_map",
+      "text": "Found half a map",
+      "mood": 3,
+      "hours": 12
+    },
+    {
+      "id": "mushrooms",
+      "text": "Mushrooms after the rain",
+      "mood": 2,
+      "hours": 8
+    },
+    {
+      "id": "wondered",
+      "text": "Wondered who is out there",
+      "mood": 1,
+      "hours": 6
+    },
+    {
+      "id": "took_pains",
+      "text": "Took pains over a present",
+      "mood": 3,
+      "hours": 12
+    },
+    {
+      "id": "told_story",
+      "text": "Told the keeper a long story",
+      "mood": 3,
+      "hours": 12
+    },
+    {
+      "id": "said_thanks",
+      "text": "Said a proper thank you",
+      "mood": 3,
+      "hours": 12
+    },
+    {
+      "id": "shared_secret",
+      "text": "Shares a secret with {name}",
+      "mood": 3,
+      "hours": 24
+    },
+    {
+      "id": "shared_slice",
+      "text": "Shared the last slice with {name}",
+      "mood": 3,
+      "hours": 8
+    },
+    {
+      "id": "raced",
+      "text": "Raced {name} round the pond",
+      "mood": 3,
+      "hours": 8
+    },
+    {
+      "id": "duet",
+      "text": "Sang a duet with {name}",
+      "mood": 4,
+      "hours": 12
+    },
+    {
+      "id": "knots",
+      "text": "Tied knots with {name}",
+      "mood": 2,
+      "hours": 8
+    },
+    {
+      "id": "weather_bet",
+      "text": "Had a bet on with {name}",
+      "mood": 2,
+      "hours": 8
+    },
+    {
+      "id": "won_bet",
+      "text": "Won a bet about the weather",
+      "mood": 3,
+      "hours": 8
+    },
+    {
+      "id": "snowballs",
+      "text": "A snowball fight",
+      "mood": 3,
+      "hours": 12
+    },
+    {
+      "id": "hat_treaty",
+      "text": "Came to terms with {name} over a hat",
+      "mood": 2,
+      "hours": 12
+    },
+    {
+      "id": "sat_up",
+      "text": "A late night by the lantern with {name}",
+      "mood": 3,
+      "hours": 8
+    },
+    {
+      "id": "whistled",
+      "text": "Whistling lessons with {name}",
+      "mood": 3,
+      "hours": 8
+    },
+    {
+      "id": "named_stars",
+      "text": "Named the stars with {name}",
+      "mood": 4,
+      "hours": 12
+    },
+    {
+      "id": "good_work",
+      "text": "A job well done with {name}",
+      "mood": 3,
+      "hours": 8
+    },
+    {
+      "id": "two_stews",
+      "text": "Two stews in one evening",
+      "mood": 3,
+      "hours": 8
+    },
+    {
+      "id": "lent_hand",
+      "text": "Got on with {name} better than expected",
+      "mood": 3,
+      "hours": 12
+    },
+    {
+      "id": "nickname",
+      "text": "Has a nickname now",
+      "mood": 2,
+      "hours": 24
+    },
+    {
+      "id": "found_spoon",
+      "text": "Found the good spoon with {name}",
+      "mood": 2,
+      "hours": 8
+    },
+    {
+      "id": "made_something",
+      "text": "Made something with my own hands",
+      "mood": 3,
+      "hours": 12
+    },
+    {
+      "id": "danced",
+      "text": "Danced with {name}",
+      "mood": 4,
+      "hours": 12
+    },
+    {
+      "id": "one_coat",
+      "text": "Shared a coat in the rain with {name}",
+      "mood": 3,
+      "hours": 8
+    },
+    {
+      "id": "first_swallow",
+      "text": "The swallows are back",
+      "mood": 3,
+      "hours": 12
+    },
+    {
+      "id": "stepping_stones",
+      "text": "Stepping stones on the pond path",
+      "mood": 2,
+      "hours": 12
+    },
+    {
+      "id": "mud_slide",
+      "text": "Slid down the pond path",
+      "mood": 3,
+      "hours": 8
+    },
+    {
+      "id": "blossom",
+      "text": "The orchard is in blossom",
+      "mood": 3,
+      "hours": 12
+    },
+    {
+      "id": "ducklings",
+      "text": "Ducklings on the pond",
+      "mood": 3,
+      "hours": 12
+    },
+    {
+      "id": "long_evening",
+      "text": "A long light evening",
+      "mood": 2,
+      "hours": 8
+    },
+    {
+      "id": "fireflies",
+      "text": "Fireflies in the long grass",
+      "mood": 3,
+      "hours": 12
+    },
+    {
+      "id": "swam",
+      "text": "A day at the pond",
+      "mood": 3,
+      "hours": 8
+    },
+    {
+      "id": "bramble_pie",
+      "text": "Bramble pie",
+      "mood": 3,
+      "hours": 8
+    },
+    {
+      "id": "harvest",
+      "text": "The harvest is in",
+      "mood": 4,
+      "hours": 24
+    },
+    {
+      "id": "geese",
+      "text": "Watched the geese go over",
+      "mood": 2,
+      "hours": 8
+    },
+    {
+      "id": "skated",
+      "text": "Slid across the frozen pond",
+      "mood": 3,
+      "hours": 8
+    },
+    {
+      "id": "ice_song",
+      "text": "The frozen pond sings",
+      "mood": 3,
+      "hours": 12
+    },
+    {
+      "id": "icicles",
+      "text": "Icicles on the lantern",
+      "mood": 2,
+      "hours": 12
+    },
+    {
+      "id": "long_night",
+      "text": "Stories on the longest night",
+      "mood": 3,
+      "hours": 12
+    },
+    {
+      "id": "long_rain",
+      "text": "Sat out a long rain together",
+      "mood": 2,
+      "hours": 12
+    },
+    {
+      "id": "echo",
+      "text": "The fog answered back",
+      "mood": 2,
+      "hours": 8
+    },
+    {
+      "id": "rainbow",
+      "text": "A rainbow over the pond",
+      "mood": 3,
+      "hours": 8
+    },
+    {
+      "id": "owl",
+      "text": "An owl keeps watch at night",
+      "mood": 2,
+      "hours": 24
+    },
+    {
+      "id": "yellow_moon",
+      "text": "A great yellow moon",
+      "mood": 2,
+      "hours": 8
+    }
+  ],
+  "pantryHolds": 30,
+  "map": {
+    "sizeTiles": 40,
+    "tilePixels": 16
+  }
+}

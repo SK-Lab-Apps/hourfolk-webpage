@@ -1,0 +1,126 @@
+---
+/**
+ * /learn/<slug> — a guide. The words are the MDX file; everything round them
+ * (the direct answer, the way to a timer of a fitting length, what to read
+ * next, the numbered sources) is put together here from its frontmatter.
+ *
+ * The one card about the app is inside the words, about 40% of the way down
+ * (<AppCard />). There is no second one at the foot.
+ */
+import { render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import GuideCard from '@/components/GuideCard.astro';
+import Sources from '@/components/Sources.astro';
+import MdxTable from '@/components/MdxTable.astro';
+import { TOPICS } from '@/content.config';
+import { DOMAIN, ROUTES, guidePath, type Campaign } from '@/config';
+import { allGuides, proseOf, timerHref, writtenGuides } from '@/lib/content';
+import { article, breadcrumbList, graph, organization, type Seo } from '@/lib/seo';
+import { formatDate, lengthInWords, readingMinutes, wordCount } from '@/lib/text';
+
+export async function getStaticPaths() {
+  return (await allGuides()).map((guide) => ({ params: { slug: guide.id }, props: { guide } }));
+}
+
+const { guide } = Astro.props;
+const { Content } = await render(guide);
+const d = guide.data;
+const ct: Campaign = `guide-${guide.id}`;
+Astro.locals.campaign = ct;
+
+const words = wordCount(proseOf(guide.body)) + wordCount(d.answer);
+const minutes = readingMinutes(words);
+const path = guidePath(guide.id);
+const ogImage = `${DOMAIN}/og/learn/${guide.id}.png`;
+const crumbs = [
+  { name: 'Home', path: ROUTES.home },
+  { name: 'Guides', path: ROUTES.learn },
+  { name: d.title, path },
+];
+const seo: Seo = {
+  title: d.seoTitle,
+  description: d.description,
+  path,
+  ogType: 'article',
+  ogImage,
+  ogImageAlt: `A guide to focusing: ${d.title}`,
+};
+const jsonld = [
+  graph([
+    organization(),
+    article({ headline: d.title, description: d.description, path, image: ogImage, datePublished: d.datePublished, dateModified: d.dateModified, wordCount: words, keywords: [d.query, ...d.keywords], section: TOPICS[d.topic] }),
+    breadcrumbList(crumbs),
+  ]),
+];
+const related = await writtenGuides(d.related);
+const timer = await timerHref(d.timer);
+---
+<Base seo={seo} jsonld={jsonld} current="learn">
+  <article>
+    <div class="wrap wrap-article head">
+      <Breadcrumbs items={crumbs} />
+      <header>
+        <p class="label label-amber">{TOPICS[d.topic]}</p>
+        <h1>{d.title}</h1>
+        <p class="dek">{d.dek}</p>
+        <p class="label">
+          Updated <time datetime={d.dateModified}>{formatDate(d.dateModified)}</time> · {minutes} min read
+        </p>
+      </header>
+
+      <div class="answer plaque plaque-lit">
+        <p class="label label-amber">The short answer</p>
+        <p class="answer-says">{d.answer}</p>
+      </div>
+
+      <div class="article body">
+        <Content components={{ table: MdxTable }} />
+      </div>
+
+      <aside class="try plaque" aria-labelledby="try">
+        <div>
+          <h2 id="try">Try it now</h2>
+          <p>A {lengthInWords(d.timer)} timer, in your browser. Nothing to sign up for.</p>
+        </div>
+        <a class="btn btn-amber" href={timer}>Open the {d.timer}-minute timer</a>
+      </aside>
+    </div>
+
+    {related.length > 0 && (
+      <section class="wrap wrap-article next" aria-labelledby="next">
+        <h2 id="next">Keep reading</h2>
+        <div class="cards">
+          {related.map((other) => <GuideCard guide={other} />)}
+        </div>
+      </section>
+    )}
+
+    <div class="wrap wrap-article foot">
+      <Sources sources={d.sources} />
+      <p class="published">First published <time datetime={d.datePublished}>{formatDate(d.datePublished)}</time>. If something here is wrong, <a href={ROUTES.support}>say so</a> and it will be checked against the source and put right.</p>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .head { padding-top: 1.5rem; }
+  header { display: grid; gap: 0.875rem; margin-block: 1.75rem 2rem; }
+  header p { margin: 0; }
+  h1 { margin: 0; font-size: clamp(2.125rem, 1.5rem + 3vw, 3.25rem); line-height: 1.08; }
+  .dek { font-size: 1.1875rem; line-height: 1.5; color: var(--color-ink-soft); text-wrap: pretty; }
+  .answer { margin-inline: var(--px); padding: 1.125rem 1.375rem 1.25rem; display: grid; gap: 0.5rem; }
+  .answer p { margin: 0; }
+  .answer-says { font-size: 1.1875rem; line-height: 1.6; color: var(--color-ink); text-wrap: pretty; }
+  .body { margin-top: 2.25rem; }
+  .try { margin: 3rem var(--px) 0; padding: 1.25rem 1.375rem 1.375rem; display: grid; gap: 1rem; align-items: center; }
+  .try h2 { margin: 0 0 0.25rem; font-size: 1.5rem; }
+  .try p { margin: 0; color: var(--color-ink-soft); }
+  .try .btn { justify-self: start; }
+  @media (min-width: 40rem) { .try { grid-template-columns: minmax(0, 1fr) auto; } }
+  .next { margin-top: 3rem; }
+  .next h2 { margin: 0 0 1rem; font-size: 1.75rem; }
+  .cards { display: grid; gap: 0.875rem; padding: var(--px); grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+  .foot { padding-bottom: 1rem; }
+  .published { margin: 1.5rem 0 0; color: var(--color-ink-soft); font-size: 0.9375rem; }
+</style>

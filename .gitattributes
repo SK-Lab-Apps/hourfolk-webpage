@@ -1,0 +1,12 @@
+# Text is kept with LF line endings on every machine: the site is written on Windows and built on Linux,
+# and a file must be the same bytes in both.
+* text=auto eol=lf
+
+# Not text: never touched.
+*.png binary
+*.ico binary
+*.woff2 binary
+*.ttf binary
+*.wav binary
+*.webp binary
+*.avif binary

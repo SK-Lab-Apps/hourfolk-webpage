@@ -1,0 +1,52 @@
+---
+/** The footer: what the app is in a line, the way to the store, the pages, and the credit for the art. */
+import { ART_CREDIT, PUBLISHER, ROUTES, SITE_NAME, TAGLINE } from '@/config';
+import { FOOTER } from '@/content/nav';
+import Logo from '@/components/Logo.astro';
+import StoreButton from '@/components/StoreButton.astro';
+const year = new Date().getUTCFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap top">
+    <div class="about">
+      <a href={ROUTES.home} class="home" aria-label={`${SITE_NAME} home`}>
+        <Logo size={40} />
+        <span class="name">{SITE_NAME}</span>
+      </a>
+      <p class="says">{TAGLINE}. Every minute you stay focused becomes Glow for a small pixel village.</p>
+      <StoreButton ct="footer" price />
+    </div>
+    {FOOTER.map((column) => (
+      <nav aria-label={column.heading}>
+        <h2 class="label">{column.heading}</h2>
+        <ul>
+          {column.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+        </ul>
+      </nav>
+    ))}
+  </div>
+  <div class="wrap foot">
+    <p>{ART_CREDIT}</p>
+    <p>© {year} {PUBLISHER}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { margin-top: 4rem; background: var(--color-night-deep); border-top: var(--px) solid var(--color-edge); }
+  .top { display: grid; gap: 2.5rem; padding-block: 3rem 2.5rem; }
+  @media (min-width: 48rem) { .top { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); } }
+  .about { display: grid; gap: 1rem; justify-items: start; align-content: start; }
+  .home { display: flex; align-items: center; gap: 0.75rem; color: var(--color-ink); text-decoration: none; }
+  .name { font-family: var(--font-display); font-weight: 700; font-size: 1.75rem; line-height: 1; font-variant-ligatures: none; }
+  .says { margin: 0; max-width: 24rem; color: var(--color-ink-soft); font-size: 0.9375rem; line-height: 1.6; }
+  nav h2 { margin: 0 0 0.75rem; }
+  nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  nav a { color: var(--color-ink); text-decoration: none; }
+  nav a:hover { color: var(--color-amber-light); text-decoration: underline; }
+  .foot {
+    display: flex; flex-direction: column; gap: 0.375rem; padding-block: 1.25rem 1.75rem;
+    border-top: var(--px) solid var(--color-panel); color: var(--color-ink-soft); font-size: 0.8125rem;
+  }
+  .foot p { margin: 0; }
+  @media (min-width: 40rem) { .foot { flex-direction: row; justify-content: space-between; } }
+</style>

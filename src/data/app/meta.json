@@ -1,0 +1,9 @@
+{
+  "app": "Hourfolk",
+  "appVersion": "1.0.0",
+  "appCommit": "8ff6d56fcdbcb6c5f051be9cc92125c4c90cd98c",
+  "appCommitDate": "2026-12-30T16:12:17+05:30",
+  "appWorkingTreeDirty": false,
+  "syncedOn": "2026-12-30",
+  "source": "scripts/sync-from-app.ts"
+}

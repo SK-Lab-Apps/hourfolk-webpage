@@ -1,0 +1,35 @@
+---
+/** /404 — a page that is not there. Kept out of search and out of the sitemap. */
+import Base from '@/layouts/Base.astro';
+import Lantern from '@/components/Lantern.astro';
+import { ROUTES, SITE_NAME } from '@/config';
+import { NAV } from '@/content/nav';
+import type { Seo } from '@/lib/seo';
+
+const seo: Seo = {
+  title: 'Page not found',
+  description: `That page is out in the fog. The ${SITE_NAME} home page, the focus timer and the guides are all still here, and each is one step away from this page.`,
+  path: '/404',
+  noindex: true,
+};
+---
+<Base seo={seo}>
+  <div class="wrap lost stars">
+    <Lantern size={4} light={0.35} />
+    <p class="label label-amber">404</p>
+    <h1>That page is out in the fog</h1>
+    <p class="says">The link may be old, or mistyped. The lantern is still lit, and everything on the site is close by.</p>
+    <ul>
+      <li><a class="btn btn-amber" href={ROUTES.home}>Home</a></li>
+      {NAV.map((link) => <li><a class="btn" href={link.href}>{link.label}</a></li>)}
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .lost { display: grid; justify-items: center; gap: 0.75rem; text-align: center; padding-block: 3rem 4rem; }
+  h1 { margin: 0; font-size: clamp(2rem, 1.4rem + 3vw, 3.25rem); max-width: 18ch; }
+  p { margin: 0; }
+  .says { color: var(--color-ink-soft); max-width: 32rem; font-size: 1.125rem; }
+  ul { list-style: none; margin: 1rem 0 0; padding: var(--px); display: flex; flex-wrap: wrap; justify-content: center; gap: 0.875rem; }
+</style>

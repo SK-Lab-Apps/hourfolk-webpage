@@ -1,0 +1,48 @@
+---
+/**
+ * /terms — the Terms of Use, from src/content/legal.ts. The app's Settings and
+ * App Store Connect point at this address, so it answers 200 with no redirect,
+ * for ever.
+ */
+import Base from '@/layouts/Base.astro';
+import LegalShell from '@/components/LegalShell.astro';
+import { terms } from '@/content/legal';
+import { ROUTES, SITE_NAME } from '@/config';
+import { breadcrumbList, graph, organization, type Seo } from '@/lib/seo';
+import { inlineMarkup } from '@/lib/text';
+
+const seo: Seo = {
+  title: 'Terms of Use',
+  description: `The Terms of Use for the ${SITE_NAME} app and this site: a free timer and a game, nothing sold, Glow has no value outside the app, and how to reach us.`,
+  path: ROUTES.terms,
+};
+const crumbs = [
+  { name: 'Home', path: ROUTES.home },
+  { name: 'Terms of Use', path: ROUTES.terms },
+];
+const jsonld = [graph([organization(), breadcrumbList(crumbs)])];
+const contents = terms.sections.map((section) => ({ id: section.id, label: section.heading }));
+---
+<Base seo={seo} jsonld={jsonld}>
+  <LegalShell title={terms.title} updated={terms.updated} crumbs={crumbs} contents={contents}>
+    <p slot="intro" class="intro" set:html={inlineMarkup(terms.intro)} />
+    {terms.sections.map((section, i) => (
+      <section id={section.id}>
+        <h2><span class="num">{i + 1}</span>{section.heading}</h2>
+        {section.blocks.map((block) =>
+          'p' in block ? (
+            <p set:html={inlineMarkup(block.p)} />
+          ) : 'list' in block ? (
+            <ul>{block.list.map((item) => <li>{item}</li>)}</ul>
+          ) : (
+            <p class="contact"><a class="address" href={`mailto:${block.email}`}>{block.email}</a></p>
+          ),
+        )}
+      </section>
+    ))}
+  </LegalShell>
+</Base>
+
+<style>
+  .intro { margin: 0; font-size: 1.125rem; line-height: 1.7; }
+</style>

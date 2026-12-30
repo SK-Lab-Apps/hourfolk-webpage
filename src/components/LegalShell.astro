@@ -1,0 +1,54 @@
+---
+/**
+ * LegalShell — the heading, "Last updated", the contents and the rhythm of
+ * sections shared by /privacy and /terms. No banner and no pop-up on either:
+ * App Review reads these pages, and so do people.
+ */
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { SITE_NAME } from '@/config';
+import { formatDate } from '@/lib/text';
+interface Props {
+  title: string;
+  updated: string;
+  crumbs: { name: string; path: string }[];
+  contents: { id: string; label: string }[];
+}
+const { title, updated, crumbs, contents } = Astro.props;
+---
+<div class="wrap wrap-narrow legal">
+  <Breadcrumbs items={crumbs} />
+  <header>
+    <p class="label label-amber">{SITE_NAME}</p>
+    <h1>{title}</h1>
+    <p class="label">Last updated <time datetime={updated}>{formatDate(updated)}</time></p>
+  </header>
+  <slot name="intro" />
+  <nav class="toc plaque" aria-labelledby="contents">
+    <h2 id="contents" class="label">On this page</h2>
+    <ol>
+      {contents.map((item) => <li><a href={`#${item.id}`}>{item.label}</a></li>)}
+    </ol>
+  </nav>
+  <div class="article legal-body">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .legal { padding-block: 1.5rem 3rem; }
+  header { display: grid; gap: 0.75rem; margin-block: 1.75rem 1.5rem; }
+  header p { margin: 0; }
+  h1 { margin: 0; font-size: clamp(2.25rem, 1.6rem + 3vw, 3.25rem); }
+  .toc { margin: 2rem var(--px); padding: 1.125rem 1.375rem 1.25rem; }
+  .toc h2 { margin: 0 0 0.75rem; }
+  .toc ol { margin: 0; padding-left: 1.5rem; list-style: decimal; columns: 1; column-gap: 2.5rem; font-size: 1rem; line-height: 1.5; }
+  @media (min-width: 40rem) { .toc ol { columns: 2; } }
+  .toc li { break-inside: avoid; padding-block: 0.2rem; }
+  .toc li::marker { font-family: var(--font-display); font-weight: 500; color: var(--color-amber); }
+  .legal-body :global(section) { scroll-margin-top: 1.5rem; }
+  .legal-body :global(h2) { padding-top: 1.75rem; border-top: var(--px) solid var(--color-line); font-size: 1.625rem; }
+  .legal-body :global(h2 .num) { color: var(--color-amber); margin-right: 0.625rem; }
+  .legal-body :global(.address) { overflow-wrap: anywhere; }
+  .legal-body :global(.contact) { background: var(--color-panel); padding: 1.125rem 1.375rem; display: grid; gap: 0.25rem; box-shadow: -2px 0 0 0 var(--color-edge), 2px 0 0 0 var(--color-edge), 0 -2px 0 0 var(--color-edge), 0 2px 0 0 var(--color-edge); margin-inline: var(--px); }
+  .legal-body :global(.contact p) { margin: 0; }
+</style>

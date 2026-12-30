@@ -1,0 +1,13 @@
+---
+/**
+ * Cite — a small numbered mark after a claim, linking to that source in the
+ * list at the foot of the page. `n` counts from 1, in the order the page's
+ * sources are listed. Every claim about how minds work carries one
+ * (CLAUDE.md), and scripts/check-content.ts checks that each number has a
+ * source and each source is cited.
+ */
+interface Props { n: number | string }
+const n = Number(Astro.props.n);
+if (!Number.isInteger(n) || n < 1) throw new Error(`Cite: n must be a whole number from 1, got ${Astro.props.n}`);
+---
+<sup class="cite"><a href={`#source-${n}`} aria-label={`Source ${n}`}>[{n}]</a></sup>

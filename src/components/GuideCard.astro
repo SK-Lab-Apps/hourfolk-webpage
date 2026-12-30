@@ -1,0 +1,22 @@
+---
+/** A guide, as a card: its topic, its title, the line under it and how long it takes to read. */
+import { TOPICS } from '@/content.config';
+import { guideHref, proseOf, type Guide } from '@/lib/content';
+import { readingMinutes, wordCount } from '@/lib/text';
+interface Props { guide: Guide; class?: string }
+const { guide, class: cls = '' } = Astro.props;
+const minutes = readingMinutes(wordCount(proseOf(guide.body)));
+---
+<a href={guideHref(guide)} class:list={['gcard plaque', cls]}>
+  <span class="label label-amber">{TOPICS[guide.data.topic]} · {minutes} min read</span>
+  <span class="gcard-title">{guide.data.title}</span>
+  <span class="gcard-dek">{guide.data.dek}</span>
+</a>
+
+<style>
+  .gcard { display: grid; gap: 0.5rem; align-content: start; padding: 1.125rem 1.25rem 1.25rem; text-decoration: none; color: inherit; }
+  .gcard:hover { background: var(--color-panel-raised); color: inherit; }
+  .gcard-title { font-family: var(--font-display); font-weight: 700; font-size: 1.375rem; line-height: 1.15; font-variant-ligatures: none; color: var(--color-ink); text-wrap: balance; }
+  .gcard:hover .gcard-title { color: var(--color-amber-light); }
+  .gcard-dek { color: var(--color-ink-soft); font-size: 0.9375rem; line-height: 1.55; }
+</style>

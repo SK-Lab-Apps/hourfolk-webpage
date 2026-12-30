@@ -1,0 +1,339 @@
+/* Hourfolk — night and amber, as the app is (the app's src/ui/theme.ts). A dark site. */
+@import 'tailwindcss';
+
+@theme {
+  /* The night */
+  --color-night: #141a2e;
+  --color-night-deep: #0e1323;
+  --color-panel: #1f2742;
+  --color-panel-raised: #2a3457;
+  --color-line: #39446b;
+  --color-well: #0d1221;
+  /* The dark line round every plaque, as there is round every sprite in the village. */
+  --color-edge: #090d19;
+  /* Ink. Faint ink passes AA on the two night colours only: never set small text in it on a panel. */
+  --color-ink: #f2ead6;
+  --color-ink-soft: #b9c0d4;
+  --color-ink-faint: #7f89a6;
+  /* The lantern */
+  --color-amber: #f3c56b;
+  --color-amber-deep: #e09a3d;
+  --color-amber-light: #ffe9ad;
+  --color-amber-lip: #b46f2a;
+  --color-on-amber: #2a1d0a;
+  --color-kindled: #8f5c22;
+  /* Everything else that can be pressed */
+  --color-slate: #34416d;
+  --color-slate-light: #4f5f99;
+  --color-slate-lip: #1a213d;
+  --color-good: #8fd18a;
+  --color-bad: #ee8d7c;
+  /*
+   * The two colours a figure's marks may wear: a deeper lantern amber and a blue. As a pair they were
+   * checked for colour-blind separation, lightness and contrast on both night surfaces; change them
+   * only together, and check again. Text in a figure wears ink, never these.
+   */
+  --color-chart-warm: #d08a2e;
+  --color-chart-cool: #5d86d9;
+
+  /* The pixel face for words; numerals fall through it to the system face (see the @font-face rules below). */
+  --font-display: 'Pixelify Sans', 'Pixelify Sans Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --tracking-label: 0.04em;
+}
+
+/*
+ * Pixelify Sans, self-hosted: the app's own two files as WOFF2 (bun run sync). They have the font's
+ * joined letters switched off inside them, because its joined "fi" reads as a capital A.
+ * SIL Open Font License 1.1; the licence is beside them in /fonts.
+ *
+ * Numerals are never set in it. Pixelify Sans draws its 5 almost exactly like its S, so "25:00" reads
+ * as "2S:00": no good on a site about timers. The app sets its numbers in the system face for the same
+ * reason. Here the digits (U+0030 to U+0039) are left out of the font's range, which sends them on to
+ * the next face in the list, the system one, wherever they turn up: no markup needed, and none to forget.
+ */
+@font-face { font-family: 'Pixelify Sans'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/pixelify-sans-bold.woff2') format('woff2'); unicode-range: U+0000-002F, U+003A-10FFFF; }
+@font-face { font-family: 'Pixelify Sans'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/pixelify-sans-medium.woff2') format('woff2'); unicode-range: U+0000-002F, U+003A-10FFFF; }
+
+/*
+ * A fallback that takes the same room, so nothing moves when the web font arrives. The figures are
+ * measured on real English text by scripts/font-metrics.ts (Pixelify Sans against Arial): run it again
+ * if the font files change.
+ */
+@font-face { font-family: 'Pixelify Sans Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Arial'); font-weight: 700; size-adjust: 104.42%; ascent-override: 88.11%; descent-override: 26.82%; line-gap-override: 0%; unicode-range: U+0000-002F, U+003A-10FFFF; }
+@font-face { font-family: 'Pixelify Sans Fallback'; src: local('Arial'), local('ArialMT'); font-weight: 500; size-adjust: 110.61%; ascent-override: 83.18%; descent-override: 25.31%; line-gap-override: 0%; unicode-range: U+0000-002F, U+003A-10FFFF; }
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    scrollbar-gutter: stable;
+    /* One "pixel" of the interface, as in the app: every outline and lip is a whole number of these. */
+    --px: 2px;
+  }
+  html {
+    background: var(--color-night-deep);
+  }
+  body {
+    background: var(--color-night);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    min-height: 100dvh;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+    text-wrap: balance;
+    color: var(--color-ink);
+    /* Belt and braces: the files have no joined letters, and none are asked for. */
+    font-variant-ligatures: none;
+  }
+  a { color: var(--color-amber); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { color: var(--color-amber-light); }
+  :focus-visible {
+    outline: 3px solid var(--color-amber-light);
+    outline-offset: 3px;
+  }
+  ::selection { background: var(--color-amber); color: var(--color-on-amber); }
+  img, svg { display: block; max-width: 100%; }
+  img { height: auto; }
+  table { border-collapse: collapse; }
+  button { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+}
+
+@layer components {
+  /* Layout */
+  .wrap {
+    width: 100%;
+    max-width: 70rem;
+    margin-inline: auto;
+    padding-inline: max(1rem, env(safe-area-inset-left, 0px)) max(1rem, env(safe-area-inset-right, 0px));
+  }
+  @media (min-width: 40rem) { .wrap { padding-inline: 1.5rem; } }
+  .wrap-narrow { max-width: 46rem; }
+  .wrap-article { max-width: 44rem; }
+
+  /*
+   * A band of deeper night, and a few stars drawn with gradients (no image, no request). The stars keep
+   * to the margins either side of the page's column, so none ever lands in a line of text, and there are
+   * none on a screen too narrow to have margins.
+   */
+  .deep { background: var(--color-night-deep); }
+  @media (min-width: 80rem) {
+    .stars {
+      background-image:
+        linear-gradient(var(--color-ink-soft), var(--color-ink-soft)),
+        linear-gradient(var(--color-ink-faint), var(--color-ink-faint)),
+        linear-gradient(var(--color-amber), var(--color-amber)),
+        linear-gradient(var(--color-ink-faint), var(--color-ink-faint)),
+        linear-gradient(var(--color-ink-soft), var(--color-ink-soft)),
+        linear-gradient(var(--color-amber), var(--color-amber)),
+        linear-gradient(var(--color-ink-faint), var(--color-ink-faint)),
+        linear-gradient(var(--color-ink-soft), var(--color-ink-soft));
+      background-size: 2px 2px;
+      background-repeat: no-repeat;
+      background-position:
+        calc(50% - 39rem) 18%, calc(50% - 43rem) 61%, calc(50% - 37.5rem) 84%, calc(50% - 46rem) 33%,
+        calc(50% + 38rem) 14%, calc(50% + 44rem) 47%, calc(50% + 40.5rem) 72%, calc(50% + 47rem) 26%;
+    }
+  }
+
+  /*
+   * Small headings: the pixel face's medium weight. Not in capitals, though the app's are: several of
+   * the face's capitals read as other letters at this size (its B as a G, its Z as a 2), and its small
+   * letters do not.
+   */
+  .label {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+    letter-spacing: var(--tracking-label);
+    font-variant-ligatures: none;
+    color: var(--color-ink-soft);
+  }
+  .label-amber { color: var(--color-amber); }
+
+  /*
+   * A plaque: a flat face with a dark pixel outline whose corners are stepped, drawn with four hard
+   * shadows (one a side, none on the corners). It needs a gap of one border round it.
+   */
+  .plaque {
+    --bw: var(--px);
+    --rim: var(--color-edge);
+    background: var(--color-panel);
+    box-shadow:
+      calc(var(--bw) * -1) 0 0 0 var(--rim),
+      var(--bw) 0 0 0 var(--rim),
+      0 calc(var(--bw) * -1) 0 0 var(--rim),
+      0 var(--bw) 0 0 var(--rim);
+  }
+  .plaque-raised { background: var(--color-panel-raised); }
+  .plaque-well { background: var(--color-well); }
+  .plaque-lit { --rim: var(--color-amber-lip); }
+
+  /* Buttons: a plaque with a line of light along its top and a lip under it; pressed, it goes down. */
+  .btn {
+    --face: var(--color-slate);
+    --light: var(--color-slate-light);
+    --lip: var(--color-slate-lip);
+    --bw: var(--px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.125rem calc(0.5rem + var(--px) * 2);
+    border: 0;
+    background: var(--face);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    font-variant-ligatures: none;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow:
+      calc(var(--bw) * -1) 0 0 0 var(--color-edge),
+      var(--bw) 0 0 0 var(--color-edge),
+      0 calc(var(--bw) * -1) 0 0 var(--color-edge),
+      0 var(--bw) 0 0 var(--color-edge),
+      inset 0 var(--px) 0 0 var(--light),
+      inset 0 calc(var(--px) * -2) 0 0 var(--lip);
+  }
+  .btn:hover { color: var(--color-ink); filter: brightness(1.08); }
+  .btn:active {
+    transform: translateY(var(--px));
+    box-shadow:
+      calc(var(--bw) * -1) 0 0 0 var(--color-edge),
+      var(--bw) 0 0 0 var(--color-edge),
+      0 calc(var(--bw) * -1) 0 0 var(--color-edge),
+      0 var(--bw) 0 0 var(--color-edge),
+      inset 0 var(--px) 0 0 var(--light),
+      inset 0 calc(var(--px) * -1) 0 0 var(--lip);
+  }
+  .btn-amber { --face: var(--color-amber); --light: var(--color-amber-light); --lip: var(--color-amber-lip); color: var(--color-on-amber); }
+  .btn-amber:hover { color: var(--color-on-amber); }
+  .btn-small { min-height: 2.5rem; padding-inline: 0.875rem; font-size: 0.9375rem; }
+  /* Not a button: where one will be. An empty socket, as the app draws what cannot be pressed yet. */
+  .socket {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    background: var(--color-well);
+    color: var(--color-ink-soft);
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    font-variant-ligatures: none;
+    box-shadow:
+      calc(var(--px) * -1) 0 0 0 var(--color-line),
+      var(--px) 0 0 0 var(--color-line),
+      0 calc(var(--px) * -1) 0 0 var(--color-line),
+      0 var(--px) 0 0 var(--color-line);
+  }
+
+  /* Pixel art is shown at whole-number scales and never smoothed. */
+  .pixelated { image-rendering: pixelated; }
+
+  /* Visually hidden */
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  .skip-link {
+    position: absolute; left: 1rem; top: -5rem; z-index: 100;
+    background: var(--color-amber); color: var(--color-on-amber);
+    padding: 0.5rem 0.875rem; font-weight: 700; text-decoration: none;
+  }
+  .skip-link:focus { top: 1rem; color: var(--color-on-amber); }
+
+  /* Tables scroll inside their own box, so a wide one never pushes the page sideways. */
+  .table-wrap {
+    position: relative;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    background: var(--color-panel);
+    box-shadow:
+      calc(var(--px) * -1) 0 0 0 var(--color-edge),
+      var(--px) 0 0 0 var(--color-edge),
+      0 calc(var(--px) * -1) 0 0 var(--color-edge),
+      0 var(--px) 0 0 var(--color-edge);
+    margin-inline: var(--px);
+  }
+  .table-wrap table { width: 100%; min-width: 26rem; font-size: 1rem; }
+  .table-wrap th { text-align: left; padding: 0.75rem 1rem; font-family: var(--font-display); font-weight: 500; font-size: 0.9375rem; letter-spacing: var(--tracking-label); font-variant-ligatures: none; color: var(--color-ink-soft); }
+  .table-wrap td { padding: 0.75rem 1rem; vertical-align: top; border-top: var(--px) solid var(--color-night); }
+
+  /* Running text: guides, the legal pages, support. */
+  .article {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: var(--color-ink);
+    max-width: 43rem;
+  }
+  .article > * + * { margin-top: 1.15em; }
+  .article h2 {
+    font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.1rem);
+    margin-top: 2.2em;
+    margin-bottom: 0.5em;
+    scroll-margin-top: 1.5rem;
+  }
+  .article h3 {
+    font-size: 1.25rem;
+    margin-top: 1.8em;
+    margin-bottom: 0.3em;
+  }
+  .article p { text-wrap: pretty; }
+  .article a { color: var(--color-amber); text-decoration: underline; }
+  .article a:hover { color: var(--color-amber-light); }
+  .article ul, .article ol { padding-left: 1.4rem; }
+  .article ul { list-style: square; }
+  .article ol { list-style: decimal; }
+  .article li + li { margin-top: 0.45em; }
+  .article li::marker { color: var(--color-amber); }
+  .article strong { font-weight: 650; color: #fff8e6; }
+  .article blockquote {
+    border-left: calc(var(--px) * 2) solid var(--color-amber-deep);
+    padding-left: 1rem;
+    color: var(--color-ink-soft);
+  }
+  .article hr { border: 0; border-top: var(--px) solid var(--color-line); margin-block: 2.5em; }
+  .article .table-wrap { margin-block: 1.6em; }
+  .article sup { font-size: 0.75em; line-height: 0; }
+  .article sup a { text-decoration: none; padding: 0.15em 0.1em; }
+
+  /*
+   * Figures drawn for the site (src/figures/): blocky, in the night's colours. Marks are thin and flat
+   * with a gap of the surface between them, never an outline; rules are solid hairlines; words wear ink.
+   */
+  .fig-svg text { font-family: var(--font-sans); font-size: 11px; fill: var(--color-ink-soft); }
+  .fig-svg .fig-strong { fill: var(--color-ink); font-weight: 650; }
+  .fig-svg .fig-num { font-family: var(--font-display); font-weight: 700; font-size: 15px; fill: var(--color-ink); font-variant-ligatures: none; }
+  .fig-svg .fig-rule { stroke: var(--color-line); stroke-width: 1; fill: none; }
+  .fig-svg .fig-warm { fill: var(--color-chart-warm); }
+  .fig-svg .fig-cool { fill: var(--color-chart-cool); }
+  .fig-svg .fig-quiet { fill: var(--color-line); }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); font-variant-ligatures: none; }
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+}

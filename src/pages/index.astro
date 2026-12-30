@@ -1,0 +1,288 @@
+---
+/**
+ * / — the home page: what Hourfolk is in one line and one picture, how a
+ * session goes, what lives in the village, "nothing to buy", the timer, the
+ * guides, a short FAQ, and the way to the App Store.
+ *
+ * Every number here comes from the sync (src/data/app/), and every claim is
+ * one the app's store listing makes. The village is shown only as whole
+ * screenshots of the app; the small pictures are the site's own, and the
+ * keepsakes are the owner's, drawn in code.
+ */
+import Base from '@/layouts/Base.astro';
+import PixelArt from '@/components/PixelArt.astro';
+import Lantern from '@/components/Lantern.astro';
+import PhoneFrame from '@/components/PhoneFrame.astro';
+import StoreButton from '@/components/StoreButton.astro';
+import QrCode from '@/components/QrCode.astro';
+import Lengths from '@/components/Lengths.astro';
+import GuideCard from '@/components/GuideCard.astro';
+import Faq from '@/components/Faq.astro';
+import { PRICE_LINE, ROUTES, SITE_NAME, STORE_NAME, TAGLINE } from '@/config';
+import { SIGNS, type SignName } from '@/content/art';
+import { homeFaq } from '@/content/faq';
+import { counts, getKeepsake, glow, session, shop, village } from '@/lib/app-data';
+import { allGuides } from '@/lib/content';
+import { preloadFor, shot, shots } from '@/lib/screens';
+import { faqPage, graph, mobileApplication, organization, website, type Seo } from '@/lib/seo';
+import { lengthInWords, percent, plainText } from '@/lib/text';
+
+Astro.locals.campaign = 'home-hero';
+const hero = shot(1);
+const description = `${SITE_NAME} is a free focus timer for iPhone. Light the lantern, put the phone down, and every focused minute becomes Glow for a small pixel village.`;
+const seo: Seo = {
+  title: `${SITE_NAME}: A Focus Timer with a Village Inside It`,
+  description,
+  path: ROUTES.home,
+  preloadImage: await preloadFor(hero.src, 'large'),
+};
+
+const least = lengthInWords(session.minMinutes);
+const most = lengthInWords(session.maxMinutes);
+const list = (words: string[]) => (words.length > 1 ? `${words.slice(0, -1).join(', ')} and ${words[words.length - 1]}` : (words[0] ?? ''));
+const sounds = list(session.sounds.map((sound) => sound.name.toLowerCase()));
+const built = village.projects.map((project) => project.what);
+const appDescription = `${STORE_NAME} is a focus timer with a village inside it. Sessions run from ${least} to ${most}; every focused minute becomes Glow, which is spent on a small pixel-art village whose ${counts.villagersMax} villagers have needs, moods, ${counts.traits} traits and opinions of each other. ${PRICE_LINE} No account; the village lives on the phone.`;
+const jsonld = [graph([website(description), organization(), mobileApplication(appDescription), faqPage(homeFaq.map((item) => ({ question: item.question, answer: plainText(item.answer) })))])];
+
+const steps: { sign: SignName; title: string; says: string }[] = [
+  { sign: 'lantern', title: 'Choose a length and light the lantern', says: `Anything from ${least} to ${most}. A count of ${session.countdownSeconds}, and the session begins.` },
+  { sign: 'phone', title: 'Put the phone down', says: `The screen goes calm: the village at dusk, a timer, and nothing else. Leave ${SITE_NAME} open; the screen dims by itself.` },
+  { sign: 'moon', title: 'Stay with what you are doing', says: `Leave the app and the lantern flickers. Come back within ${session.graceSeconds} seconds and it stays lit. Any longer and the session ends early, with the minutes you finished still paid.` },
+  { sign: 'glow', title: 'The Glow arrives', says: `See it through and every minute is paid, with ${percent(glow.rule.completionBonus)} more for finishing and up to ${percent(glow.rule.moodBonusMax)} more when the village is happy.` },
+];
+
+const things = shop.items.filter((item) => ['item.bed.straw', 'item.fun.swing', 'item.fun.campfire', 'item.decor.flowers'].includes(item.id)).map((item) => item.name.toLowerCase());
+const life: { sign: SignName; title: string; says: string }[] = [
+  { sign: 'house', title: 'The folk', says: `${counts.founders} founders to begin with, and room for ${counts.villagersMax}. Each has needs, a mood, traits of their own (there are ${counts.traits}) and opinions about the others. They chat, fall out, comfort each other, nap and fish at the pond.` },
+  { sign: 'heart', title: 'Hearts and wishes', says: `Friendship grows with every focused minute, up to ${counts.hearts} hearts for each villager. Each day one of the folk has a wish that only focus can grant.` },
+  { sign: 'glow', title: 'Something to spend it on', says: `Glow buys what the folk need and what you like the look of: ${list(things)}, new clothes. Or raise the lantern through its ${counts.lanternLevels} levels, and its light reaches further into the valley.` },
+  { sign: 'lantern', title: 'Things they build', says: `The folk build with your focused minutes, not your Glow: ${list(built)}, one after another.` },
+  { sign: 'moon', title: 'A valley that changes', says: `The ${counts.seasons} seasons turn, rain and snow fall, and the lamps come on at dusk. Small stories turn up between sessions: ${counts.stories} of them.` },
+  { sign: 'phone', title: 'Made to be calm', says: `${counts.sounds} sounds to focus by (${sounds}), or silence. Widgets for the Home Screen and the Lock Screen. A daily goal and a streak, with one missed day forgiven each week.` },
+];
+
+const shelf = ['feather.blue', 'flower.poppy', 'acorn.brown', 'shell.pink', 'bird.blue', 'marble.amber', 'jar.fireflies', 'star.yellow', 'key.brass', 'streak.7'].map(getKeepsake);
+const guides = (await allGuides()).slice(0, 3);
+const rest = shots().filter((each) => each.n !== hero.n);
+---
+<Base seo={seo} jsonld={jsonld}>
+  <!-- 1. What it is, in one line and one picture -->
+  <section class="hero deep stars">
+    <div class="wrap hero-grid">
+      <div class="hero-words">
+        <p class="label label-amber">{SITE_NAME} · for iPhone</p>
+        <h1>{TAGLINE}</h1>
+        <p class="hero-says">Light the lantern, put the phone down, and stay with what you are doing. Every minute you focus becomes Glow, and Glow is what a small pixel village lives on.</p>
+        <StoreButton ct="home-hero" height={48} priority price />
+        <p class="hero-try">Or <a href={ROUTES.timer}>try the timer in your browser</a>, right now.</p>
+      </div>
+      <div class="hero-phone">
+        <PhoneFrame src={hero.src} alt={hero.alt} size="large" priority />
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. How a session goes -->
+  <section class="wrap block" aria-labelledby="session">
+    <p class="label label-amber">How a session goes</p>
+    <h2 id="session">Focus, and a village grows</h2>
+    <ol class="steps">
+      {steps.map((step, i) => (
+        <li class="plaque">
+          <span class="step-n" aria-hidden="true">{i + 1}</span>
+          <span class="step-sign"><PixelArt rows={SIGNS[step.sign].rows} inks={SIGNS[step.sign].inks} scale={4} /></span>
+          <h3>{step.title}</h3>
+          <p>{step.says}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- 3. What lives in the village -->
+  <section class="deep block-band" aria-labelledby="village">
+    <div class="wrap">
+      <p class="label label-amber">What lives in the village</p>
+      <h2 id="village">A village that notices</h2>
+      <p class="lede">A happy village makes every session worth more: up to {percent(glow.rule.moodBonusMax)} extra Glow. So the loop is simple. Focus, look after the folk, focus again.</p>
+      <ul class="life">
+        {life.map((item) => (
+          <li class="plaque">
+            <span class="life-sign"><PixelArt rows={SIGNS[item.sign].rows} inks={SIGNS[item.sign].inks} scale={3} /></span>
+            <h3>{item.title}</h3>
+            <p>{item.says}</p>
+          </li>
+        ))}
+      </ul>
+
+      <div class="keepsakes plaque">
+        <div>
+          <h3>Keepsakes</h3>
+          <p>Friends hand over small things to keep, and so do a kept streak and a finished building: {counts.keepsakes} to find. None can be bought.</p>
+        </div>
+        <ul aria-label="Some of the keepsakes">
+          {shelf.map((keepsake) => (
+            <li><PixelArt rows={keepsake.rows} inks={keepsake.inks} scale={4} label={keepsake.name} /></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. A look inside: the App Store's screens, whole -->
+  <section class="block" aria-labelledby="inside">
+    <div class="wrap">
+      <p class="label label-amber">A look inside</p>
+      <h2 id="inside">The app, screen by screen</h2>
+    </div>
+    <div class="shots" tabindex="0" role="region" aria-label="Screenshots of the app: scrolls sideways">
+      <ul>
+        {rest.map((each) => (
+          <li>
+            <PhoneFrame src={each.src} alt={each.alt} size="small" />
+            <p>{each.caption}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. Nothing to buy -->
+  <section class="deep block-band" aria-labelledby="free">
+    <div class="wrap free">
+      <div>
+        <p class="label label-amber">{PRICE_LINE}</p>
+        <h2 id="free">Nothing to buy</h2>
+        <p class="lede">Glow comes only from focus. There are no ads, no purchases and no subscription, and there is no account to make.</p>
+      </div>
+      <ul class="points">
+        <li><strong>Your village lives on your phone.</strong> The app works with no connection.</li>
+        <li><strong>Cozy stakes.</strong> Nobody leaves, nothing you bought breaks, and nobody scolds you for a day off.</li>
+        <li><strong>Quiet about you.</strong> The app shares anonymous usage figures to help make it better: never a name, or anything you typed. One switch in Settings turns it off. <a href={ROUTES.privacy}>What is shared, exactly</a>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. The timer, here -->
+  <section class="wrap block timer-here" aria-labelledby="timer">
+    <div class="timer-art"><Lantern size={4} light={0.6} /></div>
+    <div>
+      <p class="label label-amber">In your browser</p>
+      <h2 id="timer">Try a session here</h2>
+      <p class="lede">The same lantern, without the village. Pick a length; nothing to sign up for, and nothing kept about you.</p>
+      <Lengths />
+      <p class="timer-any"><a href={ROUTES.timer}>Or set any length</a> from {least} to {most}.</p>
+    </div>
+  </section>
+
+  <!-- 7. The guides -->
+  {guides.length > 0 && (
+    <section class="wrap block" aria-labelledby="guides">
+      <p class="label label-amber">Guides</p>
+      <h2 id="guides">What people ask about focusing</h2>
+      <p class="lede">Answered plainly, with the research at the foot of each page and a clear word where nobody knows.</p>
+      <div class="cards">
+        {guides.map((guide) => <GuideCard guide={guide} />)}
+      </div>
+      <p class="more"><a href={ROUTES.learn}>All the guides</a></p>
+    </section>
+  )}
+
+  <!-- 8. Questions -->
+  <section class="deep block-band" aria-labelledby="faq">
+    <div class="wrap wrap-narrow">
+      <p class="label label-amber">Questions</p>
+      <h2 id="faq">Things people ask first</h2>
+      <Faq items={homeFaq} />
+    </div>
+  </section>
+
+  <!-- 9. The way to the App Store -->
+  <section class="wrap block final" aria-labelledby="get">
+    <div class="final-words">
+      <h2 id="get">The lantern is waiting</h2>
+      <p class="lede">{SITE_NAME} is an iPhone app. {PRICE_LINE}</p>
+      <StoreButton ct="home-final" height={48} />
+    </div>
+    <QrCode ct="home-final" size={120} />
+  </section>
+</Base>
+
+<style>
+  h2 { margin: 0.5rem 0 0; font-size: clamp(1.875rem, 1.4rem + 2.2vw, 2.75rem); }
+  h3 { margin: 0; font-size: 1.25rem; line-height: 1.2; }
+  .lede { margin: 0.875rem 0 0; max-width: 40rem; color: var(--color-ink-soft); font-size: 1.125rem; line-height: 1.6; text-wrap: pretty; }
+  .block { padding-block: 3.5rem; }
+  .block-band { padding-block: 3.5rem; border-block: var(--px) solid var(--color-edge); }
+
+  /* 1 */
+  .hero { overflow: hidden; border-bottom: var(--px) solid var(--color-edge); }
+  .hero-grid { display: grid; gap: 2.5rem; padding-top: 2.5rem; }
+  .hero-words { display: grid; gap: 1.125rem; justify-items: start; align-content: start; }
+  .hero-words p { margin: 0; }
+  h1 { margin: 0; font-size: clamp(2.5rem, 1.5rem + 4.6vw, 4.25rem); line-height: 1.04; max-width: 13em; }
+  .hero-says { max-width: 34rem; color: var(--color-ink-soft); font-size: 1.1875rem; line-height: 1.6; text-wrap: pretty; }
+  .hero-try { color: var(--color-ink-soft); font-size: 1rem; }
+  /* The phone rises from the foot of the band, which cuts it off: its size is fixed, so nothing moves as it loads. */
+  .hero-phone { display: flex; justify-content: center; height: 24rem; }
+  @media (min-width: 64rem) {
+    .hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: start; padding-top: 4rem; }
+    .hero-words { padding-block: 2rem 4.5rem; gap: 1.375rem; }
+    .hero-phone { justify-content: flex-end; height: 38rem; }
+  }
+
+  /* 2 */
+  .steps { list-style: none; margin: 2rem 0 0; padding: var(--px); display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  .steps li { position: relative; display: grid; gap: 0.625rem; align-content: start; padding: 1.25rem 1.25rem 1.375rem; }
+  .steps p { margin: 0; color: var(--color-ink-soft); font-size: 1rem; line-height: 1.6; }
+  .step-n { position: absolute; right: 1rem; top: 0.875rem; font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; line-height: 1; color: var(--color-ink-faint); }
+  .step-sign { display: grid; align-items: end; height: 3rem; }
+
+  /* 3 */
+  .life { list-style: none; margin: 2rem 0 0; padding: var(--px); display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+  .life li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0.375rem 1rem; align-content: start; padding: 1.125rem 1.25rem 1.25rem; }
+  .life-sign { grid-row: span 2; display: grid; justify-items: center; padding-top: 0.125rem; }
+  .life p { margin: 0; grid-column: 2; color: var(--color-ink-soft); font-size: 0.9375rem; line-height: 1.6; }
+  .keepsakes { margin: 1rem var(--px) 0; padding: 1.25rem; display: grid; gap: 1.25rem; align-items: center; }
+  .keepsakes p { margin: 0.375rem 0 0; color: var(--color-ink-soft); font-size: 0.9375rem; line-height: 1.6; max-width: 26rem; }
+  .keepsakes ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.875rem; }
+  .keepsakes li { display: grid; place-items: center; width: 4rem; height: 4rem; background: var(--color-panel-raised); box-shadow: -2px 0 0 0 var(--color-edge), 2px 0 0 0 var(--color-edge), 0 -2px 0 0 var(--color-edge), 0 2px 0 0 var(--color-edge); }
+  @media (min-width: 64rem) { .keepsakes { grid-template-columns: minmax(0, 1fr) auto; } .keepsakes ul { max-width: 26rem; justify-content: flex-end; } }
+
+  /* 4: a strip that scrolls by itself, so the page never scrolls sideways */
+  .shots { margin-top: 2rem; overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; padding-block: 0.5rem 1.5rem; }
+  .shots ul { list-style: none; margin: 0 auto; padding: 0 max(1rem, calc((100vw - 67rem) / 2)); display: flex; gap: 1.75rem; width: max-content; }
+  .shots li { display: grid; gap: 1rem; justify-items: center; align-content: start; scroll-snap-align: center; }
+  .shots p { margin: 0; max-width: 14rem; text-align: center; font-family: var(--font-display); font-weight: 500; font-size: 1.0625rem; line-height: 1.3; font-variant-ligatures: none; color: var(--color-ink); text-wrap: balance; }
+
+  /* 5 */
+  .free { display: grid; gap: 2rem; }
+  @media (min-width: 56rem) { .free { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.5rem; align-items: center; } }
+  .points { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  .points li { padding-left: 1.5rem; position: relative; line-height: 1.6; color: var(--color-ink-soft); }
+  .points li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 8px; height: 8px; background: var(--color-amber); }
+  .points strong { color: var(--color-ink); font-weight: 650; }
+
+  /* 6 */
+  .timer-here { display: grid; gap: 1.5rem; align-items: center; }
+  .timer-art { display: none; }
+  .timer-here :global(.lengths-chips) { margin-top: 1.5rem; }
+  .timer-any { margin: 1.25rem 0 0; color: var(--color-ink-soft); }
+  @media (min-width: 56rem) {
+    .timer-here { grid-template-columns: auto minmax(0, 1fr); gap: 3rem; }
+    .timer-art { display: block; width: 176px; height: 176px; }
+  }
+
+  /* 7 */
+  .cards { margin-top: 1.75rem; display: grid; gap: 0.875rem; padding: var(--px); grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+  .more { margin: 1.25rem 0 0; }
+
+  /* 8 */
+  .block-band :global(.faq) { margin-top: 1.75rem; }
+
+  /* 9 */
+  .final { display: grid; gap: 2rem; align-items: center; }
+  .final-words { display: grid; gap: 1.125rem; justify-items: start; }
+  .final-words .lede { margin: 0; }
+  @media (min-width: 64rem) { .final { grid-template-columns: minmax(0, 1fr) auto; } }
+</style>

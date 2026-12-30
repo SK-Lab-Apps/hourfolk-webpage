@@ -1,0 +1,13 @@
+chime.wav
+
+The soft bell the Hourfolk app rings when a session is seen through, and the
+timer on this site rings at the end if you ask it to.
+
+It is the first strike of "Chiming pottery.ogg", recorded by stephan and given
+to the public domain through pdsounds.org (record 257); the recording is on
+Wikimedia Commons:
+https://commons.wikimedia.org/wiki/File:Chiming_pottery.ogg
+
+The part wanted was cut out and its level set; nothing was synthesized. No
+credit is required for a public-domain recording. It is credited here anyway,
+because somebody made it and gave it away.

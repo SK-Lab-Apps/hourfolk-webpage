@@ -1,0 +1,38 @@
+{
+  "name": "Hourfolk: Cozy Focus Timer",
+  "subtitle": "Study timer & pixel village",
+  "promotionalText": "Light the lantern, put the phone down, and the minutes you focus become Glow for a small pixel village. Look after the folk and every session is worth a little more.",
+  "screens": [
+    {
+      "n": 1,
+      "caption": "Focus, and a village grows",
+      "screen": "Home by day: the folk about, the lantern, the streak and the mood sign"
+    },
+    {
+      "n": 2,
+      "caption": "Light the lantern. Put the phone down.",
+      "screen": "Lantern mode: the village at dusk and the timer, a few minutes in"
+    },
+    {
+      "n": 3,
+      "caption": "Every focused minute becomes Glow",
+      "screen": "Payday: the lantern with motes rising into the counter"
+    },
+    {
+      "n": 4,
+      "caption": "Look after the folk",
+      "screen": "A villager's card: needs, mood, hearts and what they are thinking"
+    },
+    {
+      "n": 5,
+      "caption": "Build the village you like",
+      "screen": "The shop, or Arrange with something being carried"
+    },
+    {
+      "n": 6,
+      "caption": "A calm streak, day by day",
+      "screen": "Stats, or the two Home Screen widgets on a wallpaper"
+    }
+  ],
+  "iphoneOnly": true
+}
