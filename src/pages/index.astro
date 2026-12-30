@@ -22,7 +22,7 @@ import { PRICE_LINE, ROUTES, SITE_NAME, STORE_NAME, TAGLINE } from '@/config';
 import { SIGNS, type SignName } from '@/content/art';
 import { homeFaq } from '@/content/faq';
 import { counts, getKeepsake, glow, session, shop, village } from '@/lib/app-data';
-import { allGuides } from '@/lib/content';
+import { writtenGuides } from '@/lib/content';
 import { preloadFor, shot, shots } from '@/lib/screens';
 import { faqPage, graph, mobileApplication, organization, website, type Seo } from '@/lib/seo';
 import { lengthInWords, percent, plainText } from '@/lib/text';
@@ -67,7 +67,8 @@ const life: { sign: SignName; title: string; says: string }[] = [
 ];
 
 const shelf = ['feather.blue', 'flower.poppy', 'acorn.brown', 'shell.pink', 'bird.blue', 'marble.amber', 'jar.fireflies', 'star.yellow', 'key.brass', 'streak.7'].map(getKeepsake);
-const guides = (await allGuides()).slice(0, 3);
+// Three guides for the home page, chosen for what most people arrive asking: how long, the phone, and beginning.
+const guides = await writtenGuides(['how-long-should-a-study-session-be', 'how-to-study-with-your-phone-in-the-room', 'why-is-starting-so-hard']);
 const rest = shots().filter((each) => each.n !== hero.n);
 ---
 <Base seo={seo} jsonld={jsonld}>
