@@ -10,6 +10,7 @@
  * <link rel="preload"> of a screenshot shown above the fold, for the same
  * files the frame will ask for.
  */
+import { statSync } from 'node:fs';
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
 import { SCREENS, type Screen } from '@/content/screens';
@@ -19,6 +20,29 @@ const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/screensh
 
 export type Shot = Screen & { src: ImageMetadata; caption: string };
 
+/**
+ * For `bun run dev` only. There, a picture is served from an address made of
+ * its file name and size, which stays the same when the file is replaced, and
+ * the browser is told to keep what it gets for a year. So a screenshot saved
+ * over another of the same name went on showing as the old one: on 2026-12-31
+ * the app's real screens went in and the browser kept the placeholders.
+ *
+ * Here the address is given the moment the file last changed, so a new picture
+ * has a new address and is fetched. The built site needs none of this, and
+ * gets none: there every picture's file name is made from its contents.
+ */
+function fresh(image: ImageMetadata): ImageMetadata {
+  if (!import.meta.env.DEV) return image;
+  const path = (image as ImageMetadata & { fsPath?: string }).fsPath;
+  if (!path) return image;
+  try {
+    const changed = Math.round(statSync(path).mtimeMs);
+    return { ...image, src: `${image.src}${image.src.includes('?') ? '&' : '?'}v=${changed}` };
+  } catch {
+    return image;
+  }
+}
+
 export function shot(n: number): Shot {
   const screen = SCREENS.find((each) => each.n === n);
   if (!screen) throw new Error(`There is no screenshot ${n}: src/content/screens.ts lists ${SCREENS.length}`);
@@ -26,7 +50,7 @@ export function shot(n: number): Shot {
   if (!file) throw new Error(`src/assets/screenshots/${screen.file} is missing: run \`bun run gen:placeholders\``);
   const caption = store.screens.find((each) => each.n === n)?.caption;
   if (!caption) throw new Error(`The App Store listing has no caption for screenshot ${n}: run \`bun run sync\``);
-  return { ...screen, src: file.default, caption };
+  return { ...screen, src: fresh(file.default), caption };
 }
 
 export const shots = (): Shot[] => SCREENS.map((screen) => shot(screen.n));
