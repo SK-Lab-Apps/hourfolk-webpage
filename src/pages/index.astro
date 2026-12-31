@@ -136,11 +136,11 @@ const rest = shots().filter((each) => each.n !== hero.n);
 
   <!-- 4. A look inside: the App Store's screens, whole -->
   <section class="block" aria-labelledby="inside">
-    <div class="wrap">
+    <div class="wrap shots-head">
       <p class="label label-amber">A look inside</p>
       <h2 id="inside">The app, screen by screen</h2>
     </div>
-    <div class="shots" tabindex="0" role="region" aria-label="Screenshots of the app: scrolls sideways">
+    <div class="shots" tabindex="0" role="region" aria-label="Screenshots of the app">
       <ul>
         {rest.map((each) => (
           <li>
@@ -254,9 +254,26 @@ const rest = shots().filter((each) => each.n !== hero.n);
   .keepsakes li { display: grid; place-items: center; width: 4rem; height: 4rem; background: var(--color-panel-raised); box-shadow: -2px 0 0 0 var(--color-edge), 2px 0 0 0 var(--color-edge), 0 -2px 0 0 var(--color-edge), 0 2px 0 0 var(--color-edge); }
   @media (min-width: 64rem) { .keepsakes { grid-template-columns: minmax(0, 1fr) auto; } .keepsakes ul { max-width: 26rem; justify-content: flex-end; } }
 
-  /* 4: a strip that scrolls by itself, so the page never scrolls sideways */
+  /*
+   * 4: five phones in a row.
+   *
+   * Where the window is too narrow for five, the strip scrolls by itself, so the page never scrolls
+   * sideways. It starts under the heading (the left padding is the page column's own edge) and ends a
+   * gutter after the last phone.
+   *
+   * Where five fit (82rem and wider: five phones of 236 pixels, four gaps and two gutters), they are
+   * spread across the middle of the page and nothing scrolls. The row is wider than the page's column,
+   * so the heading above it is set as wide as the row, and the two share a left edge. The strip used to
+   * be padded on the right as on the left, and that padding counted as something to scroll to: a scroll
+   * bar showed under a row that was already all there.
+   */
   .shots { margin-top: 2rem; overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; padding-block: 0.5rem 1.5rem; }
-  .shots ul { list-style: none; margin: 0 auto; padding: 0 max(1rem, calc((100vw - 67rem) / 2)); display: flex; gap: 1.75rem; width: max-content; }
+  .shots ul { list-style: none; margin: 0; padding-inline: max(1rem, calc((100% - 67rem) / 2)) 1rem; display: flex; gap: 1.75rem; width: max-content; }
+  @media (min-width: 40rem) { .shots ul { padding-inline: max(1.5rem, calc((100% - 67rem) / 2)) 1.5rem; } }
+  @media (min-width: 82rem) {
+    .shots ul { width: auto; max-width: 83.75rem; margin-inline: auto; padding-inline: 1.5rem; justify-content: space-between; gap: 0.5rem; }
+    .shots-head { max-width: 83.75rem; }
+  }
   .shots li { display: grid; gap: 1rem; justify-items: center; align-content: start; scroll-snap-align: center; }
   .shots p { margin: 0; max-width: 14rem; text-align: center; font-weight: 600; font-size: 1rem; line-height: 1.35; color: var(--color-ink); text-wrap: balance; }
 
