@@ -9,5 +9,5 @@
     "allowJs": true
   },
   "include": [".astro/types.d.ts", "src/**/*", "scripts/**/*", "astro.config.ts"],
-  "exclude": ["dist", "node_modules"]
+  "exclude": ["dist", "node_modules", "scripts/app-screens/arrange.ts"]
 }

@@ -118,6 +118,11 @@ allows the art in the app and forbids passing the files on, changed or not.
   no cut-out, no recoloured copy.
 - The village appears on the site **only as whole screenshots of the app**, inside a phone frame
   (`src/content/screens.ts`, `PhoneFrame.astro`). Nothing is ever cut out of one.
+- The six were taken by running the app itself, at an iPhone's size, and saved as the app drew them:
+  nothing drawn on afterwards (no status bar, no touching up). `scripts/app-screens/README.md` says how,
+  from what village, and what they are not. Taking them again means building the app's web version, and
+  that build holds a copy of the art: it is made in a folder **outside both repositories** and deleted
+  when the pictures are done.
 - Everything else is drawn for the site, in code. The app icon (`assets/app/icon.png`) is the owner's own
   and may be used. So may the keepsake pictures, which are drawn in code in the app and come through the
   sync.

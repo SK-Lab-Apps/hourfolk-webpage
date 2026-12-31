@@ -9,7 +9,8 @@ The app lives in `../hourfolk` and is read-only from here. `CLAUDE.md` has the r
 follow. `CONTENT_REVIEW.md` is the log of every sourced fact.
 
 **No lawyer has reviewed `/privacy` or `/terms`.** They were drafted from what the app's code does and
-from its `store/privacy.md`. Have them reviewed before launch (the checklist below).
+from its `store/privacy.md`. The owner read them and accepted them as they stand on 2026-12-31
+(`LEGAL_ACCEPTED` in `src/config.ts`; the checklist below).
 
 ## Stack
 
@@ -74,7 +75,7 @@ bun run screenshots      # .screenshots/ at 375 and 1440 px, and every figure by
 bun run sync             # snapshot the app's numbers, icon, font and chime (commit what it writes)
 bun run gen:og           # the Open Graph pictures (also run by build)
 bun run gen:icons        # favicons and the manifest, from the app icon
-bun run gen:placeholders # a drawn stand-in for each screenshot not yet supplied
+bun run gen:placeholders # a drawn stand-in for any screenshot marked `placeholder` in src/content/screens.ts (none is)
 ```
 
 In Git Bash on Windows, name a page to a script without its leading slash (`bun run screenshots home
@@ -107,7 +108,7 @@ timer/25`): the shell rewrites an argument that starts with a slash into a Windo
 - **`/how-it-works`** explains the app for someone deciding whether to install it. Every number on it
   comes from the sync, so it changes when the app does and `bun run sync` is run.
 - **Pictures.** The village appears only as whole screenshots of the app (`src/content/screens.ts`), in a
-  phone frame. Everything else is drawn in code: the lantern and the small signs in `src/content/art.ts`,
+  phone frame; how the six were taken, and how to take them again, is in `scripts/app-screens/README.md`. Everything else is drawn in code: the lantern and the small signs in `src/content/art.ts`,
   figures in `src/figures/`, the keepsakes from the app's own code through the sync. The art packs the
   app's village is drawn with may not be passed on, and `check-art` fails the build if a picture here
   cannot be accounted for or matches a file in them.
@@ -218,23 +219,29 @@ checked against what people really search for before it is written):
 Everything here is something only you can do. Search the repository for `TODO(you)` to find each in the
 code; `bun run check-launch` lists the ones a script can see.
 
-- [ ] **The six screenshots.** `src/content/screens.ts` lists them. Each is a drawn placeholder now, and
-      the placeholders are what `/` and `/how-it-works` show, marked as placeholders. Do not publish
-      before they are replaced. Save the six from the App Store listing (1320 by 2868) over the files in
-      `src/assets/screenshots/` under the same names, then set `placeholder: false` and write real alt
-      text for each in `src/content/screens.ts`. Whole screenshots only: nothing cut out of one.
+- [x] **The six screenshots.** Taken on 2026-12-31 by running the app itself at the size of a 6.9-inch
+      iPhone (1320 by 2868): whole screens, nothing drawn over them. How, and from what village, is in
+      `scripts/app-screens/README.md`.
+- [ ] **An iPhone's own screenshots, when you have them.** The six above were taken on a Windows PC, in
+      the app's web build. They show no status bar (the band at the top is empty sky), and their plain
+      text is in the PC's typeface where an iPhone uses its own. The site can go out with them. When the
+      App Store listing's six exist (they have to come from an iPhone or the simulator), save them over
+      the files in `src/assets/screenshots/` under the same names and bring the `alt` text in
+      `src/content/screens.ts` up to date. Whole screenshots only: nothing cut out of one.
 - [ ] **App Store number.** `APP_STORE_ID` in `src/config.ts` (App Store Connect > App Information >
       Apple ID). Until it is set, every store button reads "Coming soon to the App Store" and is not a
       link, and there is no Smart App Banner and no QR code. Setting it turns them all on.
 - [ ] **Provider token.** `APP_STORE_PROVIDER_TOKEN` in `src/config.ts` (Deploy, step 6).
 - [ ] **The app's name.** `STORE_NAME` in `src/config.ts` is "Hourfolk: Cozy Focus Timer", the name the
       store listing was drafted for. If you took plain "Hourfolk" in App Store Connect, change it there.
-- [ ] **Governing law.** `GOVERNING_LAW` in `src/config.ts` is `null`, so `/terms` uses a clause that
-      names no country. Set the place whose law should govern.
-- [ ] **Legal review.** Neither `/privacy` nor `/terms` has been reviewed by a lawyer. One question to
-      put to them in particular: the app shares anonymous usage figures unless the switch is turned off,
-      without asking first. Whether that will do everywhere the app is sold is theirs to say. After the
-      review, change `LEGAL_UPDATED`.
+- [x] **The legal pages, accepted.** On 2026-12-31 you read `/privacy` and `/terms` and said they will
+      do as they stand; `LEGAL_ACCEPTED` in `src/config.ts` records the day. That covers the clause in
+      `/terms` that names no country (`GOVERNING_LAW` is `null`; set it if you ever choose one). No
+      lawyer has reviewed either page. If you do ask one, the question to put in particular: the app
+      shares anonymous usage figures unless the switch is turned off, without asking first; whether
+      that will do everywhere the app is sold is theirs to say. When the words of either page change,
+      move `LEGAL_UPDATED`; `bun run check-launch` then asks you to read them again and move
+      `LEGAL_ACCEPTED`.
 - [ ] **Read the twelve guides.** They say things about research under your name. Every fact in them is
       in `CONTENT_REVIEW.md` with the source it was checked against; the guides themselves are in
       `src/content/guides/`. Change anything you would not say.
