@@ -33,14 +33,25 @@ export const PUBLISHER = 'Kshitiz Sachan';
 export const CONTACT_EMAIL = 'sklabs1905@gmail.com';
 
 /**
- * TODO(you): the place whose laws govern the Terms, for example
- * 'England and Wales'. While it is null the Terms use a clause that names no
- * country (see src/content/legal.ts).
+ * The place whose laws govern the Terms, for example 'England and Wales'.
+ * While it is null the Terms use a clause that names no country (see
+ * src/content/legal.ts). The owner accepted the Terms with that clause
+ * (LEGAL_ACCEPTED below), so this is a choice left open, not a thing to do.
  */
 export const GOVERNING_LAW: string | null = null;
 
 /** The "Last updated" date shown on /privacy and /terms (ISO date). */
 export const LEGAL_UPDATED = '2026-12-30';
+
+/**
+ * The day the owner read /privacy and /terms and accepted them as they stand,
+ * the clause that names no country included (ISO date); null if they have not.
+ * No lawyer has reviewed either page: that is the owner's choice to make, and
+ * this records that it was made. When the words of either page change,
+ * LEGAL_UPDATED moves past this date, and `bun run check-launch` asks for
+ * them to be read again.
+ */
+export const LEGAL_ACCEPTED: string | null = '2026-12-31';
 
 /**
  * What /privacy was last read against: the fingerprints, from
